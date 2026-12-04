@@ -1,55 +1,91 @@
 
-/* LANGUAGE STATE */
+/* =========================================
+   ZEVEN DASHBOARD — APP.JS
+   Discord Authentication + 7 Languages
+========================================= */
 
-const LANGUAGE_KEY = 'zeven-language';
-const FIRST_VISIT_KEY = 'zeven-language-selected';
+/* DOM ELEMENTS */
 
-let currentLanguage = localStorage.getItem(LANGUAGE_KEY) || 'en';
-let toastTimer = null;
-let currentUser = null;
+const pages = [...document.querySelectorAll('.page')];
+const navItems = [...document.querySelectorAll('.nav-item')];
 
-if (!LANGUAGES[currentLanguage]) {
-  currentLanguage = 'en';
-}
+const crumb = document.getElementById('crumb');
+const sidebar = document.getElementById('sidebar');
+const overlay = document.getElementById('overlay');
+const toast = document.getElementById('toast');
 
-/* SUPABASE */
-
-const supabaseClient = window.supabase.createClient(
-  'https://dqsupjnwwwkvnlnwzspp.supabase.co',
-  'sb_publishable_krYR1RqT60qAPdcw8S2vOw_IKEkvE9Y'
-);
-
-/* AUTH ELEMENTS */
+const languageScreen = document.getElementById('languageScreen');
+const languageButtons = [...document.querySelectorAll('.language-option')];
+const appShell = document.getElementById('appShell');
 
 const loginScreen = document.getElementById('loginScreen');
 const loginDiscordBtn = document.getElementById('loginDiscordBtn');
 const loginStatus = document.getElementById('loginStatus');
 const logoutBtn = document.getElementById('logoutBtn');
 
-function t(key) {
-  return LANGUAGES[currentLanguage]?.[key] ??
-         LANGUAGES.en[key] ??
-         AUTH_TEXT[currentLanguage]?.[key] ??
-         AUTH_TEXT.en[key] ??
-         key;
-}
+/* STORAGE */
 
-/* LOGIN TRANSLATIONS */
+const LANGUAGE_KEY = 'zeven-language';
+const FIRST_VISIT_KEY = 'zeven-language-selected';
 
-const AUTH_TEXT = {
-  ar: {
-    loginTitle: 'تسجيل الدخول إلى ZEVEN',
-    loginSubtitle: 'مرحباً بك',
-    loginDescription: 'سجّل الدخول باستخدام حساب Discord للوصول إلى لوحة التحكم.',
-    loginWithDiscord: 'تسجيل الدخول عبر Discord',
-    loginSecure: 'تسجيل دخول آمن عبر Discord',
-    loginLoading: 'جاري تحويلك إلى Discord...',
-    loginError: 'حدث خطأ أثناء تسجيل الدخول. حاول مرة أخرى.',
-    logout: 'تسجيل الخروج',
-    loginRequired: 'يجب تسجيل الدخول أولاً',
-    profileDefault: 'مستخدم Discord'
-  },
+let currentLanguage = localStorage.getItem(LANGUAGE_KEY) || 'en';
+let currentUser = null;
+let toastTimer = null;
+
+/* =========================================
+   TRANSLATIONS
+========================================= */
+
+const LANGUAGES = {
+
   en: {
+    dashboardSubtitle: 'Bot Dashboard',
+    overview: 'Overview',
+    tickets: 'Tickets',
+    support: 'Support',
+    logs: 'Logs',
+    games: 'Games',
+    security: 'Security',
+    welcome: 'Welcome',
+    settings: 'Settings',
+    dashboard: 'Dashboard',
+    statistics: 'Statistics',
+    totalUsers: 'Total Users',
+    activeTickets: 'Active Tickets',
+    commands: 'Commands',
+    uptime: 'Uptime',
+    serverStatus: 'Server Status',
+    online: 'Online',
+    offline: 'Offline',
+    recentActivity: 'Recent Activity',
+    quickActions: 'Quick Actions',
+    manageBot: 'Manage your bot',
+    botName: 'Bot Name',
+    save: 'Save',
+    saved: 'Changes saved successfully',
+    updated: 'Updated successfully',
+    option: 'Option updated',
+    language: 'Language',
+    appearance: 'Appearance',
+    general: 'General',
+    account: 'Account',
+    profile: 'Profile',
+    logout: 'Log out',
+    welcomeTitle: 'Welcome back',
+    welcomeDescription: 'Here is what is happening with your bot.',
+    ticketSettings: 'Ticket Settings',
+    logsSettings: 'Logs Settings',
+    securitySettings: 'Security Settings',
+    welcomeSettings: 'Welcome Settings',
+    enable: 'Enable',
+    disable: 'Disable',
+    enabled: 'Enabled',
+    disabled: 'Disabled',
+    refresh: 'Refresh',
+    viewAll: 'View All',
+    noActivity: 'No recent activity',
+    selectLanguage: 'Select your language',
+    chooseLanguage: 'Choose your preferred language',
     loginTitle: 'Sign in to ZEVEN',
     loginSubtitle: 'Welcome',
     loginDescription: 'Sign in with your Discord account to access the dashboard.',
@@ -57,11 +93,117 @@ const AUTH_TEXT = {
     loginSecure: 'Secure Discord authentication',
     loginLoading: 'Redirecting to Discord...',
     loginError: 'Login failed. Please try again.',
-    logout: 'Log out',
     loginRequired: 'Please sign in first',
     profileDefault: 'Discord User'
   },
+
+  ar: {
+    dashboardSubtitle: 'لوحة تحكم البوت',
+    overview: 'نظرة عامة',
+    tickets: 'التذاكر',
+    support: 'الدعم',
+    logs: 'السجلات',
+    games: 'الألعاب',
+    security: 'الحماية',
+    welcome: 'الترحيب',
+    settings: 'الإعدادات',
+    dashboard: 'لوحة التحكم',
+    statistics: 'الإحصائيات',
+    totalUsers: 'إجمالي الأعضاء',
+    activeTickets: 'التذاكر النشطة',
+    commands: 'الأوامر',
+    uptime: 'مدة التشغيل',
+    serverStatus: 'حالة السيرفر',
+    online: 'متصل',
+    offline: 'غير متصل',
+    recentActivity: 'النشاط الأخير',
+    quickActions: 'إجراءات سريعة',
+    manageBot: 'تحكم بالبوت',
+    botName: 'اسم البوت',
+    save: 'حفظ',
+    saved: 'تم حفظ التغييرات بنجاح',
+    updated: 'تم التحديث بنجاح',
+    option: 'تم تحديث الخيار',
+    language: 'اللغة',
+    appearance: 'المظهر',
+    general: 'عام',
+    account: 'الحساب',
+    profile: 'الملف الشخصي',
+    logout: 'تسجيل الخروج',
+    welcomeTitle: 'مرحباً بعودتك',
+    welcomeDescription: 'إليك آخر مستجدات البوت.',
+    ticketSettings: 'إعدادات التذاكر',
+    logsSettings: 'إعدادات السجلات',
+    securitySettings: 'إعدادات الحماية',
+    welcomeSettings: 'إعدادات الترحيب',
+    enable: 'تفعيل',
+    disable: 'تعطيل',
+    enabled: 'مفعّل',
+    disabled: 'معطّل',
+    refresh: 'تحديث',
+    viewAll: 'عرض الكل',
+    noActivity: 'لا يوجد نشاط حديث',
+    selectLanguage: 'اختر لغتك',
+    chooseLanguage: 'اختر اللغة التي تفضلها',
+    loginTitle: 'تسجيل الدخول إلى ZEVEN',
+    loginSubtitle: 'مرحباً بك',
+    loginDescription: 'سجّل الدخول باستخدام حساب Discord للوصول إلى لوحة التحكم.',
+    loginWithDiscord: 'تسجيل الدخول عبر Discord',
+    loginSecure: 'تسجيل دخول آمن عبر Discord',
+    loginLoading: 'جاري تحويلك إلى Discord...',
+    loginError: 'حدث خطأ أثناء تسجيل الدخول. حاول مرة أخرى.',
+    loginRequired: 'يجب تسجيل الدخول أولاً',
+    profileDefault: 'مستخدم Discord'
+  },
+
   zh: {
+    dashboardSubtitle: '机器人控制面板',
+    overview: '概览',
+    tickets: '工单',
+    support: '支持',
+    logs: '日志',
+    games: '游戏',
+    security: '安全',
+    welcome: '欢迎',
+    settings: '设置',
+    dashboard: '控制面板',
+    statistics: '统计',
+    totalUsers: '用户总数',
+    activeTickets: '活跃工单',
+    commands: '命令',
+    uptime: '运行时间',
+    serverStatus: '服务器状态',
+    online: '在线',
+    offline: '离线',
+    recentActivity: '最近活动',
+    quickActions: '快捷操作',
+    manageBot: '管理机器人',
+    botName: '机器人名称',
+    save: '保存',
+    saved: '更改已成功保存',
+    updated: '更新成功',
+    option: '选项已更新',
+    language: '语言',
+    appearance: '外观',
+    general: '常规',
+    account: '账户',
+    profile: '个人资料',
+    logout: '退出登录',
+    welcomeTitle: '欢迎回来',
+    welcomeDescription: '查看机器人最新动态。',
+    ticketSettings: '工单设置',
+    logsSettings: '日志设置',
+    securitySettings: '安全设置',
+    welcomeSettings: '欢迎设置',
+    enable: '启用',
+    disable: '禁用',
+    enabled: '已启用',
+    disabled: '已禁用',
+    refresh: '刷新',
+    viewAll: '查看全部',
+    noActivity: '暂无最近活动',
+    selectLanguage: '选择语言',
+    chooseLanguage: '请选择你喜欢的语言',
     loginTitle: '登录 ZEVEN',
     loginSubtitle: '欢迎',
     loginDescription: '使用 Discord 账户登录以访问控制面板。',
@@ -69,11 +211,58 @@ const AUTH_TEXT = {
     loginSecure: '安全的 Discord 身份验证',
     loginLoading: '正在跳转到 Discord...',
     loginError: '登录失败，请重试。',
-    logout: '退出登录',
     loginRequired: '请先登录',
     profileDefault: 'Discord 用户'
   },
+
   fr: {
+    dashboardSubtitle: 'Tableau de bord du bot',
+    overview: 'Vue générale',
+    tickets: 'Tickets',
+    support: 'Assistance',
+    logs: 'Journaux',
+    games: 'Jeux',
+    security: 'Sécurité',
+    welcome: 'Bienvenue',
+    settings: 'Paramètres',
+    dashboard: 'Tableau de bord',
+    statistics: 'Statistiques',
+    totalUsers: 'Nombre total d’utilisateurs',
+    activeTickets: 'Tickets actifs',
+    commands: 'Commandes',
+    uptime: 'Temps de fonctionnement',
+    serverStatus: 'État du serveur',
+    online: 'En ligne',
+    offline: 'Hors ligne',
+    recentActivity: 'Activité récente',
+    quickActions: 'Actions rapides',
+    manageBot: 'Gérer le bot',
+    botName: 'Nom du bot',
+    save: 'Enregistrer',
+    saved: 'Modifications enregistrées',
+    updated: 'Mis à jour avec succès',
+    option: 'Option mise à jour',
+    language: 'Langue',
+    appearance: 'Apparence',
+    general: 'Général',
+    account: 'Compte',
+    profile: 'Profil',
+    logout: 'Déconnexion',
+    welcomeTitle: 'Bon retour',
+    welcomeDescription: 'Voici les dernières activités de votre bot.',
+    ticketSettings: 'Paramètres des tickets',
+    logsSettings: 'Paramètres des journaux',
+    securitySettings: 'Paramètres de sécurité',
+    welcomeSettings: 'Paramètres de bienvenue',
+    enable: 'Activer',
+    disable: 'Désactiver',
+    enabled: 'Activé',
+    disabled: 'Désactivé',
+    refresh: 'Actualiser',
+    viewAll: 'Voir tout',
+    noActivity: 'Aucune activité récente',
+    selectLanguage: 'Choisissez votre langue',
+    chooseLanguage: 'Choisissez votre langue préférée',
     loginTitle: 'Connexion à ZEVEN',
     loginSubtitle: 'Bienvenue',
     loginDescription: 'Connectez-vous avec Discord pour accéder au tableau de bord.',
@@ -81,11 +270,58 @@ const AUTH_TEXT = {
     loginSecure: 'Authentification Discord sécurisée',
     loginLoading: 'Redirection vers Discord...',
     loginError: 'Échec de la connexion. Réessayez.',
-    logout: 'Déconnexion',
     loginRequired: 'Veuillez vous connecter',
     profileDefault: 'Utilisateur Discord'
   },
+
   de: {
+    dashboardSubtitle: 'Bot-Dashboard',
+    overview: 'Übersicht',
+    tickets: 'Tickets',
+    support: 'Support',
+    logs: 'Protokolle',
+    games: 'Spiele',
+    security: 'Sicherheit',
+    welcome: 'Willkommen',
+    settings: 'Einstellungen',
+    dashboard: 'Dashboard',
+    statistics: 'Statistiken',
+    totalUsers: 'Benutzer insgesamt',
+    activeTickets: 'Aktive Tickets',
+    commands: 'Befehle',
+    uptime: 'Betriebszeit',
+    serverStatus: 'Serverstatus',
+    online: 'Online',
+    offline: 'Offline',
+    recentActivity: 'Letzte Aktivitäten',
+    quickActions: 'Schnellaktionen',
+    manageBot: 'Bot verwalten',
+    botName: 'Bot-Name',
+    save: 'Speichern',
+    saved: 'Änderungen erfolgreich gespeichert',
+    updated: 'Erfolgreich aktualisiert',
+    option: 'Option aktualisiert',
+    language: 'Sprache',
+    appearance: 'Darstellung',
+    general: 'Allgemein',
+    account: 'Konto',
+    profile: 'Profil',
+    logout: 'Abmelden',
+    welcomeTitle: 'Willkommen zurück',
+    welcomeDescription: 'Hier sind die neuesten Aktivitäten deines Bots.',
+    ticketSettings: 'Ticket-Einstellungen',
+    logsSettings: 'Protokoll-Einstellungen',
+    securitySettings: 'Sicherheitseinstellungen',
+    welcomeSettings: 'Willkommens-Einstellungen',
+    enable: 'Aktivieren',
+    disable: 'Deaktivieren',
+    enabled: 'Aktiviert',
+    disabled: 'Deaktiviert',
+    refresh: 'Aktualisieren',
+    viewAll: 'Alle anzeigen',
+    noActivity: 'Keine aktuellen Aktivitäten',
+    selectLanguage: 'Sprache auswählen',
+    chooseLanguage: 'Wähle deine bevorzugte Sprache',
     loginTitle: 'Bei ZEVEN anmelden',
     loginSubtitle: 'Willkommen',
     loginDescription: 'Melde dich mit Discord an, um das Dashboard zu öffnen.',
@@ -93,11 +329,58 @@ const AUTH_TEXT = {
     loginSecure: 'Sichere Discord-Anmeldung',
     loginLoading: 'Weiterleitung zu Discord...',
     loginError: 'Anmeldung fehlgeschlagen. Bitte erneut versuchen.',
-    logout: 'Abmelden',
     loginRequired: 'Bitte zuerst anmelden',
     profileDefault: 'Discord-Benutzer'
   },
+
   ja: {
+    dashboardSubtitle: 'ボットダッシュボード',
+    overview: '概要',
+    tickets: 'チケット',
+    support: 'サポート',
+    logs: 'ログ',
+    games: 'ゲーム',
+    security: 'セキュリティ',
+    welcome: 'ウェルカム',
+    settings: '設定',
+    dashboard: 'ダッシュボード',
+    statistics: '統計',
+    totalUsers: 'ユーザー総数',
+    activeTickets: 'アクティブなチケット',
+    commands: 'コマンド',
+    uptime: '稼働時間',
+    serverStatus: 'サーバー状態',
+    online: 'オンライン',
+    offline: 'オフライン',
+    recentActivity: '最近のアクティビティ',
+    quickActions: 'クイック操作',
+    manageBot: 'ボットを管理',
+    botName: 'ボット名',
+    save: '保存',
+    saved: '変更を保存しました',
+    updated: '正常に更新されました',
+    option: 'オプションを更新しました',
+    language: '言語',
+    appearance: '外観',
+    general: '一般',
+    account: 'アカウント',
+    profile: 'プロフィール',
+    logout: 'ログアウト',
+    welcomeTitle: 'おかえりなさい',
+    welcomeDescription: 'ボットの最新情報はこちらです。',
+    ticketSettings: 'チケット設定',
+    logsSettings: 'ログ設定',
+    securitySettings: 'セキュリティ設定',
+    welcomeSettings: 'ウェルカム設定',
+    enable: '有効にする',
+    disable: '無効にする',
+    enabled: '有効',
+    disabled: '無効',
+    refresh: '更新',
+    viewAll: 'すべて表示',
+    noActivity: '最近のアクティビティはありません',
+    selectLanguage: '言語を選択',
+    chooseLanguage: 'お好みの言語を選択してください',
     loginTitle: 'ZEVEN にログイン',
     loginSubtitle: 'ようこそ',
     loginDescription: 'Discord アカウントでログインしてダッシュボードにアクセスします。',
@@ -105,11 +388,58 @@ const AUTH_TEXT = {
     loginSecure: '安全な Discord 認証',
     loginLoading: 'Discord に移動しています...',
     loginError: 'ログインに失敗しました。もう一度お試しください。',
-    logout: 'ログアウト',
     loginRequired: '先にログインしてください',
     profileDefault: 'Discord ユーザー'
   },
+
   ru: {
+    dashboardSubtitle: 'Панель управления ботом',
+    overview: 'Обзор',
+    tickets: 'Тикеты',
+    support: 'Поддержка',
+    logs: 'Журналы',
+    games: 'Игры',
+    security: 'Безопасность',
+    welcome: 'Приветствие',
+    settings: 'Настройки',
+    dashboard: 'Панель управления',
+    statistics: 'Статистика',
+    totalUsers: 'Всего пользователей',
+    activeTickets: 'Активные тикеты',
+    commands: 'Команды',
+    uptime: 'Время работы',
+    serverStatus: 'Статус сервера',
+    online: 'В сети',
+    offline: 'Не в сети',
+    recentActivity: 'Последняя активность',
+    quickActions: 'Быстрые действия',
+    manageBot: 'Управление ботом',
+    botName: 'Имя бота',
+    save: 'Сохранить',
+    saved: 'Изменения успешно сохранены',
+    updated: 'Успешно обновлено',
+    option: 'Параметр обновлён',
+    language: 'Язык',
+    appearance: 'Внешний вид',
+    general: 'Общие',
+    account: 'Аккаунт',
+    profile: 'Профиль',
+    logout: 'Выйти',
+    welcomeTitle: 'С возвращением',
+    welcomeDescription: 'Последние события вашего бота.',
+    ticketSettings: 'Настройки тикетов',
+    logsSettings: 'Настройки журналов',
+    securitySettings: 'Настройки безопасности',
+    welcomeSettings: 'Настройки приветствия',
+    enable: 'Включить',
+    disable: 'Отключить',
+    enabled: 'Включено',
+    disabled: 'Отключено',
+    refresh: 'Обновить',
+    viewAll: 'Посмотреть все',
+    noActivity: 'Недавней активности нет',
+    selectLanguage: 'Выберите язык',
+    chooseLanguage: 'Выберите предпочитаемый язык',
     loginTitle: 'Вход в ZEVEN',
     loginSubtitle: 'Добро пожаловать',
     loginDescription: 'Войдите через Discord, чтобы открыть панель управления.',
@@ -117,15 +447,41 @@ const AUTH_TEXT = {
     loginSecure: 'Безопасная авторизация Discord',
     loginLoading: 'Перенаправление в Discord...',
     loginError: 'Ошибка входа. Попробуйте ещё раз.',
-    logout: 'Выйти',
     loginRequired: 'Сначала войдите в аккаунт',
     profileDefault: 'Пользователь Discord'
   }
+
 };
 
-/* TRANSLATION */
+/* LANGUAGE VALIDATION */
+
+if (!LANGUAGES[currentLanguage]) {
+  currentLanguage = 'en';
+}
+
+/* =========================================
+   SUPABASE
+========================================= */
+
+const supabaseClient = window.supabase.createClient(
+  'https://dqsupjnwwwkvnlnwzspp.supabase.co',
+  'sb_publishable_krYR1RqT60qAPdcw8S2vOw_IKEkvE9Y'
+);
+
+/* TRANSLATION HELPER */
+
+function t(key) {
+  return LANGUAGES[currentLanguage]?.[key] ??
+         LANGUAGES.en[key] ??
+         key;
+}
+
+/* =========================================
+   TRANSLATE PAGE
+========================================= */
 
 function translatePage() {
+
   document.querySelectorAll('[data-i18n]').forEach(element => {
     const key = element.dataset.i18n;
     const translation = t(key);
@@ -177,47 +533,79 @@ function translatePage() {
   updateLoginTranslations();
 }
 
+/* =========================================
+   LOGIN TRANSLATIONS
+========================================= */
+
 function updateLoginTranslations() {
-  const elements = {
+
+  const ids = {
     loginTitle: 'loginTitle',
     loginSubtitle: 'loginSubtitle',
     loginDescription: 'loginDescription',
-    loginDiscordBtn: 'loginWithDiscord',
-    loginSecure: 'loginSecure',
-    logoutBtn: 'logout'
+    loginSecure: 'loginSecure'
   };
 
-  Object.entries(elements).forEach(([id, key]) => {
+  Object.entries(ids).forEach(([id, key]) => {
     const element = document.getElementById(id);
 
     if (element) {
       element.textContent = t(key);
     }
   });
+
+  if (loginDiscordBtn) {
+    const buttonText = loginDiscordBtn.querySelector('span');
+
+    if (buttonText) {
+      buttonText.textContent = t('loginWithDiscord');
+    } else {
+      loginDiscordBtn.textContent = t('loginWithDiscord');
+    }
+  }
+
+  if (logoutBtn) {
+    const logoutText = logoutBtn.querySelector('span');
+
+    if (logoutText) {
+      logoutText.textContent = t('logout');
+    } else {
+      logoutBtn.textContent = t('logout');
+    }
+  }
 }
 
-/* SCREEN CONTROL */
+/* =========================================
+   SCREEN CONTROL
+========================================= */
 
 function hideAllScreens() {
+
   [languageScreen, loginScreen, appShell].forEach(screen => {
+
     if (!screen) return;
 
     screen.hidden = true;
     screen.classList.add('hidden');
     screen.classList.remove('visible');
+
   });
+
 }
 
 function showLanguageScreen() {
+
   hideAllScreens();
 
   if (languageScreen) {
     languageScreen.hidden = false;
     languageScreen.classList.remove('hidden');
   }
+
 }
 
 function showLoginScreen() {
+
   hideAllScreens();
 
   if (loginScreen) {
@@ -226,9 +614,11 @@ function showLoginScreen() {
   }
 
   updateLoginTranslations();
+
 }
 
 function showDashboard() {
+
   if (!currentUser) {
     showLoginScreen();
     return;
@@ -244,11 +634,15 @@ function showDashboard() {
 
   showPage('overview');
   updateProfile(currentUser);
+
 }
 
-/* LANGUAGE */
+/* =========================================
+   LANGUAGE CONTROL
+========================================= */
 
 function applyLanguage(language) {
+
   if (!LANGUAGES[language]) return;
 
   currentLanguage = language;
@@ -256,9 +650,11 @@ function applyLanguage(language) {
   localStorage.setItem(LANGUAGE_KEY, language);
 
   translatePage();
+
 }
 
 function selectLanguage(language) {
+
   if (!LANGUAGES[language]) return;
 
   applyLanguage(language);
@@ -270,17 +666,25 @@ function selectLanguage(language) {
   } else {
     showLoginScreen();
   }
+
 }
 
+/* LANGUAGE BUTTONS */
+
 languageButtons.forEach(button => {
+
   button.addEventListener('click', () => {
     selectLanguage(button.dataset.lang);
   });
+
 });
 
-/* DISCORD PROFILE */
+/* =========================================
+   DISCORD PROFILE
+========================================= */
 
 function updateProfile(user) {
+
   if (!user) return;
 
   const metadata = user.user_metadata || {};
@@ -301,9 +705,9 @@ function updateProfile(user) {
     metadata.picture ||
     '';
 
-  // Discord avatar fallback
-  if (!avatar && user.id && metadata.provider_id && metadata.avatar) {
-    avatar = `https://cdn.discordapp.com/avatars/${metadata.provider_id}/${metadata.avatar}.png`;
+  if (!avatar && metadata.provider_id && metadata.avatar) {
+    avatar =
+      `https://cdn.discordapp.com/avatars/${metadata.provider_id}/${metadata.avatar}.png`;
   }
 
   const profileName = document.getElementById('profileName');
@@ -323,9 +727,11 @@ function updateProfile(user) {
   ];
 
   avatarElements.forEach(element => {
+
     if (!element) return;
 
     if (avatar && avatar.startsWith('https://')) {
+
       if (element.tagName === 'IMG') {
         element.src = avatar;
         element.alt = username;
@@ -335,61 +741,87 @@ function updateProfile(user) {
         element.style.backgroundPosition = 'center';
         element.textContent = '';
       }
+
     } else {
+
       if (element.tagName === 'IMG') {
         element.removeAttribute('src');
         element.alt = username;
       } else {
         element.textContent = username.charAt(0).toUpperCase();
       }
+
     }
+
   });
+
 }
 
-/* LOGIN STATUS */
+/* =========================================
+   LOGIN STATUS
+========================================= */
 
 function setLoginStatus(message, isError = false) {
+
   if (!loginStatus) return;
 
   loginStatus.textContent = message;
   loginStatus.hidden = false;
-
   loginStatus.classList.toggle('error', isError);
+
 }
 
-/* DISCORD LOGIN */
+/* =========================================
+   DISCORD LOGIN
+========================================= */
 
 loginDiscordBtn?.addEventListener('click', async () => {
+
   if (loginDiscordBtn.disabled) return;
 
   loginDiscordBtn.disabled = true;
+
   setLoginStatus(t('loginLoading'));
 
   try {
+
     const { error } = await supabaseClient.auth.signInWithOAuth({
+
       provider: 'discord',
+
       options: {
-        redirectTo: window.location.origin + window.location.pathname
+        redirectTo:
+          window.location.origin + window.location.pathname
       }
+
     });
 
     if (error) {
       throw error;
     }
+
   } catch (error) {
+
     console.error('Discord login error:', error);
 
     setLoginStatus(t('loginError'), true);
+
     loginDiscordBtn.disabled = false;
+
   }
+
 });
 
-/* LOGOUT */
+/* =========================================
+   LOGOUT
+========================================= */
 
 logoutBtn?.addEventListener('click', async () => {
+
   logoutBtn.disabled = true;
 
   try {
+
     const { error } = await supabaseClient.auth.signOut();
 
     if (error) {
@@ -398,23 +830,34 @@ logoutBtn?.addEventListener('click', async () => {
 
     currentUser = null;
     showLoginScreen();
+
   } catch (error) {
+
     console.error('Logout error:', error);
+
     notify(t('loginError'));
+
   } finally {
+
     logoutBtn.disabled = false;
+
   }
+
 });
 
-/* AUTHENTICATION STATE */
+/* =========================================
+   AUTHENTICATION STATE
+========================================= */
 
 supabaseClient.auth.onAuthStateChange((event, session) => {
+
   currentUser = session?.user || null;
 
   const languageSelected =
     localStorage.getItem(FIRST_VISIT_KEY) === 'yes';
 
   if (event === 'SIGNED_OUT') {
+
     if (languageSelected) {
       showLoginScreen();
     } else {
@@ -425,40 +868,55 @@ supabaseClient.auth.onAuthStateChange((event, session) => {
   }
 
   if (currentUser) {
+
     updateProfile(currentUser);
 
     if (languageSelected) {
       showDashboard();
     }
+
   }
+
 });
 
-/* INITIAL SCREEN */
+/* =========================================
+   INITIAL SCREEN
+========================================= */
 
 async function initializeScreen() {
+
   const alreadySelected =
     localStorage.getItem(FIRST_VISIT_KEY) === 'yes';
 
-  if (alreadySelected && LANGUAGES[currentLanguage]) {
+  if (alreadySelected) {
     applyLanguage(currentLanguage);
   }
 
   try {
-    const { data, error } = await supabaseClient.auth.getSession();
+
+    const { data, error } =
+      await supabaseClient.auth.getSession();
 
     if (error) {
       throw error;
     }
 
     currentUser = data.session?.user || null;
+
   } catch (error) {
+
     console.error('Session check error:', error);
+
     currentUser = null;
+
   }
 
   if (!alreadySelected) {
+
     showLanguageScreen();
+
     return;
+
   }
 
   if (currentUser) {
@@ -466,58 +924,78 @@ async function initializeScreen() {
   } else {
     showLoginScreen();
   }
+
 }
 
-/* SIDEBAR */
+/* =========================================
+   SIDEBAR
+========================================= */
 
 function openSidebar() {
+
   if (!sidebar || !overlay) return;
 
   sidebar.classList.add('open');
   overlay.classList.add('show');
+
   document.body.classList.add('menu-open');
+
 }
 
 function closeSidebar() {
+
   sidebar?.classList.remove('open');
   overlay?.classList.remove('show');
+
   document.body.classList.remove('menu-open');
+
 }
 
 function toggleSidebar() {
+
   if (sidebar?.classList.contains('open')) {
     closeSidebar();
   } else {
     openSidebar();
   }
+
 }
 
 const menuBtn = document.getElementById('menuBtn');
 const closeMenu = document.getElementById('closeMenu');
 
 menuBtn?.addEventListener('click', event => {
+
   event.preventDefault();
   event.stopPropagation();
+
   toggleSidebar();
+
 });
 
 closeMenu?.addEventListener('click', event => {
+
   event.preventDefault();
+
   closeSidebar();
+
 });
 
 overlay?.addEventListener('click', closeSidebar);
 
-/* NAVIGATION */
+/* =========================================
+   NAVIGATION
+========================================= */
 
 function showPage(name) {
-  // Prevent access without authentication
+
   if (!currentUser) {
     showLoginScreen();
     return;
   }
 
-  const targetPage = document.getElementById(`page-${name}`);
+  const targetPage =
+    document.getElementById(`page-${name}`);
 
   if (!targetPage) return;
 
@@ -526,7 +1004,10 @@ function showPage(name) {
   });
 
   navItems.forEach(button => {
-    button.classList.toggle('active', button.dataset.page === name);
+    button.classList.toggle(
+      'active',
+      button.dataset.page === name
+    );
   });
 
   if (crumb) {
@@ -539,23 +1020,31 @@ function showPage(name) {
     top: 0,
     behavior: 'smooth'
   });
+
 }
 
 navItems.forEach(button => {
+
   button.addEventListener('click', () => {
     showPage(button.dataset.page);
   });
+
 });
 
 document.querySelectorAll('[data-goto]').forEach(button => {
+
   button.addEventListener('click', () => {
     showPage(button.dataset.goto);
   });
+
 });
 
-/* TOAST */
+/* =========================================
+   TOAST NOTIFICATIONS
+========================================= */
 
 function notify(message = t('saved')) {
+
   if (!toast) return;
 
   toast.textContent = message;
@@ -566,50 +1055,73 @@ function notify(message = t('saved')) {
   toastTimer = setTimeout(() => {
     toast.classList.remove('show');
   }, 2400);
+
 }
 
-/* SAVE BUTTONS */
+/* =========================================
+   SAVE BUTTONS
+========================================= */
 
 document.querySelectorAll('.save-btn:not(#saveName)').forEach(button => {
+
   button.addEventListener('click', () => {
     notify(t('saved'));
   });
+
 });
 
 /* BOT NAME */
 
 document.getElementById('saveName')?.addEventListener('click', () => {
+
   const name =
     document.getElementById('botName')?.value.trim() || 'ZEVEN';
 
-  const brandName = document.querySelector('.brand strong');
+  const brandName =
+    document.querySelector('.brand strong');
 
   if (brandName) {
     brandName.textContent = name;
   }
 
   notify(t('updated'));
+
 });
 
-/* SWITCHES */
+/* =========================================
+   SWITCHES
+========================================= */
 
 document.querySelectorAll('.switch input').forEach(input => {
+
   input.addEventListener('change', () => {
     notify(t('option'));
   });
+
 });
 
-/* SETTINGS LANGUAGE */
+/* =========================================
+   SETTINGS LANGUAGE
+========================================= */
 
-document.getElementById('dashboardLanguage')?.addEventListener('change', event => {
-  const newLanguage = event.target.value;
+document.getElementById('dashboardLanguage')?.addEventListener(
+  'change',
+  event => {
 
-  if (!LANGUAGES[newLanguage]) return;
+    const newLanguage = event.target.value;
 
-  applyLanguage(newLanguage);
-  notify(t('saved'));
-});
+    if (!LANGUAGES[newLanguage]) return;
 
-/* START */
+    applyLanguage(newLanguage);
 
+    notify(t('saved'));
+
+  }
+);
+
+/* =========================================
+   START APPLICATION
+========================================= */
+
+translatePage();
 initializeScreen();
