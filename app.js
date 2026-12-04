@@ -7,8 +7,16 @@ const sidebar = document.getElementById('sidebar');
 const overlay = document.getElementById('overlay');
 const toast = document.getElementById('toast');
 
+const languageScreen = document.getElementById('languageScreen');
+const appShell = document.getElementById('appShell');
+const confirmLanguage = document.getElementById('confirmLanguage');
+const languageButtons = [...document.querySelectorAll('[data-lang]')];
+
 const translations = {
   en: {
+    chooseLanguage: 'Choose your preferred language',
+    continue: 'Continue',
+    languageNote: 'Select your language to continue to ZEVEN',
     overview: 'Overview',
     tickets: 'Tickets & Support',
     logs: 'Activity Logs',
@@ -22,6 +30,9 @@ const translations = {
     botName: 'Bot Name'
   },
   ar: {
+    chooseLanguage: 'اختر اللغة التي تفضلها',
+    continue: 'متابعة',
+    languageNote: 'اختر لغتك للانتقال إلى ZEVEN',
     overview: 'نظرة عامة',
     tickets: 'التذاكر والدعم',
     logs: 'سجل الأحداث',
@@ -29,12 +40,15 @@ const translations = {
     security: 'الحماية',
     welcome: 'الترحيب',
     settings: 'الإعدادات',
-    saved: 'تم حفظ التغييرات في العرض التجريبي',
+    saved: 'تم حفظ التغييرات في الوضع التجريبي',
     updated: 'تم تحديث اسم البوت في المعاينة',
     option: 'تم تحديث الخيار في المعاينة',
     botName: 'اسم البوت'
   },
   zh: {
+    chooseLanguage: '选择您喜欢的语言',
+    continue: '继续',
+    languageNote: '选择语言以进入 ZEVEN',
     overview: '总览',
     tickets: '工单与支持',
     logs: '活动日志',
@@ -48,6 +62,9 @@ const translations = {
     botName: '机器人名称'
   },
   ru: {
+    chooseLanguage: 'Выберите предпочитаемый язык',
+    continue: 'Продолжить',
+    languageNote: 'Выберите язык, чтобы перейти в ZEVEN',
     overview: 'Обзор',
     tickets: 'Тикеты и поддержка',
     logs: 'Журнал событий',
@@ -61,6 +78,9 @@ const translations = {
     botName: 'Имя бота'
   },
   fr: {
+    chooseLanguage: 'Choisissez votre langue préférée',
+    continue: 'Continuer',
+    languageNote: 'Choisissez votre langue pour accéder à ZEVEN',
     overview: 'Vue générale',
     tickets: 'Tickets et support',
     logs: 'Journal d’activité',
@@ -74,6 +94,9 @@ const translations = {
     botName: 'Nom du bot'
   },
   de: {
+    chooseLanguage: 'Wählen Sie Ihre bevorzugte Sprache',
+    continue: 'Weiter',
+    languageNote: 'Wählen Sie Ihre Sprache, um ZEVEN zu öffnen',
     overview: 'Übersicht',
     tickets: 'Tickets & Support',
     logs: 'Aktivitätsprotokoll',
@@ -89,13 +112,81 @@ const translations = {
 };
 
 let currentLanguage = localStorage.getItem('zeven-language') || 'en';
+let selectedLanguage = currentLanguage;
+let toastTimer;
 
 if (!translations[currentLanguage]) {
   currentLanguage = 'en';
+  selectedLanguage = 'en';
 }
 
 function t(key) {
-  return translations[currentLanguage][key] || translations.en[key] || key;
+  return translations[currentLanguage]?.[key] ||
+         translations.en[key] ||
+         key;
+}
+
+// ترجمة العناصر التي تحمل data-i18n
+function translatePage() {
+  document.querySelectorAll('[data-i18n]').forEach(element => {
+    const key = element.dataset.i18n;
+    const translated = t(key);
+
+    if (translated) {
+      element.textContent = translated;
+    }
+  });
+
+  // تحديث أسماء صفحات القائمة مع الحفاظ على الأيقونات
+  navItems.forEach(button => {
+    const page = button.dataset.page;
+    const label = button.querySelector('[data-i18n]');
+
+    if (label && page) {
+      label.textContent = t(page);
+    }
+  });
+
+  // تحديث قائمة اللغة في الإعدادات
+  const dashboardLanguage = document.getElementById('dashboardLanguage');
+  if (dashboardLanguage) {
+    dashboardLanguage.value = currentLanguage;
+  }
+
+  // تحديث أزرار اختيار اللغة
+  languageButtons.forEach(button => {
+    button.classList.toggle(
+      'selected',
+      button.dataset.lang === selectedLanguage
+    );
+  });
+
+  // تحديث اتجاه الموقع
+  const isArabic = currentLanguage === 'ar';
+
+  document.documentElement.lang = currentLanguage;
+  document.documentElement.dir = isArabic ? 'rtl' : 'ltr';
+
+  document.body.classList.toggle('rtl', isArabic);
+  document.body.classList.toggle('ltr', !isArabic);
+}
+
+function applyLanguage(language) {
+  if (!translations[language]) return;
+
+  currentLanguage = language;
+  selectedLanguage = language;
+
+  localStorage.setItem('zeven-language', language);
+
+  translatePage();
+
+  const activePage = document.querySelector('.page.active');
+
+  if (activePage && crumb) {
+    const pageName = activePage.id.replace('page-', '');
+    crumb.textContent = t(pageName);
+  }
 }
 
 function showPage(name) {
@@ -130,51 +221,46 @@ function notify(message = t('saved')) {
   }, 2400);
 }
 
-let toastTimer;
+// اختيار اللغة من الشاشة الأولى
+languageButtons.forEach(button => {
+  button.addEventListener('click', () => {
+    selectedLanguage = button.dataset.lang;
 
-function applyLanguage(language) {
-  if (!translations[language]) return;
-
-  currentLanguage = language;
-  localStorage.setItem('zeven-language', language);
-
-  document.documentElement.lang = language;
-  document.documentElement.dir = language === 'ar' ? 'rtl' : 'ltr';
-
-  // تحديث أسماء صفحات القائمة
-  navItems.forEach(button => {
-    const page = button.dataset.page;
-    const label = button.querySelector('.nav-label, span');
-
-    if (label && page) {
-      label.textContent = t(page);
-    }
+    languageButtons.forEach(item => {
+      item.classList.toggle(
+        'selected',
+        item.dataset.lang === selectedLanguage
+      );
+    });
   });
+});
 
-  // تحديث عنوان الصفحة الحالية
-  const activePage = document.querySelector('.page.active');
-  if (activePage && crumb) {
-    const pageName = activePage.id.replace('page-', '');
-    crumb.textContent = t(pageName);
+// زر المتابعة
+confirmLanguage?.addEventListener('click', () => {
+  applyLanguage(selectedLanguage);
+
+  localStorage.setItem('zeven-language-selected', 'yes');
+
+  languageScreen?.classList.add('hidden');
+  appShell?.classList.add('visible');
+
+  showPage('overview');
+});
+
+// إظهار شاشة اللغة أول مرة فقط
+function initializeScreen() {
+  const alreadySelected =
+    localStorage.getItem('zeven-language-selected') === 'yes';
+
+  if (alreadySelected) {
+    applyLanguage(currentLanguage);
+
+    languageScreen?.classList.add('hidden');
+    appShell?.classList.add('visible');
+  } else {
+    languageScreen?.classList.remove('hidden');
+    appShell?.classList.remove('visible');
   }
-
-  // تحديث زر اختيار اللغة إن وجد
-  document.querySelectorAll('[data-language]').forEach(button => {
-    button.classList.toggle(
-      'active',
-      button.dataset.language === language
-    );
-  });
-
-  // تحديث اسم حقل البوت
-  const nameLabel = document.querySelector('label[for="botName"]');
-  if (nameLabel) {
-    nameLabel.textContent = t('botName');
-  }
-
-  // تحديث اتجاه الصفحة
-  document.body.classList.toggle('rtl', language === 'ar');
-  document.body.classList.toggle('ltr', language !== 'ar');
 }
 
 // التنقل بين الصفحات
@@ -241,15 +327,13 @@ document.querySelectorAll('.switch input').forEach(input => {
   });
 });
 
-// اختيار اللغة
-document.querySelectorAll('[data-language]').forEach(button => {
-  button.addEventListener('click', () => {
-    applyLanguage(button.dataset.language);
-  });
+// تغيير اللغة من الإعدادات
+document.getElementById('dashboardLanguage')?.addEventListener('change', event => {
+  applyLanguage(event.target.value);
+  notify(t('saved'));
 });
 
-// تطبيق اللغة المحفوظة عند فتح الموقع
-applyLanguage(currentLanguage);
-
-// عرض الصفحة الرئيسية
+// تشغيل الموقع
+translatePage();
+initializeScreen();
 showPage('overview');
