@@ -4,17 +4,36 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#090914">
-  <meta name="description" content="ZEVEN - لوحة التحكم الخاصة بإدارة بوت Discord">
-  <title>ZEVEN — Dashboard</title>
+  <meta name="theme-color" content="#080d13">
+  <meta name="description" content="ZEVEN - لوحة التحكم لبوت Discord">
+  <link rel="canonical" href="https://ahmedgihr.github.io/ZEVEN-BOT/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="ZEVEN — لوحة التحكم لبوت Discord">
+  <meta property="og:description" content="لوحة التحكم الخاصة بإدارة بوت ZEVEN">
+  <meta property="og:url" content="https://ahmedgihr.github.io/ZEVEN-BOT/">
+  <title>ZEVEN — لوحة التحكم لبوت Discord</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "WebApplication",
+    "name": "ZEVEN Dashboard",
+    "alternateName": "ZEVEN",
+    "description": "لوحة التحكم لبوت Discord",
+    "url": "https://ahmedgihr.github.io/ZEVEN-BOT/",
+    "inLanguage": "ar"
+  }
+  </script>
 </head>
 <body>
   <div class="app-shell">
     <aside class="sidebar" id="sidebar">
       <div class="brand">
         <div class="brand-mark">Z</div>
-        <div><strong>ZEVEN</strong><small>لوحة التحكم</small></div>
+        <div><strong>ZEVEN</strong><small>لوحة التحكم لبوت Discord</small></div>
         <button class="icon-btn close-menu" id="closeMenu" aria-label="إغلاق القائمة">×</button>
       </div>
 
@@ -75,7 +94,7 @@
       <section class="page active" id="page-overview">
         <div class="welcome-row">
           <div>
-            <div class="eyebrow">لوحة إدارة البوت</div>
+            <div class="eyebrow">لوحة التحكم لبوت Discord</div>
             <h1>أهلاً بك في <em>ZEVEN</em> 👋</h1>
             <p>تحكم ببوتك، تابع أنظمته، وأدر مجتمعك من مكان واحد.</p>
           </div>
@@ -89,21 +108,18 @@
             <small><i class="up">↗ 8.2%</i> عن الأسبوع الماضي</small>
             <div class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           </article>
-
           <article class="stat-card">
             <div class="stat-top"><span>أعضاء السيرفر</span><b class="stat-icon blue">♙</b></div>
             <strong>2,458</strong>
             <small><i class="up">↗ 12.5%</i> عن الأسبوع الماضي</small>
             <div class="mini-bars blue-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           </article>
-
           <article class="stat-card">
             <div class="stat-top"><span>الأحداث المسجلة</span><b class="stat-icon pink">◷</b></div>
             <strong>846</strong>
             <small><i class="up">↗ 4.3%</i> عن الأسبوع الماضي</small>
             <div class="mini-bars pink-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           </article>
-
           <article class="stat-card">
             <div class="stat-top"><span>حالة البوت</span><b class="stat-icon green">⌁</b></div>
             <strong class="online-text">تجريبي</strong>
@@ -118,7 +134,6 @@
               <div><h2>آخر النشاطات</h2><p>ملخص الأحداث التجريبية في السيرفر</p></div>
               <button class="text-btn" data-goto="logs">عرض الكل ←</button>
             </div>
-
             <div class="activity-list">
               <div class="activity">
                 <b class="activity-icon green">✓</b>
@@ -233,7 +248,7 @@
           <div class="panel form-panel">
             <div class="panel-head"><div><h2>إعدادات الرسالة</h2><p>خصص القناة والنص.</p></div></div>
             <label>قناة الترحيب <select><option>#・welcome</option><option>#・general</option></select></label>
-            <label>رسالة الترحيب <textarea rows="4">أهلاً {user} نورت سيرفرنا! نتمنى لك وقتاً ممتعاً 💜</textarea></label>
+            <label>رسالة الترحيب <textarea rows="4">أهلاً {user} نورت سيرفرنا! نتمنى لك وقتاً ممتعاً 🩵</textarea></label>
             <div class="toggle-row"><div><strong>تفعيل الترحيب</strong><small>إرسال رسالة عند انضمام عضو</small></div><label class="switch"><input type="checkbox" checked><span></span></label></div>
             <button class="primary-btn save-btn">حفظ التغييرات</button>
           </div>
@@ -244,7 +259,7 @@
               <div class="preview-avatar">Z</div>
               <div>
                 <strong>ZEVEN <small>BOT</small></strong>
-                <p>أهلاً <b>@NewMember</b> نورت سيرفرنا! نتمنى لك وقتاً ممتعاً 💜</p>
+                <p>أهلاً <b>@NewMember</b> نورت سيرفرنا! نتمنى لك وقتاً ممتعاً 🩵</p>
                 <small>اليوم في 02:26</small>
               </div>
             </div>
@@ -267,7 +282,7 @@
         </div>
       </section>
 
-      <footer>© 2026 ZEVEN Dashboard <span>صُنع لإدارة مجتمعك 💜</span></footer>
+      <footer>© 2026 ZEVEN Dashboard <span>صُنع لإدارة مجتمعك 🩵</span></footer>
     </main>
   </div>
 
