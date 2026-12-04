@@ -112,7 +112,7 @@ const translations = {
 
 let currentLanguage = localStorage.getItem('zeven-language') || 'en';
 let selectedLanguage = currentLanguage;
-let toastTimer;
+let toastTimer = null;
 
 if (!translations[currentLanguage]) {
   currentLanguage = 'en';
@@ -121,14 +121,20 @@ if (!translations[currentLanguage]) {
 
 function t(key) {
   return translations[currentLanguage]?.[key] ||
-         translations.en[key] ||
-         key;
+    translations.en[key] ||
+    key;
 }
+
+/* LANGUAGE */
 
 function translatePage() {
   document.querySelectorAll('[data-i18n]').forEach(element => {
     const key = element.dataset.i18n;
-    if (t(key)) element.textContent = t(key);
+    const translated = t(key);
+
+    if (translated) {
+      element.textContent = translated;
+    }
   });
 
   navItems.forEach(button => {
@@ -140,7 +146,8 @@ function translatePage() {
     }
   });
 
-  const dashboardLanguage = document.getElementById('dashboardLanguage');
+  const dashboardLanguage =
+    document.getElementById('dashboardLanguage');
 
   if (dashboardLanguage) {
     dashboardLanguage.value = currentLanguage;
@@ -169,6 +176,7 @@ function applyLanguage(language) {
   selectedLanguage = language;
 
   localStorage.setItem('zeven-language', language);
+
   translatePage();
 
   const activePage = document.querySelector('.page.active');
@@ -179,37 +187,6 @@ function applyLanguage(language) {
   }
 }
 
-function showPage(name) {
-  pages.forEach(page => {
-    page.classList.toggle('active', page.id === `page-${name}`);
-  });
-
-  navItems.forEach(button => {
-    button.classList.toggle('active', button.dataset.page === name);
-  });
-
-  if (crumb) {
-    crumb.textContent = t(name) || t('overview');
-  }
-
-  closeSidebar();
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function notify(message = t('saved')) {
-  if (!toast) return;
-
-  toast.textContent = message;
-  toast.classList.add('show');
-
-  clearTimeout(toastTimer);
-
-  toastTimer = setTimeout(() => {
-    toast.classList.remove('show');
-  }, 2400);
-}
-
-// فتح الداشبورد مباشرة عند اختيار اللغة
 function selectLanguage(language) {
   if (!translations[language]) return;
 
@@ -229,7 +206,6 @@ languageButtons.forEach(button => {
   });
 });
 
-// تشغيل شاشة البداية
 function initializeScreen() {
   const alreadySelected =
     localStorage.getItem('zeven-language-selected') === 'yes';
@@ -245,7 +221,73 @@ function initializeScreen() {
   }
 }
 
-// التنقل بين الصفحات
+/* SIDEBAR */
+
+function openSidebar() {
+  if (!sidebar || !overlay) return;
+
+  sidebar.classList.add('open');
+  overlay.classList.add('show');
+  document.body.classList.add('menu-open');
+}
+
+function closeSidebar() {
+  sidebar?.classList.remove('open');
+  overlay?.classList.remove('show');
+  document.body.classList.remove('menu-open');
+}
+
+function toggleSidebar() {
+  if (sidebar?.classList.contains('open')) {
+    closeSidebar();
+  } else {
+    openSidebar();
+  }
+}
+
+const menuBtn = document.getElementById('menuBtn');
+const closeMenu = document.getElementById('closeMenu');
+
+menuBtn?.addEventListener('click', event => {
+  event.preventDefault();
+  event.stopPropagation();
+  toggleSidebar();
+});
+
+closeMenu?.addEventListener('click', event => {
+  event.preventDefault();
+  closeSidebar();
+});
+
+overlay?.addEventListener('click', closeSidebar);
+
+/* NAVIGATION */
+
+function showPage(name) {
+  const targetPage = document.getElementById(`page-${name}`);
+
+  if (!targetPage) return;
+
+  pages.forEach(page => {
+    page.classList.toggle('active', page === targetPage);
+  });
+
+  navItems.forEach(button => {
+    button.classList.toggle('active', button.dataset.page === name);
+  });
+
+  if (crumb) {
+    crumb.textContent = t(name);
+  }
+
+  closeSidebar();
+
+  window.scrollTo({
+    top: 0,
+    behavior: 'smooth'
+  });
+}
+
 navItems.forEach(button => {
   button.addEventListener('click', () => {
     showPage(button.dataset.page);
@@ -258,46 +300,31 @@ document.querySelectorAll('[data-goto]').forEach(button => {
   });
 });
 
-// القائمة الجانبية
-function openSidebar() {
-  sidebar?.classList.add('open');
-  overlay?.classList.add('show');
-  document.body.classList.add('menu-open');
+/* TOAST */
+
+function notify(message = t('saved')) {
+  if (!toast) return;
+
+  toast.textContent = message;
+  toast.classList.add('show');
+
+  clearTimeout(toastTimer);
+
+  toastTimer = setTimeout(() => {
+    toast.classList.remove('show');
+  }, 2400);
 }
 
-function closeSidebar() {
-  sidebar?.classList.remove('open');
-  overlay?.classList.remove('show');
-  document.body.classList.remove('menu-open');
-}
+/* SAVE BUTTONS */
 
-document.getElementById('menuBtn')?.addEventListener('click', event => {
-  event.preventDefault();
-
-  if (sidebar?.classList.contains('open')) {
-    closeSidebar();
-  } else {
-    openSidebar();
-  }
-});
-
-document.getElementById('closeMenu')?.addEventListener('click', closeSidebar);
-
-overlay?.addEventListener('click', closeSidebar);
-
-// إغلاق القائمة عند اختيار أي صفحة
-navItems.forEach(button => {
-  button.addEventListener('click', closeSidebar);
-});
-
-// حفظ التغييرات
 document.querySelectorAll('.save-btn:not(#saveName)').forEach(button => {
   button.addEventListener('click', () => {
     notify();
   });
 });
 
-// تغيير اسم البوت
+/* BOT NAME */
+
 document.getElementById('saveName')?.addEventListener('click', () => {
   const name =
     document.getElementById('botName')?.value.trim() || 'ZEVEN';
@@ -317,20 +344,26 @@ document.getElementById('saveName')?.addEventListener('click', () => {
   notify(t('updated'));
 });
 
-// خيارات التشغيل والإيقاف
+/* SWITCHES */
+
 document.querySelectorAll('.switch input').forEach(input => {
   input.addEventListener('change', () => {
     notify(t('option'));
   });
 });
 
-// تغيير اللغة من الإعدادات
+/* SETTINGS LANGUAGE */
+
 document.getElementById('dashboardLanguage')?.addEventListener('change', event => {
   applyLanguage(event.target.value);
   notify(t('saved'));
 });
 
-// تشغيل الموقع
+/* START */
+
 translatePage();
 initializeScreen();
-showPage('overview');
+
+if (localStorage.getItem('zeven-language-selected') === 'yes') {
+  showPage('overview');
+}
