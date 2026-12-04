@@ -91,6 +91,47 @@
   </section>
 
 
+  <!-- DISCORD LOGIN -->
+  <section class="language-screen login-screen" id="loginScreen" hidden>
+    <div class="language-box login-box">
+
+      <div class="language-logo">Z</div>
+
+      <h1>ZEVEN</h1>
+
+      <p class="language-subtitle" data-i18n="loginSubtitle">
+        Sign in to access your dashboard
+      </p>
+
+      <div class="login-divider"></div>
+
+      <h2 data-i18n="loginTitle">Welcome to ZEVEN</h2>
+
+      <p class="login-description" data-i18n="loginDescription">
+        Connect your Discord account to continue.
+      </p>
+
+      <button
+        type="button"
+        class="discord-login-btn"
+        id="loginDiscordBtn"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path fill="currentColor" d="M19.7 5.1a19.5 19.5 0 0 0-4.8-1.5l-.6 1.2a18 18 0 0 0-4.6 0l-.6-1.2a19.5 19.5 0 0 0-4.8 1.5C1.3 9.5.5 13.8.9 18.1a19.8 19.8 0 0 0 5.9 3l1.3-2.1-2-1a12.7 12.7 0 0 0 .9-.7 13.8 13.8 0 0 0 10 0l.9.7-2 1 1.3 2.1a19.8 19.8 0 0 0 5.9-3c.5-5-.8-9.3-3.4-13zM8.5 15.2c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm7 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/>
+        </svg>
+        <span data-i18n="loginWithDiscord">Continue with Discord</span>
+      </button>
+
+      <p class="login-status" id="loginStatus" role="status" aria-live="polite"></p>
+
+      <div class="login-footer">
+        <span data-i18n="loginSecure">Secure authentication powered by Discord</span>
+      </div>
+
+    </div>
+  </section>
+
+
   <!-- MAIN APPLICATION -->
   <div class="app-shell" id="appShell" hidden>
 
@@ -174,12 +215,18 @@
         </div>
 
         <div class="profile">
-          <div class="profile-avatar">Z</div>
-          <div>
-            <strong data-i18n="demoUser">Demo User</strong>
-            <small data-i18n="demoAccount">Demo account</small>
+          <div class="profile-avatar" id="profileAvatar">Z</div>
+          <div class="profile-info">
+            <strong id="profileName" data-i18n="demoUser">Demo User</strong>
+            <small id="profileEmail" data-i18n="demoAccount">Demo account</small>
           </div>
-          <span class="dots">•••</span>
+          <button
+            class="logout-btn"
+            id="logoutBtn"
+            type="button"
+            data-i18n="logout"
+            title="Sign out"
+          >Logout</button>
         </div>
 
       </div>
@@ -203,7 +250,7 @@
             <span data-i18n="demoMode">DEMO MODE</span>
           </span>
           <button class="icon-btn" type="button" title="Notifications" aria-label="Notifications">♧</button>
-          <div class="top-avatar">Z</div>
+          <div class="top-avatar" id="topAvatar">Z</div>
         </div>
 
       </header>
@@ -762,6 +809,10 @@
   <div class="toast" id="toast" data-i18n="savedSuccessfully">Saved successfully</div>
   <div class="overlay" id="overlay"></div>
 
+  <!-- SUPABASE AUTH LIBRARY -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+  <!-- APP SCRIPT -->
   <script src="app.js"></script>
 
 </body>
