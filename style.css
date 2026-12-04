@@ -25,7 +25,6 @@ body {
   font-size: 14px;
 }
 
-body[dir="rtl"],
 html[dir="rtl"] body {
   font-family: 'Cairo', Tahoma, Arial, sans-serif;
 }
@@ -36,10 +35,6 @@ button, input, textarea, select {
 
 button {
   -webkit-tap-highlight-color: transparent;
-}
-
-.app-shell {
-  min-height: 100vh;
 }
 
 /* LANGUAGE SCREEN */
@@ -55,7 +50,7 @@ button {
     var(--bg);
 }
 
-.language-card {
+.language-box {
   width: 100%;
   max-width: 620px;
   padding: 35px;
@@ -81,13 +76,13 @@ button {
   box-shadow: 0 5px 25px #159fc433;
 }
 
-.language-card h1 {
+.language-box h1 {
   font-size: 25px;
   margin: 0 0 8px;
   letter-spacing: 2px;
 }
 
-.language-card > p {
+.language-subtitle {
   color: var(--muted);
   font-size: 12px;
   margin: 0 0 27px;
@@ -97,7 +92,7 @@ button {
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: 11px;
-  text-align: left;
+  text-align: start;
 }
 
 .language-option {
@@ -120,13 +115,13 @@ button {
   transform: translateY(-2px);
 }
 
-.language-option.active {
+.language-option.selected {
   border-color: var(--cyan);
   background: #153044;
   box-shadow: inset 0 0 0 1px #39b9df44;
 }
 
-.language-option .flag {
+.language-option span {
   font-size: 24px;
 }
 
@@ -135,14 +130,7 @@ button {
   font-size: 12px;
 }
 
-.language-option small {
-  display: block;
-  color: var(--muted);
-  font-size: 10px;
-  margin-top: 3px;
-}
-
-.language-continue {
+.language-confirm {
   width: 100%;
   margin-top: 22px;
   padding: 13px;
@@ -155,17 +143,36 @@ button {
   transition: .2s;
 }
 
-.language-continue:hover {
+.language-confirm:hover {
   filter: brightness(1.12);
 }
 
-.language-footer {
+.language-box > small {
+  display: block;
   color: #718897;
   font-size: 10px;
   margin-top: 20px;
 }
 
+/* LANGUAGE / APP VISIBILITY */
+
+#appShell {
+  display: none;
+}
+
+#appShell.visible {
+  display: block;
+}
+
+.language-screen.hidden {
+  display: none;
+}
+
 /* MAIN LAYOUT */
+
+.app-shell {
+  min-height: 100vh;
+}
 
 .sidebar {
   width: 260px;
@@ -289,10 +296,15 @@ html[dir="ltr"] .sidebar {
   transition: .2s;
 }
 
-.nav-item span {
+.nav-item span:first-child {
   width: 20px;
+  flex-shrink: 0;
   text-align: center;
   font-size: 17px;
+}
+
+.nav-item span:last-child {
+  font-size: 12px;
 }
 
 .nav-item:hover {
@@ -1227,11 +1239,11 @@ footer {
     align-self: flex-start;
   }
 
-  .language-card {
+  .language-box {
     padding: 23px 16px;
   }
 
-  .language-card h1 {
+  .language-box h1 {
     font-size: 21px;
   }
 
@@ -1245,7 +1257,7 @@ footer {
     gap: 8px;
   }
 
-  .language-option .flag {
+  .language-option span {
     font-size: 20px;
   }
 }
