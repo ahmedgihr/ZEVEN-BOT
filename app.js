@@ -2,9 +2,36 @@
 /* =========================================
    ZEVEN DASHBOARD — APP.JS
    Discord Authentication + 7 Languages
+   Complete Fixed Version
 ========================================= */
 
-/* DOM ELEMENTS */
+/* =========================================
+   FIX SCREEN STRUCTURE
+========================================= */
+
+// إذا كانت شاشة الدخول داخل شاشة اللغة، ننقلها خارجها
+// حتى نكدر نظهر كل شاشة بصورة مستقلة.
+
+const initialLanguageScreen =
+  document.getElementById('languageScreen');
+
+const initialLoginScreen =
+  document.getElementById('loginScreen');
+
+if (
+  initialLanguageScreen &&
+  initialLoginScreen &&
+  initialLanguageScreen.contains(initialLoginScreen)
+) {
+  initialLanguageScreen.insertAdjacentElement(
+    'afterend',
+    initialLoginScreen
+  );
+}
+
+/* =========================================
+   DOM ELEMENTS
+========================================= */
 
 const pages = [...document.querySelectorAll('.page')];
 const navItems = [...document.querySelectorAll('.nav-item')];
@@ -23,7 +50,9 @@ const loginDiscordBtn = document.getElementById('loginDiscordBtn');
 const loginStatus = document.getElementById('loginStatus');
 const logoutBtn = document.getElementById('logoutBtn');
 
-/* STORAGE */
+/* =========================================
+   STORAGE
+========================================= */
 
 const LANGUAGE_KEY = 'zeven-language';
 const FIRST_VISIT_KEY = 'zeven-language-selected';
@@ -31,6 +60,7 @@ const FIRST_VISIT_KEY = 'zeven-language-selected';
 let currentLanguage = localStorage.getItem(LANGUAGE_KEY) || 'en';
 let currentUser = null;
 let toastTimer = null;
+let supabaseClient = null;
 
 /* =========================================
    TRANSLATIONS
@@ -453,27 +483,44 @@ const LANGUAGES = {
 
 };
 
-/* LANGUAGE VALIDATION */
+/* =========================================
+   LANGUAGE VALIDATION
+========================================= */
 
 if (!LANGUAGES[currentLanguage]) {
   currentLanguage = 'en';
 }
 
 /* =========================================
-   SUPABASE
+   SUPABASE INITIALIZATION
 ========================================= */
 
-const supabaseClient = window.supabase.createClient(
-  'https://dqsupjnwwwkvnlnwzspp.supabase.co',
-  'sb_publishable_krYR1RqT60qAPdcw8S2vOw_IKEkvE9Y'
-);
+try {
+  if (
+    window.supabase &&
+    typeof window.supabase.createClient === 'function'
+  ) {
+    supabaseClient = window.supabase.createClient(
+      'https://dqsupjnwwwkvnlnwzspp.supabase.co',
+      'sb_publishable_krYR1RqT60qAPdcw8S2vOw_IKEkvE9Y'
+    );
+  } else {
+    console.error('Supabase library is not loaded.');
+  }
+} catch (error) {
+  console.error('Supabase initialization error:', error);
+}
 
-/* TRANSLATION HELPER */
+/* =========================================
+   TRANSLATION HELPER
+========================================= */
 
 function t(key) {
-  return LANGUAGES[currentLanguage]?.[key] ??
-         LANGUAGES.en[key] ??
-         key;
+  return (
+    LANGUAGES[currentLanguage]?.[key] ||
+    LANGUAGES.en[key] ||
+    key
+  );
 }
 
 /* =========================================
@@ -481,26 +528,24 @@ function t(key) {
 ========================================= */
 
 function translatePage() {
-
   document.querySelectorAll('[data-i18n]').forEach(element => {
     const key = element.dataset.i18n;
-    const translation = t(key);
 
-    if (translation !== key) {
-      element.textContent = translation;
-    }
+    if (
+      element.id === 'loginDiscordBtn' ||
+      element.id === 'logoutBtn'
+    ) return;
+
+    element.textContent = t(key);
   });
 
   document.querySelectorAll('[data-i18n-placeholder]').forEach(element => {
     const key = element.dataset.i18nPlaceholder;
-    const translation = t(key);
-
-    if (translation !== key) {
-      element.placeholder = translation;
-    }
+    element.placeholder = t(key);
   });
 
-  const languageSelect = document.getElementById('dashboardLanguage');
+  const languageSelect =
+    document.getElementById('dashboardLanguage');
 
   if (languageSelect) {
     languageSelect.value = currentLanguage;
@@ -538,7 +583,6 @@ function translatePage() {
 ========================================= */
 
 function updateLoginTranslations() {
-
   const ids = {
     loginTitle: 'loginTitle',
     loginSubtitle: 'loginSubtitle',
@@ -555,20 +599,20 @@ function updateLoginTranslations() {
   });
 
   if (loginDiscordBtn) {
-    const buttonText = loginDiscordBtn.querySelector('span');
+    const span = loginDiscordBtn.querySelector('span');
 
-    if (buttonText) {
-      buttonText.textContent = t('loginWithDiscord');
+    if (span) {
+      span.textContent = t('loginWithDiscord');
     } else {
       loginDiscordBtn.textContent = t('loginWithDiscord');
     }
   }
 
   if (logoutBtn) {
-    const logoutText = logoutBtn.querySelector('span');
+    const span = logoutBtn.querySelector('span');
 
-    if (logoutText) {
-      logoutText.textContent = t('logout');
+    if (span) {
+      span.textContent = t('logout');
     } else {
       logoutBtn.textContent = t('logout');
     }
@@ -580,45 +624,51 @@ function updateLoginTranslations() {
 ========================================= */
 
 function hideAllScreens() {
-
   [languageScreen, loginScreen, appShell].forEach(screen => {
-
     if (!screen) return;
 
     screen.hidden = true;
     screen.classList.add('hidden');
     screen.classList.remove('visible');
-
   });
-
 }
 
 function showLanguageScreen() {
-
   hideAllScreens();
 
   if (languageScreen) {
     languageScreen.hidden = false;
     languageScreen.classList.remove('hidden');
+    languageScreen.classList.add('visible');
   }
 
+  closeSidebar();
 }
 
 function showLoginScreen() {
-
   hideAllScreens();
 
   if (loginScreen) {
     loginScreen.hidden = false;
     loginScreen.classList.remove('hidden');
+    loginScreen.classList.add('visible');
+  }
+
+  if (loginStatus) {
+    loginStatus.hidden = true;
+    loginStatus.textContent = '';
+    loginStatus.classList.remove('error');
+  }
+
+  if (loginDiscordBtn) {
+    loginDiscordBtn.disabled = false;
   }
 
   updateLoginTranslations();
-
+  closeSidebar();
 }
 
 function showDashboard() {
-
   if (!currentUser) {
     showLoginScreen();
     return;
@@ -628,13 +678,12 @@ function showDashboard() {
 
   if (appShell) {
     appShell.hidden = false;
-    appShell.classList.add('visible');
     appShell.classList.remove('hidden');
+    appShell.classList.add('visible');
   }
 
-  showPage('overview');
   updateProfile(currentUser);
-
+  showPage('overview');
 }
 
 /* =========================================
@@ -642,7 +691,6 @@ function showDashboard() {
 ========================================= */
 
 function applyLanguage(language) {
-
   if (!LANGUAGES[language]) return;
 
   currentLanguage = language;
@@ -650,11 +698,9 @@ function applyLanguage(language) {
   localStorage.setItem(LANGUAGE_KEY, language);
 
   translatePage();
-
 }
 
 function selectLanguage(language) {
-
   if (!LANGUAGES[language]) return;
 
   applyLanguage(language);
@@ -666,17 +712,19 @@ function selectLanguage(language) {
   } else {
     showLoginScreen();
   }
-
 }
 
-/* LANGUAGE BUTTONS */
+/* =========================================
+   LANGUAGE BUTTONS
+========================================= */
 
 languageButtons.forEach(button => {
+  button.addEventListener('click', event => {
+    event.preventDefault();
+    event.stopPropagation();
 
-  button.addEventListener('click', () => {
     selectLanguage(button.dataset.lang);
   });
-
 });
 
 /* =========================================
@@ -684,7 +732,6 @@ languageButtons.forEach(button => {
 ========================================= */
 
 function updateProfile(user) {
-
   if (!user) return;
 
   const metadata = user.user_metadata || {};
@@ -705,13 +752,20 @@ function updateProfile(user) {
     metadata.picture ||
     '';
 
-  if (!avatar && metadata.provider_id && metadata.avatar) {
+  if (
+    !avatar &&
+    metadata.provider_id &&
+    metadata.avatar
+  ) {
     avatar =
       `https://cdn.discordapp.com/avatars/${metadata.provider_id}/${metadata.avatar}.png`;
   }
 
-  const profileName = document.getElementById('profileName');
-  const profileEmail = document.getElementById('profileEmail');
+  const profileName =
+    document.getElementById('profileName');
+
+  const profileEmail =
+    document.getElementById('profileEmail');
 
   if (profileName) {
     profileName.textContent = username;
@@ -727,11 +781,9 @@ function updateProfile(user) {
   ];
 
   avatarElements.forEach(element => {
-
     if (!element) return;
 
     if (avatar && avatar.startsWith('https://')) {
-
       if (element.tagName === 'IMG') {
         element.src = avatar;
         element.alt = username;
@@ -741,20 +793,17 @@ function updateProfile(user) {
         element.style.backgroundPosition = 'center';
         element.textContent = '';
       }
-
     } else {
-
       if (element.tagName === 'IMG') {
         element.removeAttribute('src');
         element.alt = username;
       } else {
-        element.textContent = username.charAt(0).toUpperCase();
+        element.style.backgroundImage = '';
+        element.textContent =
+          username.charAt(0).toUpperCase();
       }
-
     }
-
   });
-
 }
 
 /* =========================================
@@ -762,138 +811,135 @@ function updateProfile(user) {
 ========================================= */
 
 function setLoginStatus(message, isError = false) {
-
   if (!loginStatus) return;
 
   loginStatus.textContent = message;
   loginStatus.hidden = false;
   loginStatus.classList.toggle('error', isError);
-
 }
 
 /* =========================================
    DISCORD LOGIN
 ========================================= */
 
-loginDiscordBtn?.addEventListener('click', async () => {
+loginDiscordBtn?.addEventListener('click', async event => {
+  event.preventDefault();
 
   if (loginDiscordBtn.disabled) return;
+
+  if (!supabaseClient) {
+    setLoginStatus(t('loginError'), true);
+    return;
+  }
 
   loginDiscordBtn.disabled = true;
 
   setLoginStatus(t('loginLoading'));
 
   try {
-
-    const { error } = await supabaseClient.auth.signInWithOAuth({
-
-      provider: 'discord',
-
-      options: {
-        redirectTo:
-          window.location.origin + window.location.pathname
-      }
-
-    });
+    const { error } =
+      await supabaseClient.auth.signInWithOAuth({
+        provider: 'discord',
+        options: {
+          redirectTo:
+            window.location.origin +
+            window.location.pathname
+        }
+      });
 
     if (error) {
       throw error;
     }
-
   } catch (error) {
-
     console.error('Discord login error:', error);
 
     setLoginStatus(t('loginError'), true);
 
     loginDiscordBtn.disabled = false;
-
   }
-
 });
 
 /* =========================================
    LOGOUT
 ========================================= */
 
-logoutBtn?.addEventListener('click', async () => {
+logoutBtn?.addEventListener('click', async event => {
+  event.preventDefault();
 
   logoutBtn.disabled = true;
 
   try {
+    if (supabaseClient) {
+      const { error } =
+        await supabaseClient.auth.signOut();
 
-    const { error } = await supabaseClient.auth.signOut();
-
-    if (error) {
-      throw error;
+      if (error) throw error;
     }
 
     currentUser = null;
+
     showLoginScreen();
-
   } catch (error) {
-
     console.error('Logout error:', error);
 
     notify(t('loginError'));
-
   } finally {
-
     logoutBtn.disabled = false;
-
   }
-
 });
 
 /* =========================================
    AUTHENTICATION STATE
 ========================================= */
 
-supabaseClient.auth.onAuthStateChange((event, session) => {
+if (supabaseClient) {
+  supabaseClient.auth.onAuthStateChange((event, session) => {
+    currentUser = session?.user || null;
 
-  currentUser = session?.user || null;
+    const languageSelected =
+      localStorage.getItem(FIRST_VISIT_KEY) === 'yes';
 
-  const languageSelected =
-    localStorage.getItem(FIRST_VISIT_KEY) === 'yes';
+    if (event === 'SIGNED_OUT') {
+      currentUser = null;
 
-  if (event === 'SIGNED_OUT') {
+      if (languageSelected) {
+        showLoginScreen();
+      } else {
+        showLanguageScreen();
+      }
 
-    if (languageSelected) {
-      showLoginScreen();
-    } else {
-      showLanguageScreen();
+      return;
     }
 
-    return;
-  }
-
-  if (currentUser) {
-
-    updateProfile(currentUser);
-
-    if (languageSelected) {
+    if (currentUser && languageSelected) {
+      updateProfile(currentUser);
       showDashboard();
     }
-
-  }
-
-});
+  });
+}
 
 /* =========================================
    INITIAL SCREEN
 ========================================= */
 
 async function initializeScreen() {
-
   const alreadySelected =
     localStorage.getItem(FIRST_VISIT_KEY) === 'yes';
 
-  if (alreadySelected) {
-    applyLanguage(currentLanguage);
+  if (!alreadySelected) {
+    showLanguageScreen();
+    return;
+  }
+
+  applyLanguage(currentLanguage);
+
+  if (!supabaseClient) {
+    currentUser = null;
+    showLoginScreen();
+    return;
   }
 
   try {
-
     const { data, error } =
       await supabaseClient.auth.getSession();
 
@@ -902,21 +948,9 @@ async function initializeScreen() {
     }
 
     currentUser = data.session?.user || null;
-
   } catch (error) {
-
     console.error('Session check error:', error);
-
     currentUser = null;
-
-  }
-
-  if (!alreadySelected) {
-
-    showLanguageScreen();
-
-    return;
-
   }
 
   if (currentUser) {
@@ -924,7 +958,6 @@ async function initializeScreen() {
   } else {
     showLoginScreen();
   }
-
 }
 
 /* =========================================
@@ -932,53 +965,43 @@ async function initializeScreen() {
 ========================================= */
 
 function openSidebar() {
-
   if (!sidebar || !overlay) return;
 
   sidebar.classList.add('open');
   overlay.classList.add('show');
 
   document.body.classList.add('menu-open');
-
 }
 
 function closeSidebar() {
-
   sidebar?.classList.remove('open');
   overlay?.classList.remove('show');
 
   document.body.classList.remove('menu-open');
-
 }
 
 function toggleSidebar() {
-
   if (sidebar?.classList.contains('open')) {
     closeSidebar();
   } else {
     openSidebar();
   }
-
 }
 
 const menuBtn = document.getElementById('menuBtn');
 const closeMenu = document.getElementById('closeMenu');
 
 menuBtn?.addEventListener('click', event => {
-
   event.preventDefault();
   event.stopPropagation();
 
   toggleSidebar();
-
 });
 
 closeMenu?.addEventListener('click', event => {
-
   event.preventDefault();
 
   closeSidebar();
-
 });
 
 overlay?.addEventListener('click', closeSidebar);
@@ -988,7 +1011,6 @@ overlay?.addEventListener('click', closeSidebar);
 ========================================= */
 
 function showPage(name) {
-
   if (!currentUser) {
     showLoginScreen();
     return;
@@ -1000,7 +1022,10 @@ function showPage(name) {
   if (!targetPage) return;
 
   pages.forEach(page => {
-    page.classList.toggle('active', page === targetPage);
+    page.classList.toggle(
+      'active',
+      page === targetPage
+    );
   });
 
   navItems.forEach(button => {
@@ -1020,23 +1045,22 @@ function showPage(name) {
     top: 0,
     behavior: 'smooth'
   });
-
 }
 
 navItems.forEach(button => {
+  button.addEventListener('click', event => {
+    event.preventDefault();
 
-  button.addEventListener('click', () => {
     showPage(button.dataset.page);
   });
-
 });
 
 document.querySelectorAll('[data-goto]').forEach(button => {
+  button.addEventListener('click', event => {
+    event.preventDefault();
 
-  button.addEventListener('click', () => {
     showPage(button.dataset.goto);
   });
-
 });
 
 /* =========================================
@@ -1044,7 +1068,6 @@ document.querySelectorAll('[data-goto]').forEach(button => {
 ========================================= */
 
 function notify(message = t('saved')) {
-
   if (!toast) return;
 
   toast.textContent = message;
@@ -1055,7 +1078,6 @@ function notify(message = t('saved')) {
   toastTimer = setTimeout(() => {
     toast.classList.remove('show');
   }, 2400);
-
 }
 
 /* =========================================
@@ -1063,19 +1085,23 @@ function notify(message = t('saved')) {
 ========================================= */
 
 document.querySelectorAll('.save-btn:not(#saveName)').forEach(button => {
+  button.addEventListener('click', event => {
+    event.preventDefault();
 
-  button.addEventListener('click', () => {
     notify(t('saved'));
   });
-
 });
 
-/* BOT NAME */
+/* =========================================
+   BOT NAME
+========================================= */
 
-document.getElementById('saveName')?.addEventListener('click', () => {
+document.getElementById('saveName')?.addEventListener('click', event => {
+  event.preventDefault();
 
   const name =
-    document.getElementById('botName')?.value.trim() || 'ZEVEN';
+    document.getElementById('botName')?.value.trim() ||
+    'ZEVEN';
 
   const brandName =
     document.querySelector('.brand strong');
@@ -1085,7 +1111,6 @@ document.getElementById('saveName')?.addEventListener('click', () => {
   }
 
   notify(t('updated'));
-
 });
 
 /* =========================================
@@ -1093,11 +1118,9 @@ document.getElementById('saveName')?.addEventListener('click', () => {
 ========================================= */
 
 document.querySelectorAll('.switch input').forEach(input => {
-
   input.addEventListener('change', () => {
     notify(t('option'));
   });
-
 });
 
 /* =========================================
@@ -1107,7 +1130,6 @@ document.querySelectorAll('.switch input').forEach(input => {
 document.getElementById('dashboardLanguage')?.addEventListener(
   'change',
   event => {
-
     const newLanguage = event.target.value;
 
     if (!LANGUAGES[newLanguage]) return;
@@ -1115,7 +1137,6 @@ document.getElementById('dashboardLanguage')?.addEventListener(
     applyLanguage(newLanguage);
 
     notify(t('saved'));
-
   }
 );
 
