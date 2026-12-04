@@ -9,7 +9,6 @@ const toast = document.getElementById('toast');
 
 const languageScreen = document.getElementById('languageScreen');
 const appShell = document.getElementById('appShell');
-const confirmLanguage = document.getElementById('confirmLanguage');
 const languageButtons = [...document.querySelectorAll('[data-lang]')];
 
 const translations = {
@@ -126,18 +125,12 @@ function t(key) {
          key;
 }
 
-// ترجمة العناصر التي تحمل data-i18n
 function translatePage() {
   document.querySelectorAll('[data-i18n]').forEach(element => {
     const key = element.dataset.i18n;
-    const translated = t(key);
-
-    if (translated) {
-      element.textContent = translated;
-    }
+    if (t(key)) element.textContent = t(key);
   });
 
-  // تحديث أسماء صفحات القائمة مع الحفاظ على الأيقونات
   navItems.forEach(button => {
     const page = button.dataset.page;
     const label = button.querySelector('[data-i18n]');
@@ -147,13 +140,12 @@ function translatePage() {
     }
   });
 
-  // تحديث قائمة اللغة في الإعدادات
   const dashboardLanguage = document.getElementById('dashboardLanguage');
+
   if (dashboardLanguage) {
     dashboardLanguage.value = currentLanguage;
   }
 
-  // تحديث أزرار اختيار اللغة
   languageButtons.forEach(button => {
     button.classList.toggle(
       'selected',
@@ -161,7 +153,6 @@ function translatePage() {
     );
   });
 
-  // تحديث اتجاه الموقع
   const isArabic = currentLanguage === 'ar';
 
   document.documentElement.lang = currentLanguage;
@@ -178,7 +169,6 @@ function applyLanguage(language) {
   selectedLanguage = language;
 
   localStorage.setItem('zeven-language', language);
-
   translatePage();
 
   const activePage = document.querySelector('.page.active');
@@ -202,9 +192,7 @@ function showPage(name) {
     crumb.textContent = t(name) || t('overview');
   }
 
-  sidebar?.classList.remove('open');
-  overlay?.classList.remove('show');
-
+  closeSidebar();
   window.scrollTo({ top: 0, behavior: 'smooth' });
 }
 
@@ -221,23 +209,11 @@ function notify(message = t('saved')) {
   }, 2400);
 }
 
-// اختيار اللغة من الشاشة الأولى
-languageButtons.forEach(button => {
-  button.addEventListener('click', () => {
-    selectedLanguage = button.dataset.lang;
+// فتح الداشبورد مباشرة عند اختيار اللغة
+function selectLanguage(language) {
+  if (!translations[language]) return;
 
-    languageButtons.forEach(item => {
-      item.classList.toggle(
-        'selected',
-        item.dataset.lang === selectedLanguage
-      );
-    });
-  });
-});
-
-// زر المتابعة
-confirmLanguage?.addEventListener('click', () => {
-  applyLanguage(selectedLanguage);
+  applyLanguage(language);
 
   localStorage.setItem('zeven-language-selected', 'yes');
 
@@ -245,9 +221,15 @@ confirmLanguage?.addEventListener('click', () => {
   appShell?.classList.add('visible');
 
   showPage('overview');
+}
+
+languageButtons.forEach(button => {
+  button.addEventListener('click', () => {
+    selectLanguage(button.dataset.lang);
+  });
 });
 
-// إظهار شاشة اللغة أول مرة فقط
+// تشغيل شاشة البداية
 function initializeScreen() {
   const alreadySelected =
     localStorage.getItem('zeven-language-selected') === 'yes';
@@ -270,27 +252,42 @@ navItems.forEach(button => {
   });
 });
 
-// أزرار الانتقال الداخلية
 document.querySelectorAll('[data-goto]').forEach(button => {
   button.addEventListener('click', () => {
     showPage(button.dataset.goto);
   });
 });
 
-// القائمة الجانبية للموبايل
-document.getElementById('menuBtn')?.addEventListener('click', () => {
+// القائمة الجانبية
+function openSidebar() {
   sidebar?.classList.add('open');
   overlay?.classList.add('show');
-});
+  document.body.classList.add('menu-open');
+}
 
-document.getElementById('closeMenu')?.addEventListener('click', () => {
+function closeSidebar() {
   sidebar?.classList.remove('open');
   overlay?.classList.remove('show');
+  document.body.classList.remove('menu-open');
+}
+
+document.getElementById('menuBtn')?.addEventListener('click', event => {
+  event.preventDefault();
+
+  if (sidebar?.classList.contains('open')) {
+    closeSidebar();
+  } else {
+    openSidebar();
+  }
 });
 
-overlay?.addEventListener('click', () => {
-  sidebar?.classList.remove('open');
-  overlay?.classList.remove('show');
+document.getElementById('closeMenu')?.addEventListener('click', closeSidebar);
+
+overlay?.addEventListener('click', closeSidebar);
+
+// إغلاق القائمة عند اختيار أي صفحة
+navItems.forEach(button => {
+  button.addEventListener('click', closeSidebar);
 });
 
 // حفظ التغييرات
