@@ -16,7 +16,6 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
   <link rel="stylesheet" href="style.css">
 
   <script type="application/ld+json">
@@ -39,7 +38,6 @@
     <div class="language-box">
 
       <div class="language-logo">Z</div>
-
       <h1>ZEVEN</h1>
 
       <p class="language-subtitle" data-i18n="chooseLanguage">
@@ -48,41 +46,42 @@
 
       <div class="language-grid">
 
-        <button class="language-option selected" data-lang="en">
-          <span>🇬🇧</span>
-          <strong>English</strong>
-        </button>
-
-        <button class="language-option" data-lang="ar">
+        <button type="button" class="language-option" data-lang="ar">
           <span>🇸🇦</span>
           <strong>العربية</strong>
         </button>
 
-        <button class="language-option" data-lang="zh">
+        <button type="button" class="language-option" data-lang="en">
+          <span>🇬🇧</span>
+          <strong>English</strong>
+        </button>
+
+        <button type="button" class="language-option" data-lang="zh">
           <span>🇨🇳</span>
           <strong>中文</strong>
         </button>
 
-        <button class="language-option" data-lang="ru">
-          <span>🇷🇺</span>
-          <strong>Русский</strong>
-        </button>
-
-        <button class="language-option" data-lang="fr">
+        <button type="button" class="language-option" data-lang="fr">
           <span>🇫🇷</span>
           <strong>Français</strong>
         </button>
 
-        <button class="language-option" data-lang="de">
+        <button type="button" class="language-option" data-lang="de">
           <span>🇩🇪</span>
           <strong>Deutsch</strong>
         </button>
 
-      </div>
+        <button type="button" class="language-option" data-lang="ja">
+          <span>🇯🇵</span>
+          <strong>日本語</strong>
+        </button>
 
-      <button class="language-confirm" id="confirmLanguage" data-i18n="continue">
-        Continue
-      </button>
+        <button type="button" class="language-option" data-lang="ru">
+          <span>🇷🇺</span>
+          <strong>Русский</strong>
+        </button>
+
+      </div>
 
       <small data-i18n="languageNote">
         Select your language to continue to ZEVEN
@@ -93,66 +92,72 @@
 
 
   <!-- MAIN APPLICATION -->
-  <div class="app-shell" id="appShell">
+  <div class="app-shell" id="appShell" hidden>
 
     <aside class="sidebar" id="sidebar">
 
       <div class="brand">
         <div class="brand-mark">Z</div>
+
         <div>
           <strong>ZEVEN</strong>
           <small data-i18n="dashboardSubtitle">Discord Bot Dashboard</small>
         </div>
-        <button class="icon-btn close-menu" id="closeMenu" aria-label="Close menu">×</button>
+
+        <button class="icon-btn close-menu" id="closeMenu" type="button" aria-label="Close menu">×</button>
       </div>
 
       <div class="server-card">
         <div class="server-avatar">Z</div>
+
         <div class="server-info">
           <strong data-i18n="demoServer">Demo Server</strong>
-          <small>Demo Server</small>
+          <small data-i18n="demoServer">Demo Server</small>
         </div>
+
         <span class="chevron">⌄</span>
       </div>
 
       <div class="nav-label" data-i18n="mainMenu">MAIN MENU</div>
 
       <nav class="nav">
-        <button class="nav-item active" data-page="overview">
+
+        <button class="nav-item active" type="button" data-page="overview">
           <span>▦</span>
           <span data-i18n="overview">Overview</span>
         </button>
 
-        <button class="nav-item" data-page="tickets">
+        <button class="nav-item" type="button" data-page="tickets">
           <span>▤</span>
           <span data-i18n="tickets">Tickets & Support</span>
         </button>
 
-        <button class="nav-item" data-page="logs">
+        <button class="nav-item" type="button" data-page="logs">
           <span>◷</span>
           <span data-i18n="logs">Activity Logs</span>
         </button>
 
-        <button class="nav-item" data-page="games">
+        <button class="nav-item" type="button" data-page="games">
           <span>♟</span>
           <span data-i18n="games">Games</span>
         </button>
 
-        <button class="nav-item" data-page="security">
+        <button class="nav-item" type="button" data-page="security">
           <span>⬡</span>
           <span data-i18n="security">Security</span>
         </button>
 
-        <button class="nav-item" data-page="welcome">
+        <button class="nav-item" type="button" data-page="welcome">
           <span>✦</span>
           <span data-i18n="welcome">Welcome</span>
         </button>
+
       </nav>
 
       <div class="nav-label" data-i18n="system">SYSTEM</div>
 
       <nav class="nav">
-        <button class="nav-item" data-page="settings">
+        <button class="nav-item" type="button" data-page="settings">
           <span>⚙</span>
           <span data-i18n="settings">Settings</span>
         </button>
@@ -172,7 +177,7 @@
           <div class="profile-avatar">Z</div>
           <div>
             <strong data-i18n="demoUser">Demo User</strong>
-            <small>Demo account</small>
+            <small data-i18n="demoAccount">Demo account</small>
           </div>
           <span class="dots">•••</span>
         </div>
@@ -185,16 +190,19 @@
 
       <header class="topbar">
 
-        <button class="icon-btn menu-btn" id="menuBtn" aria-label="Open menu">☰</button>
+        <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu">☰</button>
 
         <div class="breadcrumb">
           ZEVEN <span>/</span>
-          <b id="crumb">Overview</b>
+          <b id="crumb" data-i18n="overview">Overview</b>
         </div>
 
         <div class="top-actions">
-          <span class="demo-pill"><i></i> DEMO MODE</span>
-          <button class="icon-btn" title="Notifications">♧</button>
+          <span class="demo-pill">
+            <i></i>
+            <span data-i18n="demoMode">DEMO MODE</span>
+          </span>
+          <button class="icon-btn" type="button" title="Notifications" aria-label="Notifications">♧</button>
           <div class="top-avatar">Z</div>
         </div>
 
@@ -207,16 +215,18 @@
         <div class="welcome-row">
           <div>
             <div class="eyebrow" data-i18n="dashboardSubtitle">Discord Bot Dashboard</div>
+
             <h1>
               <span data-i18n="hello">Welcome to</span>
               <em>ZEVEN</em> 👋
             </h1>
+
             <p data-i18n="overviewDescription">
               Control your bot, monitor its systems and manage your community.
             </p>
           </div>
 
-          <button class="primary-btn" data-goto="settings" data-i18n="customizeBot">
+          <button class="primary-btn" type="button" data-goto="settings" data-i18n="customizeBot">
             ⚙ Customize Bot
           </button>
         </div>
@@ -260,7 +270,10 @@
               <b class="stat-icon green">⌁</b>
             </div>
             <strong class="online-text" data-i18n="demo">Demo</strong>
-            <small><i class="up">● <span data-i18n="interfaceReady">Interface Ready</span></i> — <span data-i18n="notConnected">Not connected</span></small>
+            <small>
+              <i class="up">● <span data-i18n="interfaceReady">Interface Ready</span></i>
+              — <span data-i18n="notConnected">Not connected</span>
+            </small>
             <div class="uptime-line"><span></span></div>
           </article>
 
@@ -276,7 +289,7 @@
                 <h2 data-i18n="recentActivity">Recent Activity</h2>
                 <p data-i18n="activitySummary">Demo server activity summary</p>
               </div>
-              <button class="text-btn" data-goto="logs" data-i18n="viewAll">View All →</button>
+              <button class="text-btn" type="button" data-goto="logs" data-i18n="viewAll">View All →</button>
             </div>
 
             <div class="activity-list">
@@ -285,7 +298,7 @@
                 <b class="activity-icon green">✓</b>
                 <div>
                   <strong data-i18n="activityTicket">Support ticket #1024 was closed</strong>
-                  <small>By Admin · 5 minutes ago</small>
+                  <small data-i18n="activityFiveMinutes">By Admin · 5 minutes ago</small>
                 </div>
                 <span class="tag success" data-i18n="tickets">Tickets</span>
               </div>
@@ -293,8 +306,8 @@
               <div class="activity">
                 <b class="activity-icon violet">✦</b>
                 <div>
-                  <strong>New member joined: ZevenUser</strong>
-                  <small>18 minutes ago</small>
+                  <strong data-i18n="activityMember">New member joined: ZevenUser</strong>
+                  <small data-i18n="activityEighteenMinutes">18 minutes ago</small>
                 </div>
                 <span class="tag purple" data-i18n="welcome">Welcome</span>
               </div>
@@ -303,7 +316,7 @@
                 <b class="activity-icon orange">⚑</b>
                 <div>
                   <strong data-i18n="activityLink">Suspicious demo link detected</strong>
-                  <small data-i18n="security">Security System · 1 hour ago</small>
+                  <small data-i18n="activitySecurityTime">Security System · 1 hour ago</small>
                 </div>
                 <span class="tag warning" data-i18n="security">Security</span>
               </div>
@@ -312,7 +325,7 @@
                 <b class="activity-icon blue">♟</b>
                 <div>
                   <strong data-i18n="activityGame">Guessing game started</strong>
-                  <small>In #games · 2 hours ago</small>
+                  <small data-i18n="activityGameTime">In #games · 2 hours ago</small>
                 </div>
                 <span class="tag info" data-i18n="games">Games</span>
               </div>
@@ -376,13 +389,22 @@
             <h1 data-i18n="ticketsTitle">Tickets & Support</h1>
             <p data-i18n="ticketsDescription">Configure the member support system.</p>
           </div>
-          <span class="section-badge">▤ Tickets</span>
+          <span class="section-badge" data-i18n="tickets">▤ Tickets</span>
         </div>
 
         <div class="stats-grid compact">
-          <article class="stat-card"><small data-i18n="currentlyOpen">Currently Open</small><strong>12</strong></article>
-          <article class="stat-card"><small data-i18n="resolvedToday">Resolved Today</small><strong>28</strong></article>
-          <article class="stat-card"><small data-i18n="averageResponse">Average Response</small><strong>4.6 <small data-i18n="minutes">minutes</small></strong></article>
+          <article class="stat-card">
+            <small data-i18n="currentlyOpen">Currently Open</small>
+            <strong>12</strong>
+          </article>
+          <article class="stat-card">
+            <small data-i18n="resolvedToday">Resolved Today</small>
+            <strong>28</strong>
+          </article>
+          <article class="stat-card">
+            <small data-i18n="averageResponse">Average Response</small>
+            <strong>4.6 <small data-i18n="minutes">minutes</small></strong>
+          </article>
         </div>
 
         <div class="panel form-panel">
@@ -395,8 +417,8 @@
             <span class="status-on" data-i18n="demoSetting">Demo Setting</span>
           </div>
 
-          <label data-i18n="ticketChannel">
-            Ticket Channel
+          <label>
+            <span data-i18n="ticketChannel">Ticket Channel</span>
             <select>
               <option>#・support</option>
               <option>#・help-desk</option>
@@ -404,14 +426,14 @@
             </select>
           </label>
 
-          <label data-i18n="ticketTitle">
-            Ticket Message Title
-            <input value="Do you need help?">
+          <label>
+            <span data-i18n="ticketTitleLabel">Ticket Message Title</span>
+            <input value="Do you need help?" data-i18n-placeholder="ticketTitlePlaceholder">
           </label>
 
-          <label data-i18n="ticketMessage">
-            Ticket Message
-            <textarea rows="3">Click the button below to open a new ticket. Our support team will help you.</textarea>
+          <label>
+            <span data-i18n="ticketMessage">Ticket Message</span>
+            <textarea rows="3" data-i18n-placeholder="ticketMessagePlaceholder">Click the button below to open a new ticket. Our support team will help you.</textarea>
           </label>
 
           <div class="toggle-row">
@@ -422,7 +444,7 @@
             <label class="switch"><input type="checkbox" checked><span></span></label>
           </div>
 
-          <button class="primary-btn save-btn" data-i18n="saveChanges">Save Changes</button>
+          <button class="primary-btn save-btn" type="button" data-i18n="saveChanges">Save Changes</button>
 
         </div>
       </section>
@@ -437,7 +459,7 @@
             <h1 data-i18n="logsTitle">Activity Logs</h1>
             <p data-i18n="logsDescription">Review recorded events and actions.</p>
           </div>
-          <span class="section-badge">◷ Logs</span>
+          <span class="section-badge" data-i18n="logs">◷ Logs</span>
         </div>
 
         <div class="panel">
@@ -447,10 +469,11 @@
               <h2 data-i18n="recentEvents">Recent Events</h2>
               <p data-i18n="sampleData">Sample interface data</p>
             </div>
+
             <select class="small-select">
-              <option data-i18n="allEvents">All Events</option>
-              <option data-i18n="joinsLeaves">Joins & Leaves</option>
-              <option data-i18n="moderation">Moderation</option>
+              <option value="all" data-i18n="allEvents">All Events</option>
+              <option value="joins" data-i18n="joinsLeaves">Joins & Leaves</option>
+              <option value="moderation" data-i18n="moderation">Moderation</option>
             </select>
           </div>
 
@@ -467,10 +490,34 @@
               </thead>
 
               <tbody>
-                <tr><td data-i18n="memberJoined">Member Joined</td><td>ZevenUser</td><td>#general</td><td>5 min ago</td><td><span class="tag success" data-i18n="normal">Normal</span></td></tr>
-                <tr><td data-i18n="messageDeleted">Message Deleted</td><td>Member_22</td><td>#chat</td><td>18 min ago</td><td><span class="tag info" data-i18n="logged">Logged</span></td></tr>
-                <tr><td data-i18n="roleUpdated">Role Updated</td><td>Moderator</td><td>#staff</td><td>1 hour ago</td><td><span class="tag purple" data-i18n="moderation">Moderation</span></td></tr>
-                <tr><td data-i18n="blockedLink">Blocked Link</td><td>Guest_09</td><td>#general</td><td>2 hours ago</td><td><span class="tag warning" data-i18n="alert">Alert</span></td></tr>
+                <tr>
+                  <td data-i18n="memberJoined">Member Joined</td>
+                  <td>ZevenUser</td>
+                  <td>#general</td>
+                  <td data-i18n="fiveMinutesAgo">5 min ago</td>
+                  <td><span class="tag success" data-i18n="normal">Normal</span></td>
+                </tr>
+                <tr>
+                  <td data-i18n="messageDeleted">Message Deleted</td>
+                  <td>Member_22</td>
+                  <td>#chat</td>
+                  <td data-i18n="eighteenMinutesAgo">18 min ago</td>
+                  <td><span class="tag info" data-i18n="logged">Logged</span></td>
+                </tr>
+                <tr>
+                  <td data-i18n="roleUpdated">Role Updated</td>
+                  <td>Moderator</td>
+                  <td>#staff</td>
+                  <td data-i18n="oneHourAgo">1 hour ago</td>
+                  <td><span class="tag purple" data-i18n="moderation">Moderation</span></td>
+                </tr>
+                <tr>
+                  <td data-i18n="blockedLink">Blocked Link</td>
+                  <td>Guest_09</td>
+                  <td>#general</td>
+                  <td data-i18n="twoHoursAgo">2 hours ago</td>
+                  <td><span class="tag warning" data-i18n="alert">Alert</span></td>
+                </tr>
               </tbody>
             </table>
           </div>
@@ -488,7 +535,7 @@
             <h1 data-i18n="gamesTitle">Games</h1>
             <p data-i18n="gamesDescription">Configure games available to server members.</p>
           </div>
-          <span class="section-badge">♟ Games</span>
+          <span class="section-badge" data-i18n="games">♟ Games</span>
         </div>
 
         <div class="feature-grid">
@@ -536,7 +583,7 @@
             <h1 data-i18n="securityTitle">Security</h1>
             <p data-i18n="securityDescription">Configure community protection tools.</p>
           </div>
-          <span class="section-badge">⬡ Security</span>
+          <span class="section-badge" data-i18n="security">⬡ Security</span>
         </div>
 
         <div class="panel form-panel">
@@ -573,7 +620,7 @@
             <label class="switch"><input type="checkbox"><span></span></label>
           </div>
 
-          <button class="primary-btn save-btn" data-i18n="saveSecurity">Save Security Settings</button>
+          <button class="primary-btn save-btn" type="button" data-i18n="saveSecurity">Save Security Settings</button>
 
         </div>
       </section>
@@ -588,7 +635,7 @@
             <h1 data-i18n="welcomeTitle">Welcome System</h1>
             <p data-i18n="welcomeDescription">Create a welcome message for new members.</p>
           </div>
-          <span class="section-badge">✦ Welcome</span>
+          <span class="section-badge" data-i18n="welcome">✦ Welcome</span>
         </div>
 
         <div class="content-grid">
@@ -602,17 +649,17 @@
               </div>
             </div>
 
-            <label data-i18n="welcomeChannel">
-              Welcome Channel
+            <label>
+              <span data-i18n="welcomeChannel">Welcome Channel</span>
               <select>
                 <option>#・welcome</option>
                 <option>#・general</option>
               </select>
             </label>
 
-            <label data-i18n="welcomeMessage">
-              Welcome Message
-              <textarea rows="4">Welcome {user}! We are happy to have you in our server! 🩵</textarea>
+            <label>
+              <span data-i18n="welcomeMessage">Welcome Message</span>
+              <textarea rows="4" data-i18n-placeholder="welcomeMessagePlaceholder">Welcome {user}! We are happy to have you in our server! 🩵</textarea>
             </label>
 
             <div class="toggle-row">
@@ -623,7 +670,7 @@
               <label class="switch"><input type="checkbox" checked><span></span></label>
             </div>
 
-            <button class="primary-btn save-btn" data-i18n="saveChanges">Save Changes</button>
+            <button class="primary-btn save-btn" type="button" data-i18n="saveChanges">Save Changes</button>
 
           </div>
 
@@ -636,8 +683,8 @@
               <div class="preview-avatar">Z</div>
               <div>
                 <strong>ZEVEN <small>BOT</small></strong>
-                <p>Welcome <b>@NewMember</b>! We are happy to have you here! 🩵</p>
-                <small>Today at 02:26</small>
+                <p data-i18n="previewWelcome">Welcome @NewMember! We are happy to have you here! 🩵</p>
+                <small data-i18n="previewTime">Today at 02:26</small>
               </div>
             </div>
           </div>
@@ -655,30 +702,31 @@
             <h1 data-i18n="settingsTitle">Bot Settings</h1>
             <p data-i18n="settingsDescription">General settings and interface preferences.</p>
           </div>
-          <span class="section-badge">⚙ Settings</span>
+          <span class="section-badge" data-i18n="settings">⚙ Settings</span>
         </div>
 
         <div class="panel form-panel">
 
-          <label data-i18n="botName">
-            Bot Name
+          <label>
+            <span data-i18n="botName">Bot Name</span>
             <input id="botName" value="ZEVEN">
           </label>
 
-          <label data-i18n="commandPrefix">
-            Command Prefix
+          <label>
+            <span data-i18n="commandPrefix">Command Prefix</span>
             <input value="!">
           </label>
 
-          <label data-i18n="dashboardLanguage">
-            Dashboard Language
+          <label>
+            <span data-i18n="dashboardLanguage">Dashboard Language</span>
             <select id="dashboardLanguage">
-              <option value="en">English</option>
               <option value="ar">العربية</option>
+              <option value="en">English</option>
               <option value="zh">中文</option>
-              <option value="ru">Русский</option>
               <option value="fr">Français</option>
               <option value="de">Deutsch</option>
+              <option value="ja">日本語</option>
+              <option value="ru">Русский</option>
             </select>
           </label>
 
@@ -690,7 +738,7 @@
             <label class="switch"><input type="checkbox" checked><span></span></label>
           </div>
 
-          <button class="primary-btn save-btn" id="saveName" data-i18n="saveSettings">
+          <button class="primary-btn save-btn" id="saveName" type="button" data-i18n="saveSettings">
             Save Settings
           </button>
 
@@ -711,7 +759,7 @@
   </div>
 
 
-  <div class="toast" id="toast">Saved successfully</div>
+  <div class="toast" id="toast" data-i18n="savedSuccessfully">Saved successfully</div>
   <div class="overlay" id="overlay"></div>
 
   <script src="app.js"></script>
