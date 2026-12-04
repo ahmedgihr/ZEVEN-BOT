@@ -6,17 +6,32 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080d13">
   <meta name="description" content="ZEVEN - Discord Bot Dashboard">
+
   <link rel="canonical" href="https://ahmedgihr.github.io/ZEVEN-BOT/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="ZEVEN Dashboard">
   <meta property="og:description" content="ZEVEN Discord Bot Control Panel">
   <meta property="og:url" content="https://ahmedgihr.github.io/ZEVEN-BOT/">
+
   <title>ZEVEN — Dashboard</title>
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+
+  <!-- IMPORTANT: Force hidden elements to stay hidden -->
+  <style>
+    [hidden] {
+      display: none !important;
+    }
+
+    #languageScreen[hidden],
+    #loginScreen[hidden],
+    #appShell[hidden] {
+      display: none !important;
+    }
+  </style>
 
   <script type="application/ld+json">
   {
@@ -122,7 +137,7 @@
         <span data-i18n="loginWithDiscord">Continue with Discord</span>
       </button>
 
-      <p class="login-status" id="loginStatus" role="status" aria-live="polite"></p>
+      <p class="login-status" id="loginStatus" role="status" aria-live="polite" hidden></p>
 
       <div class="login-footer">
         <span data-i18n="loginSecure">Secure authentication powered by Discord</span>
@@ -220,13 +235,7 @@
             <strong id="profileName" data-i18n="demoUser">Demo User</strong>
             <small id="profileEmail" data-i18n="demoAccount">Demo account</small>
           </div>
-          <button
-            class="logout-btn"
-            id="logoutBtn"
-            type="button"
-            data-i18n="logout"
-            title="Sign out"
-          >Logout</button>
+          <button class="logout-btn" id="logoutBtn" type="button" data-i18n="logout" title="Sign out">Logout</button>
         </div>
 
       </div>
