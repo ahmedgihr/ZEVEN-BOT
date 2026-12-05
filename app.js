@@ -687,6 +687,9 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function routeCurrentState() {
+    const ownerSection = document.getElementById('page-owner');
+    const isSecretActive = Boolean(ownerSection && ownerSection.classList.contains('active'));
+
     if (!isLanguageReady()) {
       showLanguageScreen();
       return;
@@ -698,6 +701,13 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     showDashboardScreen();
+
+    if (isSecretActive && ownerSection) {
+      document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
+      document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
+      ownerSection.classList.add('active');
+      if (crumb) crumb.textContent = 'لوحة المالك السرية';
+    }
   }
 
   /* -------------------------------------------------------
@@ -728,7 +738,8 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     if (profileEmail) {
-      profileEmail.textContent = 'Discord';
+      profileEmail.textContent = user.email || 'Discord';
+      profileEmail.dataset.email = user.email || '';
     }
 
     const initial = username.trim().charAt(0).toUpperCase() || 'Z';
@@ -736,14 +747,14 @@ document.addEventListener('DOMContentLoaded', () => {
     [profileAvatar, topAvatar].forEach(element => {
       if (!element) return;
 
-      element.textContent = avatarUrl ? '' : initial;
-      element.style.backgroundImage = avatarUrl
-        ? `url("${avatarUrl}")`
-        : 'none';
+      element.style.backgroundImage = 'none';
 
-      element.style.backgroundSize = 'cover';
-      element.style.backgroundPosition = 'center';
-      element.style.backgroundRepeat = 'no-repeat';
+      if (avatarUrl) {
+        element.innerHTML = `<img src="${avatarUrl}" alt="${username}" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;display:block;">`;
+      } else {
+        element.innerHTML = '';
+        element.textContent = initial;
+      }
     });
   }
 
@@ -1015,6 +1026,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initializeScreen();
 
 });
+
 /* OWNER SECRET PAGE COMPATIBILITY GUARD */
 (() => {
   const ownerSection = document.getElementById("page-owner");
@@ -1022,7 +1034,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
   if (!ownerSection) return;
 
-  // إخفاء صفحة المالك السرية تلقائياً إذا غيّر app.js الصفحة النشطة إلى صفحة عادية
   const observer = new MutationObserver(() => {
     if (!ownerSection.classList.contains("active")) {
       const crumb = document.getElementById("crumb");
@@ -1037,7 +1048,6 @@ document.addEventListener('DOMContentLoaded', () => {
     attributeFilter: ["class"]
   });
 
-  // تأكد من إغلاق النافذة السرية إذا ضغط المستخدم على الخلفية
   if (pinModal) {
     pinModal.addEventListener("click", (event) => {
       if (event.target === pinModal) {
