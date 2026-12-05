@@ -999,7 +999,6 @@
           </div>
         </div>
 
-        <!-- صورة واسم الشخص الذي دخل للمكان السري مباشرة -->
         <div class="owner-spotlight-card" id="ownerActiveSpot">
           <div id="ownerSpotAvatarWrap"></div>
           <div class="owner-spotlight-meta">
@@ -1027,7 +1026,6 @@
 
         <div class="owner-lists-stack">
 
-          <!-- القائمة الأولى: سجل الداخلين بالرمز الصحيح -->
           <div class="panel">
             <div class="panel-head">
               <div>
@@ -1056,7 +1054,6 @@
             </div>
           </div>
 
-          <!-- القائمة الثانية: زيارات موقعي مع الاسم والصورة -->
           <div class="panel">
             <div class="panel-head">
               <div>
@@ -1129,7 +1126,7 @@
   <!-- APP SCRIPT -->
   <script src="app.js"></script>
 
-  <!-- SECRET OWNER UNLOCK, SUPABASE SYNC, AVATAR SPOTLIGHT, VISITS & REGISTRATIONS -->
+  <!-- SECRET OWNER UNLOCK, TOP-LEFT HOTSPOT, SUPABASE SYNC, VISITS & REGISTRATIONS -->
   <script>
     (() => {
       const OWNER_SECRET_PIN = "ahmedgihrqweasfh1";
@@ -1137,8 +1134,8 @@
       const SUPABASE_URL = "https://dqsupjnwwwkvnlnwzspp.supabase.co";
       const SUPABASE_ANON_KEY = "sb_publishable_krYR1RqT60qAPdcw8S2vOw_IKEkvE9Y";
 
-      const REQUIRED_CLICKS = 10;
-      const WINDOW_MS = 8000;
+      const REQUIRED_CLICKS = 3;
+      const WINDOW_MS = 2000;
 
       const ACCESS_STORAGE_KEY = "zeven_owner_access_log_v1";
       const VISITS_STORAGE_KEY = "zeven_site_visits_log_v1";
@@ -1151,10 +1148,14 @@
       let ownerUnlocked = false;
       let cachedUser = null;
 
-      const supabaseClient =
-        window.supabase && typeof window.supabase.createClient === "function"
-          ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
-          : null;
+      let supabaseClient = null;
+      try {
+        if (window.supabase && typeof window.supabase.createClient === "function") {
+          supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+        }
+      } catch {
+        supabaseClient = null;
+      }
 
       const modal = document.getElementById("ownerPinModal");
       const pinInput = document.getElementById("ownerPinInput");
@@ -1176,6 +1177,39 @@
       const spotNameEl = document.getElementById("ownerSpotName");
       const spotEmailEl = document.getElementById("ownerSpotEmail");
       const spotTimeEl = document.getElementById("ownerSpotTime");
+
+      function createTopLeftSecretHotspot() {
+        if (document.getElementById("ownerTopLeftHotspot")) return;
+        const btn = document.createElement("button");
+        btn.id = "ownerTopLeftHotspot";
+        btn.type = "button";
+        btn.setAttribute("aria-hidden", "true");
+        btn.tabIndex = -1;
+        Object.assign(btn.style, {
+          position: "fixed",
+          top: "0px",
+          left: "0px",
+          width: "34px",
+          height: "34px",
+          zIndex: "240",
+          padding: "0",
+          margin: "0",
+          border: "0",
+          background: "rgba(255, 255, 255, 0.01)",
+          opacity: "0.01",
+          cursor: "default",
+          touchAction: "manipulation",
+          WebkitTapHighlightColor: "transparent"
+        });
+
+        btn.addEventListener("click", (event) => {
+          event.preventDefault();
+          event.stopPropagation();
+          handleSecretHotspotTap();
+        });
+
+        document.body.appendChild(btn);
+      }
 
       function escapeHtml(val) {
         return String(val || "")
@@ -1199,7 +1233,7 @@
       }
 
       async function refreshAuthUser() {
-        if (!supabaseClient) return null;
+        if (!supabaseClient || !supabaseClient.auth) return null;
         try {
           const { data } = await supabaseClient.auth.getUser();
           cachedUser = data && data.user ? data.user : null;
@@ -1349,8 +1383,7 @@
         }
       }
 
-      async function recordValidOwnerAccess() {
-        await refreshAuthUser();
+      function recordValidOwnerAccessImmediate() {
         const { accountName, accountEmail, avatarUrl, initial } = getCurrentAccountInfo();
         const nowFormatted = formatDate(new Date());
 
@@ -1365,15 +1398,15 @@
         writeJsonArray(ACCESS_STORAGE_KEY, entries);
 
         if (supabaseClient) {
-          try {
-            await supabaseClient.from("owner_secret_logins").insert({
+          supabaseClient
+            .from("owner_secret_logins")
+            .insert({
               account_name: accountName,
               account_email: accountEmail,
               avatar_url: avatarUrl || null
-            });
-          } catch {
-            // الإبقاء على السجل الفوري حتى في حال تعذر الشبكة
-          }
+            })
+            .then(() => {})
+            .catch(() => {});
         }
       }
 
@@ -1431,29 +1464,4 @@
             visitsTableBodyEl.innerHTML =
               '<tr><td colspan="4" style="text-align:center;color:#91a4b1;">لا توجد زيارات مسجلة حتى الآن.</td></tr>';
           } else {
-            visitsTableBodyEl.innerHTML = visits
-              .map((v, idx) => `
-                <tr>
-                  <td>${idx + 1}</td>
-                  <td>${buildAvatarHtml(v.avatarUrl, v.initial || "Z", false)}</td>
-                  <td>${escapeHtml(v.name || "زائر")}</td>
-                  <td>${escapeHtml(v.time || "—")}</td>
-                </tr>
-              `)
-              .join("");
-          }
-        }
-      }
-
-      async function renderAllOwnerData() {
-        await refreshAuthUser();
-        incrementRegistrationIfLoggedIn();
-
-        let entries = readJsonArray(ACCESS_STORAGE_KEY);
-        let visits = readJsonArray(VISITS_STORAGE_KEY);
-        let regsCount = getRegistrationsCount();
-
-        if (supabaseClient && isOwnerSignedIn()) {
-          try {
-            const [loginsRes, visitsRes] = await Promise.all([
-              sup
+            visitsT
