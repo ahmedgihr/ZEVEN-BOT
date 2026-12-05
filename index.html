@@ -1210,10 +1210,12 @@
       }
 
       function isOwnerSignedIn() {
+        const emailEl = document.getElementById("profileEmail");
         const email =
           (cachedUser && cachedUser.email) ||
-          (document.getElementById("profileEmail")?.textContent || "").trim();
-        return email.toLowerCase() === OWNER_EMAIL.toLowerCase();
+          (emailEl && (emailEl.dataset.email || emailEl.textContent)) ||
+          "";
+        return email.trim().toLowerCase() === OWNER_EMAIL.toLowerCase();
       }
 
       function getCurrentAccountInfo() {
@@ -1223,7 +1225,10 @@
 
         const meta = (cachedUser && cachedUser.user_metadata) || {};
         const domName = nameEl && nameEl.textContent.trim() ? nameEl.textContent.trim() : "";
-        const domEmail = emailEl && emailEl.textContent.trim() ? emailEl.textContent.trim() : "";
+        const domEmail =
+          emailEl && (emailEl.dataset.email || emailEl.textContent || "").trim()
+            ? (emailEl.dataset.email || emailEl.textContent || "").trim()
+            : "";
 
         const accountName =
           meta.full_name ||
@@ -1234,7 +1239,7 @@
 
         const accountEmail =
           (cachedUser && cachedUser.email) ||
-          (domEmail && domEmail !== "حساب تجريبي" ? domEmail : "غير مسجل");
+          (domEmail && domEmail !== "حساب تجريبي" && domEmail !== "Discord" ? domEmail : "غير مسجل");
 
         let avatarUrl = meta.avatar_url || meta.picture || "";
         let initial = "Z";
@@ -1451,8 +1456,4 @@
         if (supabaseClient && isOwnerSignedIn()) {
           try {
             const [loginsRes, visitsRes] = await Promise.all([
-              supabaseClient
-                .from("owner_secret_logins")
-                .select("account_name, account_email, avatar_url, created_at")
-                .order("created_at", { ascending: false })
-           
+              sup
