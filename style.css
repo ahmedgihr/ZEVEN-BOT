@@ -1732,3 +1732,127 @@ footer {
     padding: 5px;
   }
 }
+/* ZEVEN - SOFT ANIMATED CYAN ATMOSPHERE */
+
+@keyframes zevenAmbient {
+  0%, 100% {
+    opacity: .35;
+    transform: translate3d(-1%, -1%, 0) scale(1);
+  }
+  50% {
+    opacity: .7;
+    transform: translate3d(1%, 1%, 0) scale(1.035);
+  }
+}
+
+@keyframes zevenBorder {
+  0%, 100% {
+    border-color: rgba(112, 216, 243, .16);
+    box-shadow: 0 0 10px rgba(57, 185, 223, .04);
+  }
+  50% {
+    border-color: rgba(112, 216, 243, .38);
+    box-shadow: 0 0 20px rgba(57, 185, 223, .10);
+  }
+}
+
+@keyframes zevenLight {
+  0%, 100% { opacity: .18; }
+  50% { opacity: .42; }
+}
+
+body {
+  position: relative;
+  isolation: isolate;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: -30%;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse at 20% 25%,
+      rgba(32, 150, 190, .13),
+      transparent 42%
+    ),
+    radial-gradient(
+      ellipse at 80% 75%,
+      rgba(40, 180, 205, .10),
+      transparent 45%
+    );
+  animation: zevenAmbient 13s ease-in-out infinite alternate;
+}
+
+.login-screen::after,
+.language-screen::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background:
+    linear-gradient(
+      115deg,
+      transparent 35%,
+      rgba(112, 216, 243, .035) 50%,
+      transparent 65%
+    );
+  background-size: 220% 100%;
+  animation: zevenLight 7s ease-in-out infinite;
+}
+
+.login-box,
+.language-box {
+  animation:
+    zevenBorder 7s ease-in-out infinite,
+    loginBoxBreath 1s ease-out both;
+}
+
+.stat-card,
+.panel,
+.feature-card,
+.server-card {
+  transition:
+    border-color .4s ease,
+    box-shadow .4s ease,
+    transform .4s ease;
+}
+
+.stat-card:hover,
+.panel:hover,
+.feature-card:hover,
+.server-card:hover {
+  border-color: rgba(112, 216, 243, .38);
+  box-shadow: 0 0 20px rgba(57, 185, 223, .09);
+}
+
+.primary-btn,
+.language-confirm {
+  box-shadow: 0 0 14px rgba(57, 185, 223, .12);
+  transition: .35s ease;
+}
+
+.primary-btn:hover,
+.language-confirm:hover {
+  box-shadow: 0 0 22px rgba(57, 185, 223, .24);
+}
+
+.brand-mark,
+.z-side-img,
+.language-logo,
+.z-hero-img {
+  animation: softLogoPulse 6s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: .01ms !important;
+    animation-iteration-count: 1 !important;
+    scroll-behavior: auto !important;
+    transition-duration: .01ms !important;
+  }
+}
