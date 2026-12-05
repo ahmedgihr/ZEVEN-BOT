@@ -6,1376 +6,300 @@
   <meta name="theme-color" content="#080d13">
   <meta name="description" content="ZEVEN - Discord Bot Dashboard">
   <meta name="google" content="notranslate">
-
   <link rel="canonical" href="https://ahmedgihr.github.io/ZEVEN-BOT/">
   <meta property="og:type" content="website">
   <meta property="og:title" content="ZEVEN Dashboard">
   <meta property="og:description" content="ZEVEN Discord Bot Control Panel">
   <meta property="og:url" content="https://ahmedgihr.github.io/ZEVEN-BOT/">
-
   <title>ZEVEN — Dashboard</title>
-
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
-
   <style>
-    [hidden] {
-      display: none !important;
-    }
-
-    #languageScreen[hidden],
-    #loginScreen[hidden],
-    #appShell[hidden],
-    #ownerPinModal[hidden] {
-      display: none !important;
-    }
-
-    .z-hero-img {
-      display: block !important;
-      width: 72px !important;
-      height: 72px !important;
-      margin: 0 auto 12px !important;
-      border-radius: 18px !important;
-      object-fit: cover !important;
-      border: 1px solid rgba(125, 211, 252, 0.28) !important;
-      background: #0a1622;
-      cursor: pointer;
-      user-select: none;
-      touch-action: manipulation;
-      -webkit-tap-highlight-color: transparent;
-    }
-
-    .z-side-img {
-      display: block !important;
-      width: 42px !important;
-      height: 42px !important;
-      border-radius: 11px !important;
-      object-fit: cover !important;
-      flex-shrink: 0 !important;
-      border: 1px solid rgba(125, 211, 252, 0.25) !important;
-      background: #0a1622;
-      cursor: pointer;
-      user-select: none;
-      touch-action: manipulation;
-      -webkit-tap-highlight-color: transparent;
-    }
+    [hidden]{display:none!important}
+    #languageScreen[hidden],#loginScreen[hidden],#appShell[hidden]{display:none!important}
+    .z-hero-img{display:block;width:72px;height:72px;margin:0 auto 12px;border-radius:18px;object-fit:cover;border:1px solid rgba(125,211,252,.28);background:#0a1622}
+    .z-side-img{display:block;width:42px;height:42px;border-radius:11px;object-fit:cover;flex-shrink:0;border:1px solid rgba(125,211,252,.25);background:#0a1622}
+    .music-dock{position:fixed;z-index:9999;bottom:18px;left:18px;display:flex;align-items:center;gap:10px;padding:10px 13px;background:rgba(9,17,27,.94);border:1px solid rgba(91,210,244,.28);border-radius:16px;box-shadow:0 8px 30px #0008;color:#eafaff;font:600 13px Cairo,sans-serif;backdrop-filter:blur(14px)}
+    .music-dock button{border:0;border-radius:10px;padding:8px 12px;background:#12394a;color:#dffaff;font:700 12px Cairo;cursor:pointer}
+    .music-dock button.stop{background:#292f3a}
+    .music-dock input{width:75px;accent-color:#52c8e8}
+    .music-dot{width:7px;height:7px;border-radius:50%;background:#64748b}
+    .music-dot.on{background:#56e0bd;box-shadow:0 0 10px #56e0bd}
+    @media(max-width:480px){.music-dock{left:10px;bottom:10px;gap:7px;padding:8px}.music-dock input{width:55px}}
   </style>
-
   <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "WebApplication",
-    "name": "ZEVEN Dashboard",
-    "alternateName": "ZEVEN",
-    "description": "ZEVEN Discord Bot Dashboard",
-    "url": "https://ahmedgihr.github.io/ZEVEN-BOT/",
-    "inLanguage": "ar"
-  }
+  {"@context":"https://schema.org","@type":"WebApplication","name":"ZEVEN Dashboard","alternateName":"ZEVEN","description":"ZEVEN Discord Bot Dashboard","url":"https://ahmedgihr.github.io/ZEVEN-BOT/","inLanguage":"ar"}
   </script>
 </head>
-
 <body>
-
-  <!-- STEP 1: LANGUAGE SELECTION -->
   <section class="language-screen" id="languageScreen">
     <div class="language-box">
-
-      <img src="./z-logo.png" alt="ZEVEN" class="z-hero-img" data-secret-logo="true">
+      <img src="./z-logo.png" alt="ZEVEN" class="z-hero-img">
       <h1>ZEVEN</h1>
-
       <p class="language-subtitle" data-i18n="chooseLanguage">اختر لغتك المفضلة</p>
-
       <div class="language-grid">
-
-        <button type="button" class="language-option" data-lang="ar">
-          <span>🇸🇦</span>
-          <strong>العربية</strong>
-        </button>
-
-        <button type="button" class="language-option" data-lang="en">
-          <span>🇬🇧</span>
-          <strong>English</strong>
-        </button>
-
-        <button type="button" class="language-option" data-lang="zh">
-          <span>🇨🇳</span>
-          <strong>中文</strong>
-        </button>
-
-        <button type="button" class="language-option" data-lang="fr">
-          <span>🇫🇷</span>
-          <strong>Français</strong>
-        </button>
-
-        <button type="button" class="language-option" data-lang="de">
-          <span>🇩🇪</span>
-          <strong>Deutsch</strong>
-        </button>
-
-        <button type="button" class="language-option" data-lang="ja">
-          <span>🇯🇵</span>
-          <strong>日本語</strong>
-        </button>
-
-        <button type="button" class="language-option" data-lang="ru">
-          <span>🇷🇺</span>
-          <strong>Русский</strong>
-        </button>
-
+        <button type="button" class="language-option" data-lang="ar"><span>🇸🇦</span><strong>العربية</strong></button>
+        <button type="button" class="language-option" data-lang="en"><span>🇬🇧</span><strong>English</strong></button>
+        <button type="button" class="language-option" data-lang="zh"><span>🇨🇳</span><strong>中文</strong></button>
+        <button type="button" class="language-option" data-lang="fr"><span>🇫🇷</span><strong>Français</strong></button>
+        <button type="button" class="language-option" data-lang="de"><span>🇩🇪</span><strong>Deutsch</strong></button>
+        <button type="button" class="language-option" data-lang="ja"><span>🇯🇵</span><strong>日本語</strong></button>
+        <button type="button" class="language-option" data-lang="ru"><span>🇷🇺</span><strong>Русский</strong></button>
       </div>
-
       <small data-i18n="languageNote">اختر لغتك للمتابعة إلى ZEVEN</small>
-
     </div>
   </section>
 
-
-  <!-- STEP 2: DISCORD LOGIN -->
   <section class="language-screen login-screen" id="loginScreen" hidden>
     <div class="language-box login-box">
-
-      <img src="./z-logo.png" alt="ZEVEN" class="z-hero-img" data-secret-logo="true">
+      <img src="./z-logo.png" alt="ZEVEN" class="z-hero-img">
       <h1>ZEVEN</h1>
-
       <p class="language-subtitle" data-i18n="loginSubtitle">سجّل الدخول للوصول إلى لوحة التحكم</p>
-
       <div class="login-divider"></div>
-
       <h2 data-i18n="loginTitle">مرحباً بك في ZEVEN</h2>
-
       <p class="login-description" data-i18n="loginDescription">اربط حساب Discord الخاص بك للمتابعة.</p>
-
-      <button
-        type="button"
-        class="discord-login-btn"
-        id="loginDiscordBtn"
-      >
-        <svg viewBox="0 0 24 24" aria-hidden="true">
-          <path fill="currentColor" d="M19.7 5.1a19.5 19.5 0 0 0-4.8-1.5l-.6 1.2a18 18 0 0 0-4.6 0l-.6-1.2a19.5 19.5 0 0 0-4.8 1.5C1.3 9.5.5 13.8.9 18.1a19.8 19.8 0 0 0 5.9 3l1.3-2.1-2-1a12.7 12.7 0 0 0 .9-.7 13.8 13.8 0 0 0 10 0l.9.7-2 1 1.3 2.1a19.8 19.8 0 0 0 5.9-3c.5-5-.8-9.3-3.4-13zM8.5 15.2c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm7 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/>
-        </svg>
+      <button type="button" class="discord-login-btn" id="loginDiscordBtn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M19.7 5.1a19.5 19.5 0 0 0-4.8-1.5l-.6 1.2a18 18 0 0 0-4.6 0l-.6-1.2a19.5 19.5 0 0 0-4.8 1.5C1.3 9.5.5 13.8.9 18.1a19.8 19.8 0 0 0 5.9 3l1.3-2.1-2-1a12.7 12.7 0 0 0 .9-.7 13.8 13.8 0 0 0 10 0l.9.7-2 1 1.3 2.1a19.8 19.8 0 0 0 5.9-3c.5-5-.8-9.3-3.4-13zM8.5 15.2c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm7 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/></svg>
         <span data-i18n="loginWithDiscord">المتابعة عبر Discord</span>
       </button>
-
       <p class="login-status" id="loginStatus" role="status" aria-live="polite" hidden></p>
-
-      <div class="login-footer">
-        <span data-i18n="loginSecure">مصادقة آمنة عبر Discord</span>
-      </div>
-
+      <div class="login-footer"><span data-i18n="loginSecure">مصادقة آمنة عبر Discord</span></div>
     </div>
   </section>
 
-
-  <!-- STEP 3: MAIN APPLICATION -->
   <div class="app-shell" id="appShell" hidden>
-
     <aside class="sidebar" id="sidebar">
-
       <div class="brand">
-        <img src="./z-logo.png" alt="ZEVEN" class="z-side-img" data-secret-logo="true">
-
-        <div>
-          <strong>ZEVEN</strong>
-          <small data-i18n="dashboardSubtitle">لوحة إدارة البوت</small>
-        </div>
-
+        <img src="./z-logo.png" alt="ZEVEN" class="z-side-img">
+        <div><strong>ZEVEN</strong><small data-i18n="dashboardSubtitle">لوحة إدارة البوت</small></div>
         <button class="icon-btn close-menu" id="closeMenu" type="button" aria-label="Close menu">×</button>
       </div>
-
-      <div class="server-card">
-        <div class="server-avatar">Z</div>
-
-        <div class="server-info">
-          <strong data-i18n="demoServer">سيرفر تجريبي</strong>
-          <small data-i18n="demoServer">سيرفر تجريبي</small>
-        </div>
-
-        <span class="chevron">⌄</span>
-      </div>
-
+      <div class="server-card"><div class="server-avatar">Z</div><div class="server-info"><strong data-i18n="demoServer">سيرفر تجريبي</strong><small data-i18n="demoServer">سيرفر تجريبي</small></div><span class="chevron">⌄</span></div>
       <div class="nav-label" data-i18n="mainMenu">القائمة الرئيسية</div>
-
       <nav class="nav">
-
-        <button class="nav-item active" type="button" data-page="overview">
-          <span>▦</span>
-          <span data-i18n="overview">نظرة عامة</span>
-        </button>
-
-        <button class="nav-item" type="button" data-page="tickets">
-          <span>▤</span>
-          <span data-i18n="tickets">التذاكر والدعم</span>
-        </button>
-
-        <button class="nav-item" type="button" data-page="logs">
-          <span>◷</span>
-          <span data-i18n="logs">سجلات النشاط</span>
-        </button>
-
-        <button class="nav-item" type="button" data-page="games">
-          <span>♟</span>
-          <span data-i18n="games">الألعاب</span>
-        </button>
-
-        <button class="nav-item" type="button" data-page="security">
-          <span>⬡</span>
-          <span data-i18n="security">الحماية</span>
-        </button>
-
-        <button class="nav-item" type="button" data-page="welcome">
-          <span>✦</span>
-          <span data-i18n="welcome">الترحيب</span>
-        </button>
-
+        <button class="nav-item active" type="button" data-page="overview"><span>▦</span><span data-i18n="overview">نظرة عامة</span></button>
+        <button class="nav-item" type="button" data-page="tickets"><span>▤</span><span data-i18n="tickets">التذاكر والدعم</span></button>
+        <button class="nav-item" type="button" data-page="logs"><span>◷</span><span data-i18n="logs">سجلات النشاط</span></button>
+        <button class="nav-item" type="button" data-page="games"><span>♟</span><span data-i18n="games">الألعاب</span></button>
+        <button class="nav-item" type="button" data-page="security"><span>⬡</span><span data-i18n="security">الحماية</span></button>
+        <button class="nav-item" type="button" data-page="welcome"><span>✦</span><span data-i18n="welcome">الترحيب</span></button>
       </nav>
-
       <div class="nav-label" data-i18n="system">النظام</div>
-
-      <nav class="nav">
-        <button class="nav-item" type="button" data-page="settings">
-          <span>⚙</span>
-          <span data-i18n="settings">الإعدادات</span>
-        </button>
-      </nav>
-
+      <nav class="nav"><button class="nav-item" type="button" data-page="settings"><span>⚙</span><span data-i18n="settings">الإعدادات</span></button></nav>
       <div class="sidebar-bottom">
-
-        <div class="bot-status">
-          <i></i>
-          <div>
-            <strong data-i18n="demoMode">الوضع التجريبي</strong>
-            <small data-i18n="localData">بيانات محلية، غير متصل بـ Discord</small>
-          </div>
-        </div>
-
+        <div class="bot-status"><i></i><div><strong data-i18n="demoMode">الوضع التجريبي</strong><small data-i18n="localData">بيانات محلية، غير متصل بـ Discord</small></div></div>
         <div class="profile">
           <div class="profile-avatar" id="profileAvatar">Z</div>
-          <div class="profile-info">
-            <strong id="profileName" data-i18n="demoUser">مستخدم تجريبي</strong>
-            <small id="profileEmail" data-i18n="demoAccount">حساب تجريبي</small>
-          </div>
+          <div class="profile-info"><strong id="profileName" data-i18n="demoUser">مستخدم تجريبي</strong><small id="profileEmail" data-i18n="demoAccount">حساب تجريبي</small></div>
           <button class="logout-btn" id="logoutBtn" type="button" data-i18n="logout" title="Sign out">تسجيل الخروج</button>
         </div>
-
       </div>
     </aside>
 
-
     <main class="main">
-
       <header class="topbar">
-
         <button class="icon-btn menu-btn" id="menuBtn" type="button" aria-label="Open menu">☰</button>
-
-        <div class="breadcrumb">
-          ZEVEN <span>/</span>
-          <b id="crumb" data-i18n="overview">نظرة عامة</b>
-        </div>
-
-        <div class="top-actions">
-          <span class="demo-pill">
-            <i></i>
-            <span data-i18n="demoMode">الوضع التجريبي</span>
-          </span>
-          <button class="icon-btn" type="button" title="Notifications" aria-label="Notifications">♧</button>
-          <div class="top-avatar" id="topAvatar">Z</div>
-        </div>
-
+        <div class="breadcrumb">ZEVEN <span>/</span> <b id="crumb" data-i18n="overview">نظرة عامة</b></div>
+        <div class="top-actions"><span class="demo-pill"><i></i><span data-i18n="demoMode">الوضع التجريبي</span></span><button class="icon-btn" type="button" title="Notifications" aria-label="Notifications">♧</button><div class="top-avatar" id="topAvatar">Z</div></div>
       </header>
 
-
-      <!-- OVERVIEW -->
       <section class="page active" id="page-overview">
-
-        <div class="welcome-row">
-          <div>
-            <div class="eyebrow" data-i18n="dashboardSubtitle">لوحة إدارة البوت</div>
-
-            <h1>
-              <span data-i18n="hello">أهلاً بك في</span>
-              <em>ZEVEN</em> 👋
-            </h1>
-
-            <p data-i18n="overviewDescription">تحكم ببوتك، تابع أنظمته، وأدر مجتمعك من مكان واحد.</p>
-          </div>
-
-          <button class="primary-btn" type="button" data-goto="settings" data-i18n="customizeBot">تخصيص البوت</button>
-        </div>
-
-
+        <div class="welcome-row"><div><div class="eyebrow" data-i18n="dashboardSubtitle">لوحة إدارة البوت</div><h1><span data-i18n="hello">أهلاً بك في</span> <em>ZEVEN</em> 👋</h1><p data-i18n="overviewDescription">تحكم ببوتك، تابع أنظمته، وأدر مجتمعك من مكان واحد.</p></div><button class="primary-btn" type="button" data-goto="settings" data-i18n="customizeBot">تخصيص البوت</button></div>
         <div class="stats-grid">
-
-          <article class="stat-card">
-            <div class="stat-top">
-              <span data-i18n="openTickets">التذاكر المفتوحة</span>
-              <b class="stat-icon violet">▤</b>
-            </div>
-            <strong>12</strong>
-            <small><i class="up">↗ 8.2%</i> <span data-i18n="lastWeek">عن الأسبوع الماضي</span></small>
-            <div class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          </article>
-
-          <article class="stat-card">
-            <div class="stat-top">
-              <span data-i18n="serverMembers">أعضاء السيرفر</span>
-              <b class="stat-icon blue">♙</b>
-            </div>
-            <strong>2,458</strong>
-            <small><i class="up">↗ 12.5%</i> <span data-i18n="lastWeek">عن الأسبوع الماضي</span></small>
-            <div class="mini-bars blue-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          </article>
-
-          <article class="stat-card">
-            <div class="stat-top">
-              <span data-i18n="recordedEvents">الأحداث المسجلة</span>
-              <b class="stat-icon pink">◷</b>
-            </div>
-            <strong>846</strong>
-            <small><i class="up">↗ 4.3%</i> <span data-i18n="lastWeek">عن الأسبوع الماضي</span></small>
-            <div class="mini-bars pink-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-          </article>
-
-          <article class="stat-card">
-            <div class="stat-top">
-              <span data-i18n="botStatus">حالة البوت</span>
-              <b class="stat-icon green">⌁</b>
-            </div>
-            <strong class="online-text" data-i18n="demo">تجريبي</strong>
-            <small>
-              <i class="up">● <span data-i18n="interfaceReady">واجهة جاهزة</span></i>
-              — <span data-i18n="notConnected">غير متصل حالياً</span>
-            </small>
-            <div class="uptime-line"><span></span></div>
-          </article>
-
+          <article class="stat-card"><div class="stat-top"><span data-i18n="openTickets">التذاكر المفتوحة</span><b class="stat-icon violet">▤</b></div><strong>12</strong><small><i class="up">↗ 8.2%</i> <span data-i18n="lastWeek">عن الأسبوع الماضي</span></small><div class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+          <article class="stat-card"><div class="stat-top"><span data-i18n="serverMembers">أعضاء السيرفر</span><b class="stat-icon blue">♙</b></div><strong>2,458</strong><small><i class="up">↗ 12.5%</i> <span data-i18n="lastWeek">عن الأسبوع الماضي</span></small><div class="mini-bars blue-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+          <article class="stat-card"><div class="stat-top"><span data-i18n="recordedEvents">الأحداث المسجلة</span><b class="stat-icon pink">◷</b></div><strong>846</strong><small><i class="up">↗ 4.3%</i> <span data-i18n="lastWeek">عن الأسبوع الماضي</span></small><div class="mini-bars pink-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></article>
+          <article class="stat-card"><div class="stat-top"><span data-i18n="botStatus">حالة البوت</span><b class="stat-icon green">⌁</b></div><strong class="online-text" data-i18n="demo">تجريبي</strong><small><i class="up">● <span data-i18n="interfaceReady">واجهة جاهزة</span></i> — <span data-i18n="notConnected">غير متصل حالياً</span></small><div class="uptime-line"><span></span></div></article>
         </div>
-
-
         <div class="content-grid">
-
-          <article class="panel activity-panel">
-
-            <div class="panel-head">
-              <div>
-                <h2 data-i18n="recentActivity">آخر النشاطات</h2>
-                <p data-i18n="activitySummary">ملخص الأحداث التجريبية في السيرفر</p>
-              </div>
-              <button class="text-btn" type="button" data-goto="logs" data-i18n="viewAll">عرض الكل</button>
-            </div>
-
+          <article class="panel activity-panel"><div class="panel-head"><div><h2 data-i18n="recentActivity">آخر النشاطات</h2><p data-i18n="activitySummary">ملخص الأحداث التجريبية في السيرفر</p></div><button class="text-btn" type="button" data-goto="logs" data-i18n="viewAll">عرض الكل</button></div>
             <div class="activity-list">
-
-              <div class="activity">
-                <b class="activity-icon green">✓</b>
-                <div>
-                  <strong data-i18n="activityTicket">تم إغلاق تذكرة الدعم #1024</strong>
-                  <small data-i18n="activityFiveMinutes">بواسطة Admin · قبل 5 دقائق</small>
-                </div>
-                <span class="tag success" data-i18n="tickets">التذاكر والدعم</span>
-              </div>
-
-              <div class="activity">
-                <b class="activity-icon violet">✦</b>
-                <div>
-                  <strong data-i18n="activityMember">انضم عضو جديد: ZevenUser</strong>
-                  <small data-i18n="activityEighteenMinutes">قبل 18 دقيقة</small>
-                </div>
-                <span class="tag purple" data-i18n="welcome">الترحيب</span>
-              </div>
-
-              <div class="activity">
-                <b class="activity-icon orange">⚑</b>
-                <div>
-                  <strong data-i18n="activityLink">تم رصد رابط تجريبي مشبوه</strong>
-                  <small data-i18n="activitySecurityTime">نظام الحماية · قبل ساعة</small>
-                </div>
-                <span class="tag warning" data-i18n="security">الحماية</span>
-              </div>
-
-              <div class="activity">
-                <b class="activity-icon blue">♟</b>
-                <div>
-                  <strong data-i18n="activityGame">بدأت لعبة تخمين</strong>
-                  <small data-i18n="activityGameTime">في #games · قبل ساعتين</small>
-                </div>
-                <span class="tag info" data-i18n="games">الألعاب</span>
-              </div>
-
+              <div class="activity"><b class="activity-icon green">✓</b><div><strong data-i18n="activityTicket">تم إغلاق تذكرة الدعم #1024</strong><small data-i18n="activityFiveMinutes">بواسطة Admin · قبل 5 دقائق</small></div><span class="tag success" data-i18n="tickets">التذاكر والدعم</span></div>
+              <div class="activity"><b class="activity-icon violet">✦</b><div><strong data-i18n="activityMember">انضم عضو جديد: ZevenUser</strong><small data-i18n="activityEighteenMinutes">قبل 18 دقيقة</small></div><span class="tag purple" data-i18n="welcome">الترحيب</span></div>
+              <div class="activity"><b class="activity-icon orange">⚑</b><div><strong data-i18n="activityLink">تم رصد رابط تجريبي مشبوه</strong><small data-i18n="activitySecurityTime">نظام الحماية · قبل ساعة</small></div><span class="tag warning" data-i18n="security">الحماية</span></div>
+              <div class="activity"><b class="activity-icon blue">♟</b><div><strong data-i18n="activityGame">بدأت لعبة تخمين</strong><small data-i18n="activityGameTime">في #games · قبل ساعتين</small></div><span class="tag info" data-i18n="games">الألعاب</span></div>
             </div>
           </article>
-
-
-          <article class="panel systems-panel">
-
-            <div class="panel-head">
-              <div>
-                <h2 data-i18n="systems">الأنظمة</h2>
-                <p data-i18n="availableModules">وحدات البوت المتاحة</p>
-              </div>
-              <span class="live-dot" data-i18n="demoView">عرض تجريبي</span>
-            </div>
-
-            <div class="system-row">
-              <span class="system-symbol violet">▤</span>
-              <div><strong data-i18n="tickets">التذاكر والدعم</strong><small data-i18n="technicalSupport">الدعم الفني</small></div>
-              <span class="status-on" data-i18n="ready">جاهز</span>
-            </div>
-
-            <div class="system-row">
-              <span class="system-symbol blue">◷</span>
-              <div><strong data-i18n="logs">سجلات النشاط</strong><small data-i18n="eventHistory">سجل الأحداث</small></div>
-              <span class="status-on" data-i18n="ready">جاهز</span>
-            </div>
-
-            <div class="system-row">
-              <span class="system-symbol pink">♟</span>
-              <div><strong data-i18n="games">الألعاب</strong><small data-i18n="funChallenges">المرح والتحديات</small></div>
-              <span class="status-on" data-i18n="ready">جاهز</span>
-            </div>
-
-            <div class="system-row">
-              <span class="system-symbol green">⬡</span>
-              <div><strong data-i18n="security">الحماية</strong><small data-i18n="communitySafety">أمان المجتمع</small></div>
-              <span class="status-on" data-i18n="ready">جاهز</span>
-            </div>
-
-            <div class="system-row">
-              <span class="system-symbol orange">✦</span>
-              <div><strong data-i18n="welcome">الترحيب</strong><small data-i18n="newMembers">الأعضاء الجدد</small></div>
-              <span class="status-on" data-i18n="ready">جاهز</span>
-            </div>
-
+          <article class="panel systems-panel"><div class="panel-head"><div><h2 data-i18n="systems">الأنظمة</h2><p data-i18n="availableModules">وحدات البوت المتاحة</p></div><span class="live-dot" data-i18n="demoView">عرض تجريبي</span></div>
+            <div class="system-row"><span class="system-symbol violet">▤</span><div><strong data-i18n="tickets">التذاكر والدعم</strong><small data-i18n="technicalSupport">الدعم الفني</small></div><span class="status-on" data-i18n="ready">جاهز</span></div>
+            <div class="system-row"><span class="system-symbol blue">◷</span><div><strong data-i18n="logs">سجلات النشاط</strong><small data-i18n="eventHistory">سجل الأحداث</small></div><span class="status-on" data-i18n="ready">جاهز</span></div>
+            <div class="system-row"><span class="system-symbol pink">♟</span><div><strong data-i18n="games">الألعاب</strong><small data-i18n="funChallenges">المرح والتحديات</small></div><span class="status-on" data-i18n="ready">جاهز</span></div>
+            <div class="system-row"><span class="system-symbol green">⬡</span><div><strong data-i18n="security">الحماية</strong><small data-i18n="communitySafety">أمان المجتمع</small></div><span class="status-on" data-i18n="ready">جاهز</span></div>
+            <div class="system-row"><span class="system-symbol orange">✦</span><div><strong data-i18n="welcome">الترحيب</strong><small data-i18n="newMembers">الأعضاء الجدد</small></div><span class="status-on" data-i18n="ready">جاهز</span></div>
           </article>
-
         </div>
       </section>
 
-
-      <!-- TICKETS -->
       <section class="page" id="page-tickets">
-
-        <div class="page-heading">
-          <div>
-            <div class="eyebrow" data-i18n="technicalSupport">الدعم الفني</div>
-            <h1 data-i18n="ticketsTitle">التذاكر والدعم</h1>
-            <p data-i18n="ticketsDescription">إعداد نظام دعم الأعضاء.</p>
-          </div>
-          <span class="section-badge" data-i18n="tickets">التذاكر والدعم</span>
-        </div>
-
-        <div class="stats-grid compact">
-          <article class="stat-card">
-            <small data-i18n="currentlyOpen">المفتوحة حالياً</small>
-            <strong>12</strong>
-          </article>
-          <article class="stat-card">
-            <small data-i18n="resolvedToday">تم حلها اليوم</small>
-            <strong>28</strong>
-          </article>
-          <article class="stat-card">
-            <small data-i18n="averageResponse">متوسط الرد</small>
-            <strong>4.6 <small data-i18n="minutes">دقائق</small></strong>
-          </article>
-        </div>
-
-        <div class="panel form-panel">
-
-          <div class="panel-head">
-            <div>
-              <h2 data-i18n="ticketSettings">إعدادات التذاكر</h2>
-              <p data-i18n="ticketSettingsDescription">إعداد رسالة التذكرة والقناة.</p>
-            </div>
-            <span class="status-on" data-i18n="demoSetting">إعداد تجريبي</span>
-          </div>
-
-          <label>
-            <span data-i18n="ticketChannel">قناة التذاكر</span>
-            <select>
-              <option>#・support</option>
-              <option>#・help-desk</option>
-              <option>#・tickets</option>
-            </select>
-          </label>
-
-          <label>
-            <span data-i18n="ticketTitleLabel">عنوان رسالة التذكرة</span>
-            <input value="هل تحتاج إلى مساعدة؟" data-i18n-placeholder="ticketTitlePlaceholder">
-          </label>
-
-          <label>
-            <span data-i18n="ticketMessage">رسالة التذكرة</span>
-            <textarea rows="3" data-i18n-placeholder="ticketMessagePlaceholder">اضغط على الزر بالأسفل لفتح تذكرة جديدة وسيساعدك فريق الدعم.</textarea>
-          </label>
-
-          <div class="toggle-row">
-            <div>
-              <strong data-i18n="oneTicket">تذكرة واحدة لكل عضو</strong>
-              <small data-i18n="oneTicketDescription">منع فتح أكثر من تذكرة مفتوحة</small>
-            </div>
-            <label class="switch"><input type="checkbox" checked><span></span></label>
-          </div>
-
+        <div class="page-heading"><div><div class="eyebrow" data-i18n="technicalSupport">الدعم الفني</div><h1 data-i18n="ticketsTitle">التذاكر والدعم</h1><p data-i18n="ticketsDescription">إعداد نظام دعم الأعضاء.</p></div><span class="section-badge" data-i18n="tickets">التذاكر والدعم</span></div>
+        <div class="stats-grid compact"><article class="stat-card"><small data-i18n="currentlyOpen">المفتوحة حالياً</small><strong>12</strong></article><article class="stat-card"><small data-i18n="resolvedToday">تم حلها اليوم</small><strong>28</strong></article><article class="stat-card"><small data-i18n="averageResponse">متوسط الرد</small><strong>4.6 <small data-i18n="minutes">دقائق</small></strong></article></div>
+        <div class="panel form-panel"><div class="panel-head"><div><h2 data-i18n="ticketSettings">إعدادات التذاكر</h2><p data-i18n="ticketSettingsDescription">إعداد رسالة التذكرة والقناة.</p></div><span class="status-on" data-i18n="demoSetting">إعداد تجريبي</span></div>
+          <label><span data-i18n="ticketChannel">قناة التذاكر</span><select><option>#・support</option><option>#・help-desk</option><option>#・tickets</option></select></label>
+          <label><span data-i18n="ticketTitleLabel">عنوان رسالة التذكرة</span><input value="هل تحتاج إلى مساعدة؟" data-i18n-placeholder="ticketTitlePlaceholder"></label>
+          <label><span data-i18n="ticketMessage">رسالة التذكرة</span><textarea rows="3" data-i18n-placeholder="ticketMessagePlaceholder">اضغط على الزر بالأسفل لفتح تذكرة جديدة وسيساعدك فريق الدعم.</textarea></label>
+          <div class="toggle-row"><div><strong data-i18n="oneTicket">تذكرة واحدة لكل عضو</strong><small data-i18n="oneTicketDescription">منع فتح أكثر من تذكرة مفتوحة</small></div><label class="switch"><input type="checkbox" checked><span></span></label></div>
           <button class="primary-btn save-btn" type="button" data-i18n="saveChanges">حفظ التغييرات</button>
-
         </div>
       </section>
 
-
-      <!-- LOGS -->
       <section class="page" id="page-logs">
-
-        <div class="page-heading">
-          <div>
-            <div class="eyebrow" data-i18n="serverMonitoring">مراقبة السيرفر</div>
-            <h1 data-i18n="logsTitle">سجلات النشاط</h1>
-            <p data-i18n="logsDescription">مراجعة الأحداث والإجراءات المسجلة.</p>
-          </div>
-          <span class="section-badge" data-i18n="logs">سجلات النشاط</span>
-        </div>
-
-        <div class="panel">
-
-          <div class="panel-head">
-            <div>
-              <h2 data-i18n="recentEvents">الأحداث الأخيرة</h2>
-              <p data-i18n="sampleData">بيانات واجهة تجريبية</p>
-            </div>
-
-            <select class="small-select">
-              <option value="all" data-i18n="allEvents">كل الأحداث</option>
-              <option value="joins" data-i18n="joinsLeaves">الدخول والمغادرة</option>
-              <option value="moderation" data-i18n="moderation">الإشراف</option>
-            </select>
-          </div>
-
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th data-i18n="event">الحدث</th>
-                  <th data-i18n="user">المستخدم</th>
-                  <th data-i18n="channel">القناة</th>
-                  <th data-i18n="time">الوقت</th>
-                  <th data-i18n="status">الحالة</th>
-                </tr>
-              </thead>
-
-              <tbody>
-                <tr>
-                  <td data-i18n="memberJoined">انضمام عضو</td>
-                  <td>ZevenUser</td>
-                  <td>#general</td>
-                  <td data-i18n="fiveMinutesAgo">قبل 5 دقائق</td>
-                  <td><span class="tag success" data-i18n="normal">طبيعي</span></td>
-                </tr>
-                <tr>
-                  <td data-i18n="messageDeleted">حذف رسالة</td>
-                  <td>Member_22</td>
-                  <td>#chat</td>
-                  <td data-i18n="eighteenMinutesAgo">قبل 18 دقيقة</td>
-                  <td><span class="tag info" data-i18n="logged">مسجل</span></td>
-                </tr>
-                <tr>
-                  <td data-i18n="roleUpdated">تحديث رتبة</td>
-                  <td>Moderator</td>
-                  <td>#staff</td>
-                  <td data-i18n="oneHourAgo">قبل ساعة</td>
-                  <td><span class="tag purple" data-i18n="moderation">الإشراف</span></td>
-                </tr>
-                <tr>
-                  <td data-i18n="blockedLink">رابط محظور</td>
-                  <td>Guest_09</td>
-                  <td>#general</td>
-                  <td data-i18n="twoHoursAgo">قبل ساعتين</td>
-                  <td><span class="tag warning" data-i18n="alert">تنبيه</span></td>
-                </tr>
-              </tbody>
-            </table>
-          </div>
-
+        <div class="page-heading"><div><div class="eyebrow" data-i18n="serverMonitoring">مراقبة السيرفر</div><h1 data-i18n="logsTitle">سجلات النشاط</h1><p data-i18n="logsDescription">مراجعة الأحداث والإجراءات المسجلة.</p></div><span class="section-badge" data-i18n="logs">سجلات النشاط</span></div>
+        <div class="panel"><div class="panel-head"><div><h2 data-i18n="recentEvents">الأحداث الأخيرة</h2><p data-i18n="sampleData">بيانات واجهة تجريبية</p></div><select class="small-select"><option value="all" data-i18n="allEvents">كل الأحداث</option><option value="joins" data-i18n="joinsLeaves">الدخول والمغادرة</option><option value="moderation" data-i18n="moderation">الإشراف</option></select></div>
+          <div class="table-wrap"><table><thead><tr><th data-i18n="event">الحدث</th><th data-i18n="user">المستخدم</th><th data-i18n="channel">القناة</th><th data-i18n="time">الوقت</th><th data-i18n="status">الحالة</th></tr></thead><tbody>
+            <tr><td data-i18n="memberJoined">انضمام عضو</td><td>ZevenUser</td><td>#general</td><td data-i18n="fiveMinutesAgo">قبل 5 دقائق</td><td><span class="tag success" data-i18n="normal">طبيعي</span></td></tr>
+            <tr><td data-i18n="messageDeleted">حذف رسالة</td><td>Member_22</td><td>#chat</td><td data-i18n="eighteenMinutesAgo">قبل 18 دقيقة</td><td><span class="tag info" data-i18n="logged">مسجل</span></td></tr>
+            <tr><td data-i18n="roleUpdated">تحديث رتبة</td><td>Moderator</td><td>#staff</td><td data-i18n="oneHourAgo">قبل ساعة</td><td><span class="tag purple" data-i18n="moderation">الإشراف</span></td></tr>
+            <tr><td data-i18n="blockedLink">رابط محظور</td><td>Guest_09</td><td>#general</td><td data-i18n="twoHoursAgo">قبل ساعتين</td><td><span class="tag warning" data-i18n="alert">تنبيه</span></td></tr>
+          </tbody></table></div>
         </div>
       </section>
 
-
-      <!-- GAMES -->
       <section class="page" id="page-games">
-
-        <div class="page-heading">
-          <div>
-            <div class="eyebrow" data-i18n="funInteraction">المرح والتفاعل</div>
-            <h1 data-i18n="gamesTitle">الألعاب</h1>
-            <p data-i18n="gamesDescription">إعداد الألعاب المتاحة لأعضاء السيرفر.</p>
-          </div>
-          <span class="section-badge" data-i18n="games">الألعاب</span>
-        </div>
-
+        <div class="page-heading"><div><div class="eyebrow" data-i18n="funInteraction">المرح والتفاعل</div><h1 data-i18n="gamesTitle">الألعاب</h1><p data-i18n="gamesDescription">إعداد الألعاب المتاحة لأعضاء السيرفر.</p></div><span class="section-badge" data-i18n="games">الألعاب</span></div>
         <div class="feature-grid">
-
-          <article class="feature-card">
-            <div class="feature-art purple-art">✧</div>
-            <h3 data-i18n="guessNumber">تخمين الرقم</h3>
-            <p data-i18n="guessDescription">تحدَّ الأعضاء لتخمين الرقم الصحيح.</p>
-            <div class="toggle-row">
-              <strong data-i18n="enableGame">تفعيل اللعبة</strong>
-              <label class="switch"><input type="checkbox" checked><span></span></label>
-            </div>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-art blue-art">⌁</div>
-            <h3 data-i18n="rockPaperScissors">حجر ورقة مقص</h3>
-            <p data-i18n="rpsDescription">لعبة سريعة بين عضوين أو ضد البوت.</p>
-            <div class="toggle-row">
-              <strong data-i18n="enableGame">تفعيل اللعبة</strong>
-              <label class="switch"><input type="checkbox" checked><span></span></label>
-            </div>
-          </article>
-
-          <article class="feature-card">
-            <div class="feature-art pink-art">✦</div>
-            <h3 data-i18n="generalQuestions">أسئلة عامة</h3>
-            <p data-i18n="questionsDescription">أسئلة متنوعة ونظام نقاط للأعضاء.</p>
-            <div class="toggle-row">
-              <strong data-i18n="enableGame">تفعيل اللعبة</strong>
-              <label class="switch"><input type="checkbox"><span></span></label>
-            </div>
-          </article>
-
+          <article class="feature-card"><div class="feature-art purple-art">✧</div><h3 data-i18n="guessNumber">تخمين الرقم</h3><p data-i18n="guessDescription">تحدَّ الأعضاء لتخمين الرقم الصحيح.</p><div class="toggle-row"><strong data-i18n="enableGame">تفعيل اللعبة</strong><label class="switch"><input type="checkbox" checked><span></span></label></div></article>
+          <article class="feature-card"><div class="feature-art blue-art">⌁</div><h3 data-i18n="rockPaperScissors">حجر ورقة مقص</h3><p data-i18n="rpsDescription">لعبة سريعة بين عضوين أو ضد البوت.</p><div class="toggle-row"><strong data-i18n="enableGame">تفعيل اللعبة</strong><label class="switch"><input type="checkbox" checked><span></span></label></div></article>
+          <article class="feature-card"><div class="feature-art pink-art">✦</div><h3 data-i18n="generalQuestions">أسئلة عامة</h3><p data-i18n="questionsDescription">أسئلة متنوعة ونظام نقاط للأعضاء.</p><div class="toggle-row"><strong data-i18n="enableGame">تفعيل اللعبة</strong><label class="switch"><input type="checkbox"><span></span></label></div></article>
         </div>
       </section>
 
-
-      <!-- SECURITY -->
       <section class="page" id="page-security">
-
-        <div class="page-heading">
-          <div>
-            <div class="eyebrow" data-i18n="serverSafety">أمان السيرفر</div>
-            <h1 data-i18n="securityTitle">الحماية</h1>
-            <p data-i18n="securityDescription">إعداد أدوات حماية المجتمع.</p>
-          </div>
-          <span class="section-badge" data-i18n="security">الحماية</span>
-        </div>
-
+        <div class="page-heading"><div><div class="eyebrow" data-i18n="serverSafety">أمان السيرفر</div><h1 data-i18n="securityTitle">الحماية</h1><p data-i18n="securityDescription">إعداد أدوات حماية المجتمع.</p></div><span class="section-badge" data-i18n="security">الحماية</span></div>
         <div class="panel form-panel">
-
-          <div class="toggle-row">
-            <div>
-              <strong data-i18n="suspiciousLinks">حماية الروابط المشبوهة</strong>
-              <small data-i18n="suspiciousLinksDescription">اكتشاف الروابط غير المصرح بها</small>
-            </div>
-            <label class="switch"><input type="checkbox" checked><span></span></label>
-          </div>
-
-          <div class="toggle-row">
-            <div>
-              <strong data-i18n="antiSpam">مكافحة السبام</strong>
-              <small data-i18n="antiSpamDescription">اكتشاف الرسائل المتكررة بسرعة</small>
-            </div>
-            <label class="switch"><input type="checkbox" checked><span></span></label>
-          </div>
-
-          <div class="toggle-row">
-            <div>
-              <strong data-i18n="massMentions">حماية المنشن الجماعي</strong>
-              <small data-i18n="massMentionsDescription">اكتشاف المنشن المفرط للأعضاء</small>
-            </div>
-            <label class="switch"><input type="checkbox" checked><span></span></label>
-          </div>
-
-          <div class="toggle-row">
-            <div>
-              <strong data-i18n="adminAlerts">تنبيهات الإدارة</strong>
-              <small data-i18n="adminAlertsDescription">إشعار المشرفين بالنشاط غير المعتاد</small>
-            </div>
-            <label class="switch"><input type="checkbox"><span></span></label>
-          </div>
-
+          <div class="toggle-row"><div><strong data-i18n="suspiciousLinks">حماية الروابط المشبوهة</strong><small data-i18n="suspiciousLinksDescription">اكتشاف الروابط غير المصرح بها</small></div><label class="switch"><input type="checkbox" checked><span></span></label></div>
+          <div class="toggle-row"><div><strong data-i18n="antiSpam">مكافحة السبام</strong><small data-i18n="antiSpamDescription">اكتشاف الرسائل المتكررة بسرعة</small></div><label class="switch"><input type="checkbox" checked><span></span></label></div>
+          <div class="toggle-row"><div><strong data-i18n="massMentions">حماية المنشن الجماعي</strong><small data-i18n="massMentionsDescription">اكتشاف المنشن المفرط للأعضاء</small></div><label class="switch"><input type="checkbox" checked><span></span></label></div>
+          <div class="toggle-row"><div><strong data-i18n="adminAlerts">تنبيهات الإدارة</strong><small data-i18n="adminAlertsDescription">إشعار المشرفين بالنشاط غير المعتاد</small></div><label class="switch"><input type="checkbox"><span></span></label></div>
           <button class="primary-btn save-btn" type="button" data-i18n="saveSecurity">حفظ إعدادات الحماية</button>
-
         </div>
       </section>
 
-
-      <!-- WELCOME -->
       <section class="page" id="page-welcome">
-
-        <div class="page-heading">
-          <div>
-            <div class="eyebrow" data-i18n="newMembers">الأعضاء الجدد</div>
-            <h1 data-i18n="welcomeTitle">نظام الترحيب</h1>
-            <p data-i18n="welcomeDescription">إنشاء رسالة ترحيب للأعضاء الجدد.</p>
-          </div>
-          <span class="section-badge" data-i18n="welcome">الترحيب</span>
-        </div>
-
+        <div class="page-heading"><div><div class="eyebrow" data-i18n="newMembers">الأعضاء الجدد</div><h1 data-i18n="welcomeTitle">نظام الترحيب</h1><p data-i18n="welcomeDescription">إنشاء رسالة ترحيب للأعضاء الجدد.</p></div><span class="section-badge" data-i18n="welcome">الترحيب</span></div>
         <div class="content-grid">
-
-          <div class="panel form-panel">
-
-            <div class="panel-head">
-              <div>
-                <h2 data-i18n="messageSettings">إعدادات الرسالة</h2>
-                <p data-i18n="messageSettingsDescription">تخصيص القناة والرسالة.</p>
-              </div>
-            </div>
-
-            <label>
-              <span data-i18n="welcomeChannel">قناة الترحيب</span>
-              <select>
-                <option>#・welcome</option>
-                <option>#・general</option>
-              </select>
-            </label>
-
-            <label>
-              <span data-i18n="welcomeMessage">رسالة الترحيب</span>
-              <textarea rows="4" data-i18n-placeholder="welcomeMessagePlaceholder">أهلاً بك {user}! يسعدنا انضمامك إلى سيرفرنا!</textarea>
-            </label>
-
-            <div class="toggle-row">
-              <div>
-                <strong data-i18n="enableWelcome">تفعيل الترحيب</strong>
-                <small data-i18n="enableWelcomeDescription">إرسال رسالة عند انضمام عضو</small>
-              </div>
-              <label class="switch"><input type="checkbox" checked><span></span></label>
-            </div>
-
+          <div class="panel form-panel"><div class="panel-head"><div><h2 data-i18n="messageSettings">إعدادات الرسالة</h2><p data-i18n="messageSettingsDescription">تخصيص القناة والرسالة.</p></div></div>
+            <label><span data-i18n="welcomeChannel">قناة الترحيب</span><select><option>#・welcome</option><option>#・general</option></select></label>
+            <label><span data-i18n="welcomeMessage">رسالة الترحيب</span><textarea rows="4" data-i18n-placeholder="welcomeMessagePlaceholder">أهلاً بك {user}! يسعدنا انضمامك إلى سيرفرنا!</textarea></label>
+            <div class="toggle-row"><div><strong data-i18n="enableWelcome">تفعيل الترحيب</strong><small data-i18n="enableWelcomeDescription">إرسال رسالة عند انضمام عضو</small></div><label class="switch"><input type="checkbox" checked><span></span></label></div>
             <button class="primary-btn save-btn" type="button" data-i18n="saveChanges">حفظ التغييرات</button>
-
           </div>
-
-
-          <div class="panel preview-panel">
-            <h2 data-i18n="messagePreview">معاينة الرسالة</h2>
-            <p data-i18n="previewDescription">هكذا قد تظهر الرسالة في Discord.</p>
-
-            <div class="discord-preview">
-              <div class="preview-avatar">Z</div>
-              <div>
-                <strong>ZEVEN <small>BOT</small></strong>
-                <p data-i18n="previewWelcome">أهلاً @NewMember! سعداء بوجودك معنا!</p>
-                <small data-i18n="previewTime">اليوم الساعة 02:26</small>
-              </div>
-            </div>
-          </div>
-
+          <div class="panel preview-panel"><h2 data-i18n="messagePreview">معاينة الرسالة</h2><p data-i18n="previewDescription">هكذا قد تظهر الرسالة في Discord.</p><div class="discord-preview"><div class="preview-avatar">Z</div><div><strong>ZEVEN <small>BOT</small></strong><p data-i18n="previewWelcome">أهلاً @NewMember! سعداء بوجودك معنا!</p><small data-i18n="previewTime">اليوم الساعة 02:26</small></div></div></div>
         </div>
       </section>
 
-
-      <!-- SETTINGS -->
       <section class="page" id="page-settings">
-
-        <div class="page-heading">
-          <div>
-            <div class="eyebrow" data-i18n="customization">التخصيص</div>
-            <h1 data-i18n="settingsTitle">إعدادات البوت</h1>
-            <p data-i18n="settingsDescription">الإعدادات العامة وتفضيلات الواجهة.</p>
-          </div>
-          <span class="section-badge" data-i18n="settings">الإعدادات</span>
-        </div>
-
+        <div class="page-heading"><div><div class="eyebrow" data-i18n="customization">التخصيص</div><h1 data-i18n="settingsTitle">إعدادات البوت</h1><p data-i18n="settingsDescription">الإعدادات العامة وتفضيلات الواجهة.</p></div><span class="section-badge" data-i18n="settings">الإعدادات</span></div>
         <div class="panel form-panel">
-
-          <label>
-            <span data-i18n="botName">اسم البوت</span>
-            <input id="botName" value="ZEVEN">
-          </label>
-
-          <label>
-            <span data-i18n="commandPrefix">بادئة الأوامر</span>
-            <input value="!">
-          </label>
-
-          <label>
-            <span data-i18n="dashboardLanguage">لغة لوحة التحكم</span>
-            <select id="dashboardLanguage">
-              <option value="ar">العربية</option>
-              <option value="en">English</option>
-              <option value="zh">中文</option>
-              <option value="fr">Français</option>
-              <option value="de">Deutsch</option>
-              <option value="ja">日本語</option>
-              <option value="ru">Русский</option>
-            </select>
-          </label>
-
-          <div class="toggle-row">
-            <div>
-              <strong data-i18n="darkMode">الوضع الليلي</strong>
-              <small data-i18n="darkModeDescription">واجهة داكنة مريحة</small>
-            </div>
-            <label class="switch"><input type="checkbox" checked><span></span></label>
-          </div>
-
+          <label><span data-i18n="botName">اسم البوت</span><input id="botName" value="ZEVEN"></label>
+          <label><span data-i18n="commandPrefix">بادئة الأوامر</span><input value="!"></label>
+          <label><span data-i18n="dashboardLanguage">لغة لوحة التحكم</span><select id="dashboardLanguage"><option value="ar">العربية</option><option value="en">English</option><option value="zh">中文</option><option value="fr">Français</option><option value="de">Deutsch</option><option value="ja">日本語</option><option value="ru">Русский</option></select></label>
+          <div class="toggle-row"><div><strong data-i18n="darkMode">الوضع الليلي</strong><small data-i18n="darkModeDescription">واجهة داكنة مريحة</small></div><label class="switch"><input type="checkbox" checked><span></span></label></div>
           <button class="primary-btn save-btn" id="saveName" type="button" data-i18n="saveSettings">حفظ الإعدادات</button>
-
-          <div class="notice" data-i18n="demoNotice">ملاحظة: هذه واجهة تجريبية. سيتم إضافة ربط Discord وتسجيل الدخول الحقيقي وحفظ الإعدادات الدائمة لاحقاً.</div>
-
+          <div class="notice" data-i18n="demoNotice">ملاحظة: هذه واجهة تجريبية. سيتم ربط إعدادات البوت الفعلية لاحقاً.</div>
         </div>
       </section>
 
-
-      <!-- SECRET OWNER PAGE -->
-      <section class="page" id="page-owner" data-secret-owner="true">
-
-        <div class="page-heading">
-          <div>
-            <div class="eyebrow">وضع المالك الخاص</div>
-            <h1>لوحة المالك السرية</h1>
-            <p>يعرض الداخلين بالرمز الصحيح مع الصورة فوراً، وعدد الزيارات والتسجيلات، وقائمة زيارات الموقع.</p>
-          </div>
-          <div class="owner-actions-bar">
-            <button type="button" class="owner-clear-btn" id="clearOwnerLogsBtn">مسح السجل المحلي</button>
-            <button type="button" class="logout-btn" id="lockOwnerPageBtn">قفل الصفحة</button>
-          </div>
-        </div>
-
-        <div class="owner-spotlight-card" id="ownerActiveSpot">
-          <div id="ownerSpotAvatarWrap"></div>
-          <div class="owner-spotlight-meta">
-            <strong id="ownerSpotName">—</strong>
-            <small id="ownerSpotEmail">—</small>
-            <small id="ownerSpotTime">آخر دخول بالرمز السري: —</small>
-          </div>
-          <span class="section-badge">دخول مؤكد بالرمز</span>
-        </div>
-
-        <div class="stats-grid compact">
-          <article class="stat-card">
-            <small>عدد الدخول بالرمز</small>
-            <strong id="ownerAccessCount">0</strong>
-          </article>
-          <article class="stat-card">
-            <small>عدد زيارات الموقع</small>
-            <strong id="ownerVisitsCount">0</strong>
-          </article>
-          <article class="stat-card">
-            <small>عدد التسجيلات بالموقع</small>
-            <strong id="ownerRegistrationsCount">0</strong>
-          </article>
-        </div>
-
-        <div class="owner-lists-stack">
-
-          <div class="panel">
-            <div class="panel-head">
-              <div>
-                <h2>سجل الداخلين بالرمز الصحيح</h2>
-                <p>يظهر الحساب والإيميل والوقت لكل دخول ناجح بالرمز السري.</p>
-              </div>
-              <span class="section-badge" id="ownerLogBadge">0 سجل</span>
-            </div>
-
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>#</th>
-                    <th>الحساب</th>
-                    <th>الإيميل</th>
-                    <th>الوقت والتاريخ</th>
-                  </tr>
-                </thead>
-                <tbody id="ownerAccessTableBody">
-                  <tr>
-                    <td colspan="4" style="text-align:center;color:#91a4b1;">لا يوجد دخول مسجل حتى الآن.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-          <div class="panel">
-            <div class="panel-head">
-              <div>
-                <h2>قائمة زيارات موقعي</h2>
-                <p>تعرض زيارات الموقع مع الاسم والصورة ووقت الزيارة.</p>
-              </div>
-              <span class="section-badge" id="ownerVisitsBadge">0 زيارة</span>
-            </div>
-
-            <div class="table-wrap">
-              <table>
-                <thead>
-                  <tr>
-                    <th>#</th>
-                    <th>الصورة</th>
-                    <th>الاسم</th>
-                    <th>وقت الزيارة</th>
-                  </tr>
-                </thead>
-                <tbody id="ownerVisitsTableBody">
-                  <tr>
-                    <td colspan="4" style="text-align:center;color:#91a4b1;">لا توجد زيارات مسجلة حتى الآن.</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-
-        </div>
-
-      </section>
-
-
-      <footer>
-        © 2026 ZEVEN Dashboard
-        <span data-i18n="footerText">صُنعت لمجتمعك</span>
-      </footer>
-
+      <footer>© 2026 ZEVEN Dashboard <span data-i18n="footerText">صُنعت لمجتمعك</span></footer>
     </main>
   </div>
 
-
-  <!-- SECRET OWNER PIN MODAL -->
-  <div class="owner-modal-backdrop" id="ownerPinModal" hidden>
-    <div class="owner-modal-card" role="dialog" aria-modal="true" aria-labelledby="ownerPinTitle">
-      <h2 id="ownerPinTitle">رمز التحقق للمالك</h2>
-      <p>أدخل الرمز السري للدخول إلى الصفحة الخاصة</p>
-      <input
-        type="password"
-        id="ownerPinInput"
-        class="owner-pin-input"
-        placeholder="أدخل الرمز السري"
-        autocomplete="off"
-      >
-      <small class="owner-pin-error" id="ownerPinError" hidden>الرمز غير صحيح، حاول مرة أخرى.</small>
-      <div class="owner-modal-actions">
-        <button type="button" class="primary-btn" id="ownerPinSubmit">تأكيد الدخول</button>
-        <button type="button" class="owner-cancel-btn" id="ownerPinCancel">إلغاء</button>
-      </div>
-    </div>
+  <div class="music-dock" id="musicDock" aria-label="Music player">
+    <span class="music-dot" id="musicDot"></span>
+    <span id="musicLabel">موسيقى هادئة</span>
+    <button type="button" id="musicPlay">تشغيل</button>
+    <button type="button" class="stop" id="musicStop">إيقاف</button>
+    <input type="range" id="musicVolume" min="0" max="100" value="24" aria-label="Volume">
   </div>
-
-
   <div class="toast" id="toast" data-i18n="savedSuccessfully">تم الحفظ بنجاح</div>
   <div class="overlay" id="overlay"></div>
 
-  <!-- SUPABASE AUTH LIBRARY -->
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
-  <!-- APP SCRIPT -->
   <script src="app.js"></script>
-
-  <!-- SECRET OWNER UNLOCK, LOGO TAP COUNTER, SUPABASE SYNC, VISITS & REGISTRATIONS -->
   <script>
-    (() => {
-      const OWNER_SECRET_PIN = "ahmedgihrqweasfh1";
-      const OWNER_EMAIL = "ahmedgihr@gmail.com";
-      const SUPABASE_URL = "https://dqsupjnwwwkvnlnwzspp.supabase.co";
-      const SUPABASE_ANON_KEY = "sb_publishable_krYR1RqT60qAPdcw8S2vOw_IKEkvE9Y";
-
-      const REQUIRED_CLICKS = 10;
-      const WINDOW_MS = 8000;
-
-      const ACCESS_STORAGE_KEY = "zeven_owner_access_log_v1";
-      const VISITS_STORAGE_KEY = "zeven_site_visits_log_v1";
-      const REG_COUNT_STORAGE_KEY = "zeven_site_registrations_count_v1";
-      const REG_SEEN_KEY = "zeven_site_registered_session_v1";
-      const VISIT_SENT_KEY = "zeven_site_visit_sent_session_v1";
-
-      let clickCount = 0;
-      let windowTimer = null;
-      let ownerUnlocked = false;
-      let cachedUser = null;
-
-      let supabaseClient = null;
-      try {
-        if (window.supabase && typeof window.supabase.createClient === "function") {
-          supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
-        }
-      } catch (err) {
-        console.error("Supabase init error:", err);
-        supabaseClient = null;
+  (() => {
+    const playBtn = document.getElementById('musicPlay');
+    const stopBtn = document.getElementById('musicStop');
+    const volume = document.getElementById('musicVolume');
+    const dot = document.getElementById('musicDot');
+    const label = document.getElementById('musicLabel');
+    let ctx = null, master = null, playing = false, timer = null, step = 0;
+    let active = [];
+    const progression = [
+      [196.00, 246.94, 293.66, 369.99],
+      [174.61, 220.00, 261.63, 329.63],
+      [146.83, 196.00, 220.00, 293.66],
+      [164.81, 207.65, 246.94, 329.63]
+    ];
+    const melody = [392.00, 440.00, 493.88, 440.00, 392.00, 329.63, 349.23, 392.00,
+                    440.00, 392.00, 349.23, 329.63, 293.66, 329.63, 392.00, 349.23];
+    function makeVoice(freq, start, duration, gain, type='sine') {
+      const osc = ctx.createOscillator();
+      const amp = ctx.createGain();
+      osc.type = type;
+      osc.frequency.setValueAtTime(freq, start);
+      amp.gain.setValueAtTime(0.0001, start);
+      amp.gain.exponentialRampToValueAtTime(Math.max(0.0002, gain), start + 1.1);
+      amp.gain.setValueAtTime(Math.max(0.0002, gain), start + Math.max(1.2, duration - 1.4));
+      amp.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+      osc.connect(amp); amp.connect(master);
+      osc.start(start); osc.stop(start + duration + 0.05);
+      active.push(osc);
+      osc.onended = () => { active = active.filter(x => x !== osc); };
+    }
+    function phrase() {
+      if (!playing || !ctx) return;
+      const now = ctx.currentTime + 0.08;
+      const chord = progression[Math.floor(step / 4) % progression.length];
+      if (step % 4 === 0) {
+        chord.forEach((f, i) => makeVoice(f, now, 7.7, i === 0 ? 0.012 : 0.008));
+        makeVoice(chord[0] / 2, now, 7.7, 0.009);
       }
-
-      const modal = document.getElementById("ownerPinModal");
-      const pinInput = document.getElementById("ownerPinInput");
-      const pinError = document.getElementById("ownerPinError");
-      const pinSubmit = document.getElementById("ownerPinSubmit");
-      const pinCancel = document.getElementById("ownerPinCancel");
-      const ownerPage = document.getElementById("page-owner");
-      const lockOwnerBtn = document.getElementById("lockOwnerPageBtn");
-      const clearOwnerLogsBtn = document.getElementById("clearOwnerLogsBtn");
-
-      const countEl = document.getElementById("ownerAccessCount");
-      const visitsCountEl = document.getElementById("ownerVisitsCount");
-      const regsCountEl = document.getElementById("ownerRegistrationsCount");
-      const badgeEl = document.getElementById("ownerLogBadge");
-      const visitsBadgeEl = document.getElementById("ownerVisitsBadge");
-      const tableBodyEl = document.getElementById("ownerAccessTableBody");
-      const visitsTableBodyEl = document.getElementById("ownerVisitsTableBody");
-
-      const spotAvatarWrap = document.getElementById("ownerSpotAvatarWrap");
-      const spotNameEl = document.getElementById("ownerSpotName");
-      const spotEmailEl = document.getElementById("ownerSpotEmail");
-      const spotTimeEl = document.getElementById("ownerSpotTime");
-
-      function escapeHtml(val) {
-        return String(val || "")
-          .replace(/&/g, "&amp;")
-          .replace(/</g, "&lt;")
-          .replace(/>/g, "&gt;")
-          .replace(/"/g, "&quot;");
+      const note = melody[step % melody.length];
+      makeVoice(note, now, 2.6, 0.018);
+      if (step % 2 === 1) makeVoice(note * 2, now + 0.05, 2.0, 0.003);
+      step++;
+      timer = setTimeout(phrase, 2200);
+    }
+    async function startMusic() {
+      if (playing) return;
+      const AC = window.AudioContext || window.webkitAudioContext;
+      if (!AC) { label.textContent = 'الصوت غير مدعوم'; return; }
+      if (!ctx) {
+        ctx = new AC();
+        master = ctx.createGain();
+        master.gain.value = Number(volume.value) / 100;
+        master.connect(ctx.destination);
       }
-
-      function formatDate(isoOrNow) {
-        const d = isoOrNow ? new Date(isoOrNow) : new Date();
-        if (Number.isNaN(d.getTime())) return String(isoOrNow || "—");
-        return d.toLocaleString("ar-IQ", {
-          year: "numeric",
-          month: "2-digit",
-          day: "2-digit",
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit"
-        });
+      await ctx.resume();
+      playing = true; dot.classList.add('on'); label.textContent = 'الموسيقى تعمل';
+      playBtn.textContent = 'تعمل الآن';
+      phrase();
+    }
+    function stopMusic() {
+      playing = false;
+      clearTimeout(timer);
+      if (ctx) {
+        active.forEach(o => { try { o.stop(); } catch(e) {} });
+        active = [];
       }
-
-      async function refreshAuthUser() {
-        if (!supabaseClient || !supabaseClient.auth) return null;
-        try {
-          const { data } = await supabaseClient.auth.getUser();
-          cachedUser = data && data.user ? data.user : null;
-          return cachedUser;
-        } catch {
-          return cachedUser;
-        }
-      }
-
-      function isOwnerSignedIn() {
-        const emailEl = document.getElementById("profileEmail");
-        const email =
-          (cachedUser && cachedUser.email) ||
-          (emailEl && (emailEl.dataset.email || emailEl.textContent)) ||
-          "";
-        return email.trim().toLowerCase() === OWNER_EMAIL.toLowerCase();
-      }
-
-      function getCurrentAccountInfo() {
-        const nameEl = document.getElementById("profileName");
-        const emailEl = document.getElementById("profileEmail");
-        const avatarEl = document.getElementById("profileAvatar") || document.getElementById("topAvatar");
-
-        const meta = (cachedUser && cachedUser.user_metadata) || {};
-        const domName = nameEl && nameEl.textContent.trim() ? nameEl.textContent.trim() : "";
-        const domEmail =
-          emailEl && (emailEl.dataset.email || emailEl.textContent || "").trim()
-            ? (emailEl.dataset.email || emailEl.textContent || "").trim()
-            : "";
-
-        const accountName =
-          meta.full_name ||
-          meta.name ||
-          meta.user_name ||
-          meta.preferred_username ||
-          (domName && domName !== "مستخدم تجريبي" && domName !== "Demo User" ? domName : "زائر / مستخدم");
-
-        const accountEmail =
-          (cachedUser && cachedUser.email) ||
-          (domEmail && domEmail !== "حساب تجريبي" && domEmail !== "Demo account" && domEmail !== "Discord"
-            ? domEmail
-            : "غير مسجل");
-
-        let avatarUrl = meta.avatar_url || meta.picture || "";
-        let initial = "Z";
-
-        if (!avatarUrl && avatarEl) {
-          const img = avatarEl.querySelector("img");
-          if (img && img.src) {
-            avatarUrl = img.src;
-          }
-        }
-
-        if (avatarEl && avatarEl.textContent && avatarEl.textContent.trim()) {
-          initial = avatarEl.textContent.trim().slice(0, 2).toUpperCase();
-        } else if (accountName) {
-          initial = accountName.trim().slice(0, 2).toUpperCase();
-        }
-
-        const isRegistered = Boolean(cachedUser && cachedUser.id);
-
-        return { accountName, accountEmail, avatarUrl, initial, isRegistered };
-      }
-
-      function buildAvatarHtml(avatarUrl, initial, isLarge) {
-        const imgClass = isLarge ? "owner-avatar-img" : "owner-row-avatar-img";
-        const fbClass = isLarge ? "owner-avatar-fallback" : "owner-row-avatar-fallback";
-        if (avatarUrl) {
-          return `<img src="${escapeHtml(avatarUrl)}" alt="${escapeHtml(initial)}" class="${imgClass}" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';"><span class="${fbClass}" style="display:none;">${escapeHtml(initial)}</span>`;
-        }
-        return `<span class="${fbClass}">${escapeHtml(initial)}</span>`;
-      }
-
-      function readJsonArray(key) {
-        try {
-          const raw = localStorage.getItem(key);
-          const parsed = raw ? JSON.parse(raw) : [];
-          return Array.isArray(parsed) ? parsed : [];
-        } catch {
-          return [];
-        }
-      }
-
-      function writeJsonArray(key, arr) {
-        try {
-          localStorage.setItem(key, JSON.stringify(arr));
-        } catch {
-          // تجاهل أخطاء التخزين المحلي
-        }
-      }
-
-      function getRegistrationsCount() {
-        try {
-          const n = Number(localStorage.getItem(REG_COUNT_STORAGE_KEY) || "0");
-          return Number.isFinite(n) && n >= 0 ? n : 0;
-        } catch {
-          return 0;
-        }
-      }
-
-      function incrementRegistrationIfLoggedIn() {
-        const { accountName, accountEmail, isRegistered } = getCurrentAccountInfo();
-        if (!isRegistered && (accountName === "زائر / مستخدم" || accountEmail === "غير مسجل")) {
-          return;
-        }
-        const signature = `${accountName}|${accountEmail}`;
-        try {
-          if (localStorage.getItem(REG_SEEN_KEY) === signature) return;
-          localStorage.setItem(REG_SEEN_KEY, signature);
-          const next = getRegistrationsCount() + 1;
-          localStorage.setItem(REG_COUNT_STORAGE_KEY, String(next));
-        } catch {
-          // تجاهل أخطاء التخزين
-        }
-      }
-
-      async function recordSiteVisit() {
-        await refreshAuthUser();
-        incrementRegistrationIfLoggedIn();
-
-        const { accountName, accountEmail, avatarUrl, initial, isRegistered } = getCurrentAccountInfo();
-        const nowFormatted = formatDate(new Date());
-
-        const visits = readJsonArray(VISITS_STORAGE_KEY);
-        visits.unshift({
-          name: accountName,
-          email: accountEmail,
-          avatarUrl,
-          initial,
-          isRegistered,
-          time: nowFormatted
-        });
-        writeJsonArray(VISITS_STORAGE_KEY, visits.slice(0, 100));
-
-        if (supabaseClient) {
-          try {
-            if (!sessionStorage.getItem(VISIT_SENT_KEY)) {
-              sessionStorage.setItem(VISIT_SENT_KEY, "1");
-              await supabaseClient.from("site_visits").insert({
-                visitor_name: accountName,
-                visitor_email: accountEmail,
-                avatar_url: avatarUrl || null,
-                is_registered: isRegistered
-              });
-            }
-          } catch {
-            // تجاهل خطأ الإرسال إن لم تكتمل الجلسة بعد
-          }
-        }
-      }
-
-      function recordValidOwnerAccessImmediate() {
-        const { accountName, accountEmail, avatarUrl, initial } = getCurrentAccountInfo();
-        const nowFormatted = formatDate(new Date());
-
-        const entries = readJsonArray(ACCESS_STORAGE_KEY);
-        entries.unshift({
-          account: accountName,
-          email: accountEmail,
-          avatarUrl,
-          initial,
-          time: nowFormatted
-        });
-        writeJsonArray(ACCESS_STORAGE_KEY, entries);
-
-        if (supabaseClient) {
-          supabaseClient
-            .from("owner_secret_logins")
-            .insert({
-              account_name: accountName,
-              account_email: accountEmail,
-              avatar_url: avatarUrl || null
-            })
-            .then(() => {})
-            .catch(() => {});
-        }
-      }
-
-      function renderSpotlight(latestEntry) {
-        if (!spotAvatarWrap || !spotNameEl || !spotEmailEl || !spotTimeEl) return;
-
-        if (!latestEntry) {
-          spotAvatarWrap.innerHTML = buildAvatarHtml("./z-logo.png", "Z", true);
-          spotNameEl.textContent = "لا يوجد دخول مسجل بعد";
-          spotEmailEl.textContent = "—";
-          spotTimeEl.textContent = "آخر دخول بالرمز السري: —";
-          return;
-        }
-
-        spotAvatarWrap.innerHTML = buildAvatarHtml(
-          latestEntry.avatarUrl,
-          latestEntry.initial || "Z",
-          true
-        );
-        spotNameEl.textContent = latestEntry.account || "مستخدم";
-        spotEmailEl.textContent = latestEntry.email || "—";
-        spotTimeEl.textContent = `آخر دخول بالرمز السري: ${latestEntry.time || "—"}`;
-      }
-
-      function renderListsToDom(entries, visits, regsCount) {
-        if (countEl) countEl.textContent = String(entries.length);
-        if (visitsCountEl) visitsCountEl.textContent = String(visits.length);
-        if (regsCountEl) regsCountEl.textContent = String(regsCount);
-
-        if (badgeEl) badgeEl.textContent = `${entries.length} سجل`;
-        if (visitsBadgeEl) visitsBadgeEl.textContent = `${visits.length} زيارة`;
-
-        renderSpotlight(entries[0] || null);
-
-        if (tableBodyEl) {
-          if (entries.length === 0) {
-            tableBodyEl.innerHTML =
-              '<tr><td colspan="4" style="text-align:center;color:#91a4b1;">لا يوجد دخول مسجل حتى الآن.</td></tr>';
-          } else {
-            tableBodyEl.innerHTML = entries
-              .map((item, idx) => `
-                <tr>
-                  <td>${idx + 1}</td>
-                  <td>${escapeHtml(item.account)}</td>
-                  <td>${escapeHtml(item.email)}</td>
-                  <td>${escapeHtml(item.time)}</td>
-                </tr>
-              `)
-              .join("");
-          }
-        }
-
-        if (visitsTableBodyEl) {
-          if (visits.length === 0) {
-            visitsTableBodyEl.innerHTML =
-              '<tr><td colspan="4" style="text-align:center;color:#91a4b1;">لا توجد زيارات مسجلة حتى الآن.</td></tr>';
-          } else {
-            visitsTableBodyEl.innerHTML = visits
-              .map((v, idx) => `
-                <tr>
-                  <td>${idx + 1}</td>
-                  <td>${buildAvatarHtml(v.avatarUrl, v.initial || "Z", false)}</td>
-                  <td>${escapeHtml(v.name || "زائر")}</td>
-                  <td>${escapeHtml(v.time || "—")}</td>
-                </tr>
-              `)
-              .join("");
-          }
-        }
-      }
-
-      async function renderAllOwnerData() {
-        await refreshAuthUser();
-        incrementRegistrationIfLoggedIn();
-
-        let entries = readJsonArray(ACCESS_STORAGE_KEY);
-        let visits = readJsonArray(VISITS_STORAGE_KEY);
-        let regsCount = getRegistrationsCount();
-
-        renderListsToDom(entries, visits, regsCount);
-
-        if (supabaseClient && isOwnerSignedIn()) {
-          try {
-            const [loginsRes, visitsRes] = await Promise.all([
-              supabaseClient
-                .from("owner_secret_logins")
-                .select("account_name, account_email, avatar_url, created_at")
-                .order("created_at", { ascending: false })
-                .limit(50),
-              supabaseClient
-                .from("site_visits")
-                .select("visitor_name, visitor_email, avatar_url, is_registered, created_at")
-                .order("created_at", { ascending: false })
-                .limit(100)
-            ]);
-
-            if (!loginsRes.error && Array.isArray(loginsRes.data)) {
-              entries = loginsRes.data.map((row) => ({
-                account: row.account_name || "مستخدم",
-                email: row.account_email || "—",
-                avatarUrl: row.avatar_url || "",
-                initial: (row.account_name || "Z").trim().slice(0, 2).toUpperCase(),
-                time: formatDate(row.created_at)
-              }));
-              writeJsonArray(ACCESS_STORAGE_KEY, entries);
-            }
-
-            if (!visitsRes.error && Array.isArray(visitsRes.data)) {
-              visits = visitsRes.data.map((row) => ({
-                name: row.visitor_name || "زائر",
-                email: row.visitor_email || "—",
-                avatarUrl: row.avatar_url || "",
-                initial: (row.visitor_name || "Z").trim().slice(0, 2).toUpperCase(),
-                isRegistered: Boolean(row.is_registered),
-                time: formatDate(row.created_at)
-              }));
-              writeJsonArray(VISITS_STORAGE_KEY, visits);
-
-              const dbRegs = visitsRes.data.filter((r) => r.is_registered).length;
-              if (dbRegs > regsCount) {
-                regsCount = dbRegs;
-                localStorage.setItem(REG_COUNT_STORAGE_KEY, String(regsCount));
-              }
-            }
-
-            renderListsToDom(entries, visits, regsCount);
-          } catch {
-            // الإبقاء على البيانات المحلية عند تعذر الجلب
-          }
-        }
-      }
-
-      function showOwnerPage() {
-        const allPages = document.querySelectorAll(".page");
-        allPages.forEach((p) => p.classList.remove("active"));
-
-        const allNavs = document.querySelectorAll(".nav-item");
-        allNavs.forEach((n) => n.classList.remove("active"));
-
-        const appShell = document.getElementById("appShell");
-        const loginScreen = document.getElementById("loginScreen");
-        const langScreen = document.getElementById("languageScreen");
-
-        if (langScreen) {
-          langScreen.hidden = true;
-          langScreen.classList.remove("visible");
-        }
-        if (loginScreen) {
-          loginScreen.hidden = true;
-          loginScreen.classList.remove("visible");
-        }
-        if (appShell) {
-          appShell.hidden = false;
-          appShell.classList.add("visible");
-        }
-
-        if (ownerPage) {
-          ownerPage.classList.add("active");
-        }
-
-        const crumb = document.getElementById("crumb");
-        if (crumb) crumb.textContent = "لوحة المالك السرية";
-
-        const sidebar = document.getElementById("sidebar");
-        const overlay = document.getElementById("overlay");
-        if (
+      dot.classList.remove('on'); label.textContent = 'الموسيقى متوقفة';
+      playBtn.textContent = 'تشغيل';
+    }
+    playBtn.addEventListener('click', startMusic);
+    stopBtn.addEventListener('click', stopMusic);
+    volume.addEventListener('input', () => { if (master) master.gain.setTargetAtTime(Number(volume.value)/100, ctx.currentTime, 0.12); });
+    // Mobile browsers require a user gesture before audio can start.
+    const firstGesture = () => {
+      if (!playing) startMusic();
+      document.removeEventListener('pointerdown', firstGesture);
+      document.removeEventListener('keydown', firstGesture);
+    };
+    document.addEventListener('pointerdown', firstGesture, { once: true });
+    document.addEventListener('keydown', firstGesture, { once: true });
+    window.addEventListener('pagehide', stopMusic);
+  })();
+  </script>
+</body>
+</html>
