@@ -1,6 +1,6 @@
 /* =========================================================
    ZEVEN DASHBOARD — APP.JS
-   Discord OAuth -> Strict Manual Language Selection -> Dashboard
+   Language Selection -> Discord OAuth -> Dashboard
    ========================================================= */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -541,36 +541,37 @@ document.addEventListener('DOMContentLoaded', () => {
   };
 
   /* -------------------------------------------------------
-     4. STRICT MANUAL LANGUAGE FLOW
+     4. LANGUAGE FIRST -> LOGIN -> DASHBOARD
   ------------------------------------------------------- */
 
   const LANGUAGE_KEYS = ['zevenLanguage', 'zeven_language'];
-  const MANUAL_PICK_FLAG = 'zeven_manual_lang_picked';
+  const LANG_STEP_DONE = 'zeven_lang_step_done';
 
   let currentLanguage = 'en';
-  let userClickedLanguageThisSession = false;
+  let languagePickedInSession = false;
 
-  function clearSavedLanguageKeys() {
+  function clearLanguageStep() {
+    languagePickedInSession = false;
+    sessionStorage.removeItem(LANG_STEP_DONE);
     LANGUAGE_KEYS.forEach(key => {
       localStorage.removeItem(key);
       sessionStorage.removeItem(key);
     });
-    sessionStorage.removeItem(MANUAL_PICK_FLAG);
-    userClickedLanguageThisSession = false;
   }
 
-  function hasPickedLanguageManually() {
-    return userClickedLanguageThisSession || sessionStorage.getItem(MANUAL_PICK_FLAG) === '1';
+  function isLanguageReady() {
+    return languagePickedInSession || sessionStorage.getItem(LANG_STEP_DONE) === '1';
   }
 
-  function setPickedLanguageManually(language) {
+  function applyLanguage(language) {
     if (!LANGUAGES[language]) return;
     currentLanguage = language;
-    userClickedLanguageThisSession = true;
+    languagePickedInSession = true;
+    sessionStorage.setItem(LANG_STEP_DONE, '1');
     LANGUAGE_KEYS.forEach(key => {
       localStorage.setItem(key, language);
     });
-    sessionStorage.setItem(MANUAL_PICK_FLAG, '1');
+    translatePage();
   }
 
   function t(key) {
@@ -631,35 +632,28 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  function handleLanguageChoice(language, goToAppAfter = true, trusted = true) {
-    if (!LANGUAGES[language]) return;
-    if (!trusted) return;
-
-    setPickedLanguageManually(language);
-    translatePage();
-
-    if (dashboardLanguage) {
-      dashboardLanguage.value = language;
-    }
-
-    if (goToAppAfter && currentUser) {
-      openDashboardDirect();
-    }
-  }
-
   languageButtons.forEach(button => {
     button.addEventListener('click', (event) => {
       if (!event.isTrusted) return;
       event.preventDefault();
       event.stopPropagation();
+
       const language = button.dataset.lang;
-      handleLanguageChoice(language, true, true);
+      if (!LANGUAGES[language]) return;
+
+      applyLanguage(language);
+
+      if (currentUser) {
+        showDashboardScreen();
+      } else {
+        showLoginScreen();
+      }
     });
   });
 
   dashboardLanguage?.addEventListener('change', event => {
     if (!event.isTrusted) return;
-    handleLanguageChoice(event.target.value, false, true);
+    applyLanguage(event.target.value);
     showToast(t('savedSuccessfully'));
   });
 
@@ -695,14 +689,14 @@ document.addEventListener('DOMContentLoaded', () => {
     hideLoginStatus();
   }
 
-  function openDashboardDirect() {
-    if (!currentUser) {
-      showLoginScreen();
+  function showDashboardScreen() {
+    if (!isLanguageReady()) {
+      showLanguageScreen();
       return;
     }
 
-    if (!hasPickedLanguageManually()) {
-      showLanguageScreen();
+    if (!currentUser) {
+      showLoginScreen();
       return;
     }
 
@@ -717,17 +711,18 @@ document.addEventListener('DOMContentLoaded', () => {
     closeSidebar();
   }
 
-  function routeUserFlow() {
+  function routeCurrentState() {
+    if (!isLanguageReady()) {
+      showLanguageScreen();
+      return;
+    }
+
     if (!currentUser) {
       showLoginScreen();
       return;
     }
 
-    if (hasPickedLanguageManually()) {
-      openDashboardDirect();
-    } else {
-      showLanguageScreen();
-    }
+    showDashboardScreen();
   }
 
   /* -------------------------------------------------------
@@ -807,7 +802,6 @@ document.addEventListener('DOMContentLoaded', () => {
     if (loginInProgress) return;
 
     loginInProgress = true;
-    clearSavedLanguageKeys();
 
     if (loginDiscordBtn) {
       loginDiscordBtn.disabled = true;
@@ -855,8 +849,8 @@ document.addEventListener('DOMContentLoaded', () => {
       if (error) throw error;
 
       currentUser = null;
-      clearSavedLanguageKeys();
-      showLoginScreen();
+      clearLanguageStep();
+      showLanguageScreen();
 
     } catch (error) {
       console.error('Logout error:', error);
@@ -880,18 +874,14 @@ document.addEventListener('DOMContentLoaded', () => {
   supabaseClient.auth.onAuthStateChange((event, session) => {
     currentUser = session?.user || null;
 
-    if (event === 'SIGNED_IN') {
-      userClickedLanguageThisSession = false;
-      sessionStorage.removeItem(MANUAL_PICK_FLAG);
-    }
-
     if (!authInitialized) return;
 
-    routeUserFlow();
+    routeCurrentState();
   });
 
   async function initializeScreen() {
     translatePage();
+    showLanguageScreen();
 
     try {
       const { data, error } = await supabaseClient.auth.getSession();
@@ -901,14 +891,14 @@ document.addEventListener('DOMContentLoaded', () => {
       currentUser = data.session?.user || null;
       authInitialized = true;
 
-      routeUserFlow();
+      routeCurrentState();
 
     } catch (error) {
       console.error('Session initialization error:', error);
 
       authInitialized = true;
       currentUser = null;
-      showLoginScreen();
+      showLanguageScreen();
     }
   }
 
@@ -931,13 +921,13 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function showPage(pageName) {
-    if (!currentUser) {
-      showLoginScreen();
+    if (!isLanguageReady()) {
+      showLanguageScreen();
       return;
     }
 
-    if (!hasPickedLanguageManually()) {
-      showLanguageScreen();
+    if (!currentUser) {
+      showLoginScreen();
       return;
     }
 
