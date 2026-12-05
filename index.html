@@ -165,6 +165,81 @@
       border-color: #39b9df;
       color: #edf6fb;
     }
+
+    .owner-spotlight-card {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding: 14px 16px;
+      border-radius: 14px;
+      background: rgba(11, 20, 29, 0.85);
+      border: 1px solid rgba(112, 216, 243, 0.25);
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .owner-avatar-img,
+    .owner-row-avatar-img {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      object-fit: cover;
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      background: #09131c;
+      flex-shrink: 0;
+    }
+
+    .owner-row-avatar-img {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+    }
+
+    .owner-avatar-fallback,
+    .owner-row-avatar-fallback {
+      width: 54px;
+      height: 54px;
+      border-radius: 14px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      color: #08121a;
+      background: linear-gradient(135deg, #70d8f3, #39b9df);
+      flex-shrink: 0;
+    }
+
+    .owner-row-avatar-fallback {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      font-size: 13px;
+    }
+
+    .owner-spotlight-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+      min-width: 180px;
+      flex: 1;
+    }
+
+    .owner-spotlight-meta strong {
+      font-size: 15px;
+      color: #edf6fb;
+    }
+
+    .owner-spotlight-meta small {
+      font-size: 12px;
+      color: #91a4b1;
+    }
+
+    .owner-lists-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
   </style>
 
   <script type="application/ld+json">
@@ -930,55 +1005,100 @@
           <div>
             <div class="eyebrow">وضع المالك الخاص</div>
             <h1>لوحة المالك السرية</h1>
-            <p>يعرض سجل من كتب الرمز الصحيح ودخل إلى المكان السري مع الحساب والإيميل.</p>
+            <p>يعرض الداخلين بالرمز الصحيح مع الصورة فوراً، وعدد الزيارات والتسجيلات، وقائمة زيارات الموقع.</p>
           </div>
           <div class="owner-actions-bar">
-            <button type="button" class="owner-clear-btn" id="clearOwnerAccessLogBtn">مسح السجل</button>
+            <button type="button" class="owner-clear-btn" id="clearOwnerAccessLogBtn">مسح السجلات</button>
             <button type="button" class="logout-btn" id="lockOwnerPageBtn">قفل الصفحة</button>
           </div>
         </div>
 
+        <!-- صورة واسم الشخص الذي دخل للمكان السري مباشرة -->
+        <div class="owner-spotlight-card" id="ownerActiveSpot">
+          <div id="ownerSpotAvatarWrap"></div>
+          <div class="owner-spotlight-meta">
+            <strong id="ownerSpotName">—</strong>
+            <small id="ownerSpotEmail">—</small>
+            <small id="ownerSpotTime">آخر دخول بالرمز السري: —</small>
+          </div>
+          <span class="section-badge">دخول مؤكد بالرمز</span>
+        </div>
+
         <div class="stats-grid compact">
           <article class="stat-card">
-            <small>عدد مرات الدخول بالرمز</small>
+            <small>عدد الدخول بالرمز</small>
             <strong id="ownerAccessCount">0</strong>
           </article>
           <article class="stat-card">
-            <small>آخر حساب دخل</small>
-            <strong id="ownerLastAccount" style="font-size:16px;">—</strong>
+            <small>عدد زيارات الموقع</small>
+            <strong id="ownerVisitsCount">0</strong>
           </article>
           <article class="stat-card">
-            <small>شرط الفتح</small>
-            <strong>10 / 5s</strong>
+            <small>عدد التسجيلات بالموقع</small>
+            <strong id="ownerRegistrationsCount">0</strong>
           </article>
         </div>
 
-        <div class="panel">
-          <div class="panel-head">
-            <div>
-              <h2>سجل الداخلين بالرمز الصحيح</h2>
-              <p>يظهر الحساب والإيميل والوقت لكل من أدخل الرمز الصحيح وفتح الصفحة السرية.</p>
+        <div class="owner-lists-stack">
+
+          <!-- القائمة الأولى: سجل الداخلين بالرمز الصحيح -->
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>سجل الداخلين بالرمز الصحيح</h2>
+                <p>يظهر الحساب والإيميل والوقت لكل دخول ناجح بالرمز السري.</p>
+              </div>
+              <span class="section-badge" id="ownerLogBadge">0 سجل</span>
             </div>
-            <span class="section-badge" id="ownerLogBadge">0 سجل</span>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>الحساب</th>
+                    <th>الإيميل</th>
+                    <th>الوقت والتاريخ</th>
+                  </tr>
+                </thead>
+                <tbody id="ownerAccessTableBody">
+                  <tr>
+                    <td colspan="4" style="text-align:center;color:#91a4b1;">لا يوجد دخول مسجل حتى الآن.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
 
-          <div class="table-wrap">
-            <table>
-              <thead>
-                <tr>
-                  <th>#</th>
-                  <th>الحساب</th>
-                  <th>الإيميل</th>
-                  <th>الوقت والتاريخ</th>
-                </tr>
-              </thead>
-              <tbody id="ownerAccessTableBody">
-                <tr>
-                  <td colspan="4" style="text-align:center;color:#91a4b1;">لا يوجد دخول مسجل حتى الآن.</td>
-                </tr>
-              </tbody>
-            </table>
+          <!-- القائمة الثانية: زيارات موقعي مع الاسم والصورة -->
+          <div class="panel">
+            <div class="panel-head">
+              <div>
+                <h2>قائمة زيارات موقعي</h2>
+                <p>تعرض زيارات الموقع مع الاسم والصورة ووقت الزيارة.</p>
+              </div>
+              <span class="section-badge" id="ownerVisitsBadge">0 زيارة</span>
+            </div>
+
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>الصورة</th>
+                    <th>الاسم</th>
+                    <th>وقت الزيارة</th>
+                  </tr>
+                </thead>
+                <tbody id="ownerVisitsTableBody">
+                  <tr>
+                    <td colspan="4" style="text-align:center;color:#91a4b1;">لا توجد زيارات مسجلة حتى الآن.</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
+
         </div>
 
       </section>
@@ -1023,13 +1143,17 @@
   <!-- APP SCRIPT -->
   <script src="app.js"></script>
 
-  <!-- SECRET OWNER UNLOCK & ACCESS AUDIT -->
+  <!-- SECRET OWNER UNLOCK, AVATAR SPOTLIGHT, VISITS & REGISTRATIONS -->
   <script>
     (() => {
       const OWNER_SECRET_PIN = "ahmedgihrqweasfh1";
       const REQUIRED_CLICKS = 10;
       const WINDOW_MS = 5000;
+
       const ACCESS_STORAGE_KEY = "zeven_owner_access_log_v1";
+      const VISITS_STORAGE_KEY = "zeven_site_visits_log_v1";
+      const REG_COUNT_STORAGE_KEY = "zeven_site_registrations_count_v1";
+      const REG_SEEN_KEY = "zeven_site_registered_session_v1";
 
       let clickCount = 0;
       let windowTimer = null;
@@ -1045,44 +1169,68 @@
       const clearLogBtn = document.getElementById("clearOwnerAccessLogBtn");
 
       const countEl = document.getElementById("ownerAccessCount");
-      const lastAccountEl = document.getElementById("ownerLastAccount");
+      const visitsCountEl = document.getElementById("ownerVisitsCount");
+      const regsCountEl = document.getElementById("ownerRegistrationsCount");
       const badgeEl = document.getElementById("ownerLogBadge");
+      const visitsBadgeEl = document.getElementById("ownerVisitsBadge");
       const tableBodyEl = document.getElementById("ownerAccessTableBody");
+      const visitsTableBodyEl = document.getElementById("ownerVisitsTableBody");
+
+      const spotAvatarWrap = document.getElementById("ownerSpotAvatarWrap");
+      const spotNameEl = document.getElementById("ownerSpotName");
+      const spotEmailEl = document.getElementById("ownerSpotEmail");
+      const spotTimeEl = document.getElementById("ownerSpotTime");
+
+      function escapeHtml(val) {
+        return String(val || "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
 
       function getCurrentAccountInfo() {
         const nameEl = document.getElementById("profileName");
         const emailEl = document.getElementById("profileEmail");
+        const avatarEl = document.getElementById("profileAvatar") || document.getElementById("topAvatar");
+
         const accountName = nameEl && nameEl.textContent.trim()
           ? nameEl.textContent.trim()
-          : "حساب غير مسجل";
+          : "مستخدم تجريبي";
         const accountEmail = emailEl && emailEl.textContent.trim()
           ? emailEl.textContent.trim()
           : "غير متوفر";
-        return { accountName, accountEmail };
-      }
 
-      function readAccessLog() {
-        try {
-          const raw = localStorage.getItem(ACCESS_STORAGE_KEY);
-          const parsed = raw ? JSON.parse(raw) : [];
-          return Array.isArray(parsed) ? parsed : [];
-        } catch {
-          return [];
+        let avatarUrl = "";
+        let initial = "Z";
+
+        if (avatarEl) {
+          const img = avatarEl.querySelector("img");
+          if (img && img.src) {
+            avatarUrl = img.src;
+          } else if (avatarEl.textContent && avatarEl.textContent.trim()) {
+            initial = avatarEl.textContent.trim().slice(0, 2).toUpperCase();
+          }
         }
-      }
 
-      function writeAccessLog(entries) {
-        try {
-          localStorage.setItem(ACCESS_STORAGE_KEY, JSON.stringify(entries));
-        } catch {
-          // تجاهل أخطاء التخزين المحلي
+        if (!avatarUrl && accountName) {
+          initial = accountName.trim().slice(0, 2).toUpperCase();
         }
+
+        return { accountName, accountEmail, avatarUrl, initial };
       }
 
-      function recordValidOwnerAccess() {
-        const { accountName, accountEmail } = getCurrentAccountInfo();
-        const entries = readAccessLog();
-        const nowFormatted = new Date().toLocaleString("ar-IQ", {
+      function buildAvatarHtml(avatarUrl, initial, isLarge) {
+        const imgClass = isLarge ? "owner-avatar-img" : "owner-row-avatar-img";
+        const fbClass = isLarge ? "owner-avatar-fallback" : "owner-row-avatar-fallback";
+        if (avatarUrl) {
+          return `<img src="${escapeHtml(avatarUrl)}" alt="${escapeHtml(initial)}" class="${imgClass}" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';"><span class="${fbClass}" style="display:none;">${escapeHtml(initial)}</span>`;
+        }
+        return `<span class="${fbClass}">${escapeHtml(initial)}</span>`;
+      }
+
+      function formatNow() {
+        return new Date().toLocaleString("ar-IQ", {
           year: "numeric",
           month: "2-digit",
           day: "2-digit",
@@ -1090,49 +1238,152 @@
           minute: "2-digit",
           second: "2-digit"
         });
+      }
+
+      function readJsonArray(key) {
+        try {
+          const raw = localStorage.getItem(key);
+          const parsed = raw ? JSON.parse(raw) : [];
+          return Array.isArray(parsed) ? parsed : [];
+        } catch {
+          return [];
+        }
+      }
+
+      function writeJsonArray(key, arr) {
+        try {
+          localStorage.setItem(key, JSON.stringify(arr));
+        } catch {
+          // تجاهل أخطاء التخزين المحلي
+        }
+      }
+
+      function getRegistrationsCount() {
+        try {
+          const n = Number(localStorage.getItem(REG_COUNT_STORAGE_KEY) || "0");
+          return Number.isFinite(n) && n >= 0 ? n : 0;
+        } catch {
+          return 0;
+        }
+      }
+
+      function incrementRegistrationIfLoggedIn() {
+        const { accountName, accountEmail } = getCurrentAccountInfo();
+        const hasRealAccount =
+          accountName !== "مستخدم تجريبي" || accountEmail !== "حساب تجريبي";
+        if (!hasRealAccount) return;
+
+        const signature = `${accountName}|${accountEmail}`;
+        try {
+          if (localStorage.getItem(REG_SEEN_KEY) === signature) return;
+          localStorage.setItem(REG_SEEN_KEY, signature);
+          const next = getRegistrationsCount() + 1;
+          localStorage.setItem(REG_COUNT_STORAGE_KEY, String(next));
+        } catch {
+          // تجاهل أخطاء التخزين
+        }
+      }
+
+      function recordSiteVisit() {
+        const { accountName, avatarUrl, initial } = getCurrentAccountInfo();
+        const visits = readJsonArray(VISITS_STORAGE_KEY);
+        visits.unshift({
+          name: accountName,
+          avatarUrl,
+          initial,
+          time: formatNow()
+        });
+        writeJsonArray(VISITS_STORAGE_KEY, visits.slice(0, 100));
+      }
+
+      function recordValidOwnerAccess() {
+        const { accountName, accountEmail, avatarUrl, initial } = getCurrentAccountInfo();
+        const entries = readJsonArray(ACCESS_STORAGE_KEY);
+        const nowFormatted = formatNow();
 
         entries.unshift({
           account: accountName,
           email: accountEmail,
+          avatarUrl,
+          initial,
           time: nowFormatted
         });
 
-        writeAccessLog(entries);
-        renderOwnerAccessLog();
+        writeJsonArray(ACCESS_STORAGE_KEY, entries);
       }
 
-      function renderOwnerAccessLog() {
-        const entries = readAccessLog();
-        if (countEl) countEl.textContent = String(entries.length);
-        if (badgeEl) badgeEl.textContent = `${entries.length} سجل`;
+      function renderSpotlight(latestEntry) {
+        if (!spotAvatarWrap || !spotNameEl || !spotEmailEl || !spotTimeEl) return;
 
-        if (lastAccountEl) {
-          lastAccountEl.textContent = entries.length > 0 ? entries[0].account : "—";
-        }
-
-        if (!tableBodyEl) return;
-
-        if (entries.length === 0) {
-          tableBodyEl.innerHTML =
-            '<tr><td colspan="4" style="text-align:center;color:#91a4b1;">لا يوجد دخول مسجل حتى الآن.</td></tr>';
+        if (!latestEntry) {
+          spotAvatarWrap.innerHTML = buildAvatarHtml("./z-logo.png", "Z", true);
+          spotNameEl.textContent = "لا يوجد دخول مسجل بعد";
+          spotEmailEl.textContent = "—";
+          spotTimeEl.textContent = "آخر دخول بالرمز السري: —";
           return;
         }
 
-        tableBodyEl.innerHTML = entries
-          .map((item, idx) => {
-            const safeAcc = String(item.account || "").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-            const safeEmail = String(item.email || "").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-            const safeTime = String(item.time || "").replace(/</g, "&lt;").replace(/>/g, "&gt;");
-            return `
-              <tr>
-                <td>${idx + 1}</td>
-                <td>${safeAcc}</td>
-                <td>${safeEmail}</td>
-                <td>${safeTime}</td>
-              </tr>
-            `;
-          })
-          .join("");
+        spotAvatarWrap.innerHTML = buildAvatarHtml(
+          latestEntry.avatarUrl,
+          latestEntry.initial || "Z",
+          true
+        );
+        spotNameEl.textContent = latestEntry.account || "مستخدم";
+        spotEmailEl.textContent = latestEntry.email || "—";
+        spotTimeEl.textContent = `آخر دخول بالرمز السري: ${latestEntry.time || "—"}`;
+      }
+
+      function renderAllOwnerData() {
+        incrementRegistrationIfLoggedIn();
+
+        const entries = readJsonArray(ACCESS_STORAGE_KEY);
+        const visits = readJsonArray(VISITS_STORAGE_KEY);
+        const regsCount = getRegistrationsCount();
+
+        if (countEl) countEl.textContent = String(entries.length);
+        if (visitsCountEl) visitsCountEl.textContent = String(visits.length);
+        if (regsCountEl) regsCountEl.textContent = String(regsCount);
+
+        if (badgeEl) badgeEl.textContent = `${entries.length} سجل`;
+        if (visitsBadgeEl) visitsBadgeEl.textContent = `${visits.length} زيارة`;
+
+        renderSpotlight(entries[0] || null);
+
+        if (tableBodyEl) {
+          if (entries.length === 0) {
+            tableBodyEl.innerHTML =
+              '<tr><td colspan="4" style="text-align:center;color:#91a4b1;">لا يوجد دخول مسجل حتى الآن.</td></tr>';
+          } else {
+            tableBodyEl.innerHTML = entries
+              .map((item, idx) => `
+                <tr>
+                  <td>${idx + 1}</td>
+                  <td>${escapeHtml(item.account)}</td>
+                  <td>${escapeHtml(item.email)}</td>
+                  <td>${escapeHtml(item.time)}</td>
+                </tr>
+              `)
+              .join("");
+          }
+        }
+
+        if (visitsTableBodyEl) {
+          if (visits.length === 0) {
+            visitsTableBodyEl.innerHTML =
+              '<tr><td colspan="4" style="text-align:center;color:#91a4b1;">لا توجد زيارات مسجلة حتى الآن.</td></tr>';
+          } else {
+            visitsTableBodyEl.innerHTML = visits
+              .map((v, idx) => `
+                <tr>
+                  <td>${idx + 1}</td>
+                  <td>${buildAvatarHtml(v.avatarUrl, v.initial || "Z", false)}</td>
+                  <td>${escapeHtml(v.name || "زائر")}</td>
+                  <td>${escapeHtml(v.time || "—")}</td>
+                </tr>
+              `)
+              .join("");
+          }
+        }
       }
 
       function resetTapWindow() {
@@ -1174,7 +1425,7 @@
       function showSecretOwnerPage() {
         if (!ownerUnlocked || !ownerPage) return;
         ensureAppShellVisibleIfLoggedOrOpen();
-        renderOwnerAccessLog();
+        renderAllOwnerData();
 
         document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
         document.querySelectorAll(".nav-item").forEach((n) => n.classList.remove("active"));
@@ -1219,59 +1470,4 @@
 
         if (clickCount === 0) {
           windowTimer = setTimeout(() => {
-            resetTapWindow();
-          }, WINDOW_MS);
-        }
-
-        clickCount += 1;
-
-        if (clickCount >= REQUIRED_CLICKS) {
-          resetTapWindow();
-          openPinModal();
-        }
-      });
-
-      if (pinSubmit) {
-        pinSubmit.addEventListener("click", verifyPin);
-      }
-
-      if (pinInput) {
-        pinInput.addEventListener("keydown", (e) => {
-          if (e.key === "Enter") {
-            e.preventDefault();
-            verifyPin();
-          } else if (e.key === "Escape") {
-            closePinModal();
-          }
-        });
-      }
-
-      if (pinCancel) {
-        pinCancel.addEventListener("click", closePinModal);
-      }
-
-      if (lockOwnerBtn) {
-        lockOwnerBtn.addEventListener("click", lockSecretOwnerPage);
-      }
-
-      if (clearLogBtn) {
-        clearLogBtn.addEventListener("click", () => {
-          writeAccessLog([]);
-          renderOwnerAccessLog();
-        });
-      }
-
-      document.querySelectorAll(".nav-item").forEach((navBtn) => {
-        navBtn.addEventListener("click", () => {
-          if (ownerUnlocked) {
-            lockSecretOwnerPage();
-          }
-        });
-      });
-
-      renderOwnerAccessLog();
-    })();
-  </script>
-
-</body>
-</html>
+            resetT
