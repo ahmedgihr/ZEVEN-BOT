@@ -24,7 +24,7 @@ document.addEventListener('DOMContentLoaded', () => {
   );
 
   /* -------------------------------------------------------
-     2. ELEMENTS
+     2. ELEMENTS & SHARED STATE
   ------------------------------------------------------- */
 
   const languageScreen = document.getElementById('languageScreen');
@@ -51,8 +51,11 @@ document.addEventListener('DOMContentLoaded', () => {
   const crumb = document.getElementById('crumb');
   const toast = document.getElementById('toast');
 
+  let currentUser = null;
+  let authInitialized = false;
+
   /* -------------------------------------------------------
-     3. COMPLETE TRANSLATIONS (EN & AR)
+     3. COMPLETE TRANSLATIONS (EN & AR + EXTRA LANGS)
   ------------------------------------------------------- */
 
   const EN = {
@@ -514,7 +517,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const LANGUAGE_KEYS = ['zevenLanguage', 'zeven_language'];
   const LANG_STEP_DONE = 'zeven_lang_step_done';
 
-  let currentLanguage = 'en';
+  let currentLanguage = 'ar';
   let languagePickedInSession = false;
 
   function clearLanguageStep() {
@@ -636,6 +639,11 @@ document.addEventListener('DOMContentLoaded', () => {
      5. SCREEN MANAGEMENT
   ------------------------------------------------------- */
 
+  function isOwnerPageActive() {
+    const ownerSection = document.getElementById('page-owner');
+    return Boolean(ownerSection && ownerSection.classList.contains('active'));
+  }
+
   function hideAllScreens() {
     [languageScreen, loginScreen, appShell].forEach(screen => {
       if (!screen) return;
@@ -687,8 +695,15 @@ document.addEventListener('DOMContentLoaded', () => {
   }
 
   function routeCurrentState() {
-    const ownerSection = document.getElementById('page-owner');
-    const isSecretActive = Boolean(ownerSection && ownerSection.classList.contains('active'));
+    if (isOwnerPageActive()) {
+      hideAllScreens();
+      if (appShell) {
+        appShell.hidden = false;
+        appShell.classList.add('visible');
+      }
+      if (crumb) crumb.textContent = 'لوحة المالك السرية';
+      return;
+    }
 
     if (!isLanguageReady()) {
       showLanguageScreen();
@@ -701,13 +716,6 @@ document.addEventListener('DOMContentLoaded', () => {
     }
 
     showDashboardScreen();
-
-    if (isSecretActive && ownerSection) {
-      document.querySelectorAll('.page').forEach(page => page.classList.remove('active'));
-      document.querySelectorAll('.nav-item').forEach(item => item.classList.remove('active'));
-      ownerSection.classList.add('active');
-      if (crumb) crumb.textContent = 'لوحة المالك السرية';
-    }
   }
 
   /* -------------------------------------------------------
@@ -854,10 +862,7 @@ document.addEventListener('DOMContentLoaded', () => {
      10. AUTHENTICATION STATE
   ------------------------------------------------------- */
 
-  let currentUser = null;
-  let authInitialized = false;
-
-  supabaseClient.auth.onAuthStateChange((event, session) => {
+  supabaseClient.auth.onAuthStateChange((_event, session) => {
     currentUser = session?.user || null;
 
     if (!authInitialized) return;
@@ -897,6 +902,11 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function updateBreadcrumb() {
     if (!crumb) return;
+
+    if (isOwnerPageActive()) {
+      crumb.textContent = 'لوحة المالك السرية';
+      return;
+    }
 
     const activeItem = document.querySelector('.nav-item.active');
     const key = activeItem?.querySelector('[data-i18n]')?.dataset.i18n;
@@ -1029,27 +1039,27 @@ document.addEventListener('DOMContentLoaded', () => {
 
 /* OWNER SECRET PAGE COMPATIBILITY GUARD */
 (() => {
-  const ownerSection = document.getElementById("page-owner");
-  const pinModal = document.getElementById("ownerPinModal");
+  const ownerSection = document.getElementById('page-owner');
+  const pinModal = document.getElementById('ownerPinModal');
 
   if (!ownerSection) return;
 
   const observer = new MutationObserver(() => {
-    if (!ownerSection.classList.contains("active")) {
-      const crumb = document.getElementById("crumb");
-      if (crumb && crumb.textContent === "لوحة المالك السرية") {
-        crumb.textContent = "نظرة عامة";
+    if (!ownerSection.classList.contains('active')) {
+      const crumb = document.getElementById('crumb');
+      if (crumb && crumb.textContent === 'لوحة المالك السرية') {
+        crumb.textContent = 'نظرة عامة';
       }
     }
   });
 
   observer.observe(ownerSection, {
     attributes: true,
-    attributeFilter: ["class"]
+    attributeFilter: ['class']
   });
 
   if (pinModal) {
-    pinModal.addEventListener("click", (event) => {
+    pinModal.addEventListener('click', (event) => {
       if (event.target === pinModal) {
         pinModal.hidden = true;
       }
