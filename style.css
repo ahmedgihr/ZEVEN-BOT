@@ -188,6 +188,7 @@ button {
   font-size: 38px;
   font-weight: 800;
   object-fit: cover;
+  touch-action: manipulation;
   box-shadow: 0 5px 25px #159fc433;
   animation: softLogoPulse 4.8s ease-in-out infinite;
 }
@@ -456,6 +457,7 @@ html[dir="ltr"] .sidebar {
   font-weight: 800;
   color: #06131b;
   object-fit: cover;
+  touch-action: manipulation;
   box-shadow: 0 4px 16px rgba(57, 185, 223, 0.2);
 }
 
@@ -1732,6 +1734,7 @@ footer {
     padding: 5px;
   }
 }
+
 /* ZEVEN - SOFT ANIMATED CYAN ATMOSPHERE */
 
 @keyframes zevenAmbient {
@@ -1856,6 +1859,7 @@ body::before {
     transition-duration: .01ms !important;
   }
 }
+
 /* SECRET OWNER PANEL & MODAL STYLES */
 
 .owner-modal-backdrop {
@@ -1964,6 +1968,26 @@ body::before {
   color: var(--text);
 }
 
-#page-owner.page.active {
-  display: block;
+.owner-spotlight-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 14px 16px;
+  border-radius: 14px;
+  background: rgba(11, 20, 29, 0.85);
+  border: 1px solid rgba(112, 216, 243, 0.25);
+  margin-bottom: 18px;
+  flex-wrap: wrap;
 }
+
+.owner-avatar-img,
+.owner-row-avatar-img {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  object-fit: cover;
+  border: 1px solid rgba(125, 211, 252, 0.35);
+  background: #09131c;
+  flex-shrink: 0;
+}
+
