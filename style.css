@@ -1991,3 +1991,58 @@ body::before {
   flex-shrink: 0;
 }
 
+.owner-row-avatar-img {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+}
+
+.owner-avatar-fallback,
+.owner-row-avatar-fallback {
+  width: 54px;
+  height: 54px;
+  border-radius: 14px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 800;
+  font-size: 18px;
+  color: #08121a;
+  background: linear-gradient(135deg, #70d8f3, #39b9df);
+  flex-shrink: 0;
+}
+
+.owner-row-avatar-fallback {
+  width: 36px;
+  height: 36px;
+  border-radius: 10px;
+  font-size: 13px;
+}
+
+.owner-spotlight-meta {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 180px;
+  flex: 1;
+}
+
+.owner-spotlight-meta strong {
+  font-size: 15px;
+  color: var(--text);
+}
+
+.owner-spotlight-meta small {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.owner-lists-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+#page-owner.page.active {
+  display: block;
+}
