@@ -61,172 +61,6 @@
       touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
     }
-
-    .owner-modal-backdrop {
-      position: fixed;
-      inset: 0;
-      z-index: 250;
-      background: rgba(4, 8, 13, 0.82);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 18px;
-      backdrop-filter: blur(4px);
-    }
-
-    .owner-modal-card {
-      width: 100%;
-      max-width: 370px;
-      background: linear-gradient(145deg, #111e29, #0b141d);
-      border: 1px solid rgba(112, 216, 243, 0.35);
-      border-radius: 18px;
-      padding: 24px;
-      text-align: center;
-      box-shadow: 0 24px 75px rgba(0, 0, 0, 0.7), 0 0 28px rgba(57, 185, 223, 0.16);
-    }
-
-    .owner-modal-card h2 {
-      margin: 0 0 6px;
-      font-size: 18px;
-      color: #edf6fb;
-    }
-
-    .owner-modal-card p {
-      margin: 0 0 16px;
-      color: #91a4b1;
-      font-size: 12px;
-    }
-
-    .owner-pin-input {
-      width: 100%;
-      padding: 11px 14px;
-      border-radius: 10px;
-      border: 1px solid #294353;
-      background: #080d13;
-      color: #edf6fb;
-      text-align: center;
-      font-size: 14px;
-      letter-spacing: 2px;
-      outline: none;
-    }
-
-    .owner-pin-input:focus {
-      border-color: #39b9df;
-      box-shadow: 0 0 0 2px rgba(57, 185, 223, 0.2);
-    }
-
-    .owner-pin-error {
-      display: block;
-      margin-top: 8px;
-      color: #ff7777;
-      font-size: 11px;
-    }
-
-    .owner-modal-actions {
-      display: flex;
-      gap: 10px;
-      margin-top: 16px;
-    }
-
-    .owner-modal-actions .primary-btn {
-      flex: 1;
-    }
-
-    .owner-cancel-btn {
-      border: 1px solid #294353;
-      background: transparent;
-      color: #91a4b1;
-      border-radius: 9px;
-      padding: 10px 14px;
-      cursor: pointer;
-    }
-
-    .owner-cancel-btn:hover {
-      color: #edf6fb;
-      border-color: #39b9df;
-    }
-
-    .owner-actions-bar {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      align-items: center;
-    }
-
-    .owner-spotlight-card {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding: 14px 16px;
-      border-radius: 14px;
-      background: rgba(11, 20, 29, 0.85);
-      border: 1px solid rgba(112, 216, 243, 0.25);
-      margin-bottom: 18px;
-      flex-wrap: wrap;
-    }
-
-    .owner-avatar-img,
-    .owner-row-avatar-img {
-      width: 54px;
-      height: 54px;
-      border-radius: 14px;
-      object-fit: cover;
-      border: 1px solid rgba(125, 211, 252, 0.35);
-      background: #09131c;
-      flex-shrink: 0;
-    }
-
-    .owner-row-avatar-img {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-    }
-
-    .owner-avatar-fallback,
-    .owner-row-avatar-fallback {
-      width: 54px;
-      height: 54px;
-      border-radius: 14px;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 800;
-      font-size: 18px;
-      color: #08121a;
-      background: linear-gradient(135deg, #70d8f3, #39b9df);
-      flex-shrink: 0;
-    }
-
-    .owner-row-avatar-fallback {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      font-size: 13px;
-    }
-
-    .owner-spotlight-meta {
-      display: flex;
-      flex-direction: column;
-      gap: 3px;
-      min-width: 180px;
-      flex: 1;
-    }
-
-    .owner-spotlight-meta strong {
-      font-size: 15px;
-      color: #edf6fb;
-    }
-
-    .owner-spotlight-meta small {
-      font-size: 12px;
-      color: #91a4b1;
-    }
-
-    .owner-lists-stack {
-      display: flex;
-      flex-direction: column;
-      gap: 18px;
-    }
   </style>
 
   <script type="application/ld+json">
@@ -248,7 +82,7 @@
   <section class="language-screen" id="languageScreen">
     <div class="language-box">
 
-      <img src="./z-logo.png" alt="ZEVEN" class="z-hero-img">
+      <img src="./z-logo.png" alt="ZEVEN" class="z-hero-img" data-secret-logo="true">
       <h1>ZEVEN</h1>
 
       <p class="language-subtitle" data-i18n="chooseLanguage">اختر لغتك المفضلة</p>
@@ -302,7 +136,7 @@
   <section class="language-screen login-screen" id="loginScreen" hidden>
     <div class="language-box login-box">
 
-      <img src="./z-logo.png" alt="ZEVEN" class="z-hero-img">
+      <img src="./z-logo.png" alt="ZEVEN" class="z-hero-img" data-secret-logo="true">
       <h1>ZEVEN</h1>
 
       <p class="language-subtitle" data-i18n="loginSubtitle">سجّل الدخول للوصول إلى لوحة التحكم</p>
@@ -340,7 +174,7 @@
     <aside class="sidebar" id="sidebar">
 
       <div class="brand">
-        <img src="./z-logo.png" alt="ZEVEN" class="z-side-img">
+        <img src="./z-logo.png" alt="ZEVEN" class="z-side-img" data-secret-logo="true">
 
         <div>
           <strong>ZEVEN</strong>
@@ -995,6 +829,7 @@
             <p>يعرض الداخلين بالرمز الصحيح مع الصورة فوراً، وعدد الزيارات والتسجيلات، وقائمة زيارات الموقع.</p>
           </div>
           <div class="owner-actions-bar">
+            <button type="button" class="owner-clear-btn" id="clearOwnerLogsBtn">مسح السجل المحلي</button>
             <button type="button" class="logout-btn" id="lockOwnerPageBtn">قفل الصفحة</button>
           </div>
         </div>
@@ -1126,7 +961,7 @@
   <!-- APP SCRIPT -->
   <script src="app.js"></script>
 
-  <!-- SECRET OWNER UNLOCK, TOP-LEFT HOTSPOT, SUPABASE SYNC, VISITS & REGISTRATIONS -->
+  <!-- SECRET OWNER UNLOCK, LOGO TAP COUNTER, SUPABASE SYNC, VISITS & REGISTRATIONS -->
   <script>
     (() => {
       const OWNER_SECRET_PIN = "ahmedgihrqweasfh1";
@@ -1134,8 +969,8 @@
       const SUPABASE_URL = "https://dqsupjnwwwkvnlnwzspp.supabase.co";
       const SUPABASE_ANON_KEY = "sb_publishable_krYR1RqT60qAPdcw8S2vOw_IKEkvE9Y";
 
-      const REQUIRED_CLICKS = 3;
-      const WINDOW_MS = 2000;
+      const REQUIRED_CLICKS = 10;
+      const WINDOW_MS = 8000;
 
       const ACCESS_STORAGE_KEY = "zeven_owner_access_log_v1";
       const VISITS_STORAGE_KEY = "zeven_site_visits_log_v1";
@@ -1153,7 +988,8 @@
         if (window.supabase && typeof window.supabase.createClient === "function") {
           supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
         }
-      } catch {
+      } catch (err) {
+        console.error("Supabase init error:", err);
         supabaseClient = null;
       }
 
@@ -1164,6 +1000,7 @@
       const pinCancel = document.getElementById("ownerPinCancel");
       const ownerPage = document.getElementById("page-owner");
       const lockOwnerBtn = document.getElementById("lockOwnerPageBtn");
+      const clearOwnerLogsBtn = document.getElementById("clearOwnerLogsBtn");
 
       const countEl = document.getElementById("ownerAccessCount");
       const visitsCountEl = document.getElementById("ownerVisitsCount");
@@ -1177,39 +1014,6 @@
       const spotNameEl = document.getElementById("ownerSpotName");
       const spotEmailEl = document.getElementById("ownerSpotEmail");
       const spotTimeEl = document.getElementById("ownerSpotTime");
-
-      function createTopLeftSecretHotspot() {
-        if (document.getElementById("ownerTopLeftHotspot")) return;
-        const btn = document.createElement("button");
-        btn.id = "ownerTopLeftHotspot";
-        btn.type = "button";
-        btn.setAttribute("aria-hidden", "true");
-        btn.tabIndex = -1;
-        Object.assign(btn.style, {
-          position: "fixed",
-          top: "0px",
-          left: "0px",
-          width: "34px",
-          height: "34px",
-          zIndex: "240",
-          padding: "0",
-          margin: "0",
-          border: "0",
-          background: "rgba(255, 255, 255, 0.01)",
-          opacity: "0.01",
-          cursor: "default",
-          touchAction: "manipulation",
-          WebkitTapHighlightColor: "transparent"
-        });
-
-        btn.addEventListener("click", (event) => {
-          event.preventDefault();
-          event.stopPropagation();
-          handleSecretHotspotTap();
-        });
-
-        document.body.appendChild(btn);
-      }
 
       function escapeHtml(val) {
         return String(val || "")
@@ -1269,11 +1073,13 @@
           meta.name ||
           meta.user_name ||
           meta.preferred_username ||
-          (domName && domName !== "مستخدم تجريبي" ? domName : "زائر / مستخدم");
+          (domName && domName !== "مستخدم تجريبي" && domName !== "Demo User" ? domName : "زائر / مستخدم");
 
         const accountEmail =
           (cachedUser && cachedUser.email) ||
-          (domEmail && domEmail !== "حساب تجريبي" && domEmail !== "Discord" ? domEmail : "غير مسجل");
+          (domEmail && domEmail !== "حساب تجريبي" && domEmail !== "Demo account" && domEmail !== "Discord"
+            ? domEmail
+            : "غير مسجل");
 
         let avatarUrl = meta.avatar_url || meta.picture || "";
         let initial = "Z";
@@ -1464,4 +1270,268 @@
             visitsTableBodyEl.innerHTML =
               '<tr><td colspan="4" style="text-align:center;color:#91a4b1;">لا توجد زيارات مسجلة حتى الآن.</td></tr>';
           } else {
-            visitsT
+            visitsTableBodyEl.innerHTML = visits
+              .map((v, idx) => `
+                <tr>
+                  <td>${idx + 1}</td>
+                  <td>${buildAvatarHtml(v.avatarUrl, v.initial || "Z", false)}</td>
+                  <td>${escapeHtml(v.name || "زائر")}</td>
+                  <td>${escapeHtml(v.time || "—")}</td>
+                </tr>
+              `)
+              .join("");
+          }
+        }
+      }
+
+      async function renderAllOwnerData() {
+        await refreshAuthUser();
+        incrementRegistrationIfLoggedIn();
+
+        let entries = readJsonArray(ACCESS_STORAGE_KEY);
+        let visits = readJsonArray(VISITS_STORAGE_KEY);
+        let regsCount = getRegistrationsCount();
+
+        renderListsToDom(entries, visits, regsCount);
+
+        if (supabaseClient && isOwnerSignedIn()) {
+          try {
+            const [loginsRes, visitsRes] = await Promise.all([
+              supabaseClient
+                .from("owner_secret_logins")
+                .select("account_name, account_email, avatar_url, created_at")
+                .order("created_at", { ascending: false })
+                .limit(50),
+              supabaseClient
+                .from("site_visits")
+                .select("visitor_name, visitor_email, avatar_url, is_registered, created_at")
+                .order("created_at", { ascending: false })
+                .limit(100)
+            ]);
+
+            if (!loginsRes.error && Array.isArray(loginsRes.data)) {
+              entries = loginsRes.data.map((row) => ({
+                account: row.account_name || "مستخدم",
+                email: row.account_email || "—",
+                avatarUrl: row.avatar_url || "",
+                initial: (row.account_name || "Z").trim().slice(0, 2).toUpperCase(),
+                time: formatDate(row.created_at)
+              }));
+              writeJsonArray(ACCESS_STORAGE_KEY, entries);
+            }
+
+            if (!visitsRes.error && Array.isArray(visitsRes.data)) {
+              visits = visitsRes.data.map((row) => ({
+                name: row.visitor_name || "زائر",
+                email: row.visitor_email || "—",
+                avatarUrl: row.avatar_url || "",
+                initial: (row.visitor_name || "Z").trim().slice(0, 2).toUpperCase(),
+                isRegistered: Boolean(row.is_registered),
+                time: formatDate(row.created_at)
+              }));
+              writeJsonArray(VISITS_STORAGE_KEY, visits);
+
+              const dbRegs = visitsRes.data.filter((r) => r.is_registered).length;
+              if (dbRegs > regsCount) {
+                regsCount = dbRegs;
+                localStorage.setItem(REG_COUNT_STORAGE_KEY, String(regsCount));
+              }
+            }
+
+            renderListsToDom(entries, visits, regsCount);
+          } catch {
+            // الإبقاء على البيانات المحلية عند تعذر الجلب
+          }
+        }
+      }
+
+      function showOwnerPage() {
+        const allPages = document.querySelectorAll(".page");
+        allPages.forEach((p) => p.classList.remove("active"));
+
+        const allNavs = document.querySelectorAll(".nav-item");
+        allNavs.forEach((n) => n.classList.remove("active"));
+
+        const appShell = document.getElementById("appShell");
+        const loginScreen = document.getElementById("loginScreen");
+        const langScreen = document.getElementById("languageScreen");
+
+        if (langScreen) {
+          langScreen.hidden = true;
+          langScreen.classList.remove("visible");
+        }
+        if (loginScreen) {
+          loginScreen.hidden = true;
+          loginScreen.classList.remove("visible");
+        }
+        if (appShell) {
+          appShell.hidden = false;
+          appShell.classList.add("visible");
+        }
+
+        if (ownerPage) {
+          ownerPage.classList.add("active");
+        }
+
+        const crumb = document.getElementById("crumb");
+        if (crumb) crumb.textContent = "لوحة المالك السرية";
+
+        const sidebar = document.getElementById("sidebar");
+        const overlay = document.getElementById("overlay");
+        if (sidebar) sidebar.classList.remove("open");
+        if (overlay) {
+          overlay.classList.remove("active");
+          overlay.classList.remove("show");
+        }
+
+        renderAllOwnerData();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+
+      function openPinModal() {
+        if (!modal) return;
+        if (pinError) pinError.hidden = true;
+        if (pinInput) {
+          pinInput.value = "";
+        }
+        modal.hidden = false;
+        setTimeout(() => pinInput && pinInput.focus(), 40);
+      }
+
+      function closePinModal() {
+        if (!modal) return;
+        modal.hidden = true;
+        if (pinInput) pinInput.value = "";
+        if (pinError) pinError.hidden = true;
+      }
+
+      function verifyPin() {
+        if (!pinInput) return;
+        const entered = pinInput.value.trim();
+
+        if (entered === OWNER_SECRET_PIN) {
+          ownerUnlocked = true;
+          closePinModal();
+          recordValidOwnerAccessImmediate();
+          showOwnerPage();
+        } else {
+          if (pinError) pinError.hidden = false;
+          pinInput.focus();
+          pinInput.select();
+        }
+      }
+
+      function handleSecretLogoTap() {
+        clickCount += 1;
+
+        if (windowTimer) {
+          clearTimeout(windowTimer);
+        }
+
+        windowTimer = setTimeout(() => {
+          clickCount = 0;
+        }, WINDOW_MS);
+
+        if (clickCount >= REQUIRED_CLICKS) {
+          clickCount = 0;
+          clearTimeout(windowTimer);
+          if (ownerUnlocked) {
+            showOwnerPage();
+          } else {
+            openPinModal();
+          }
+        }
+      }
+
+      document.querySelectorAll('[data-secret-logo="true"], .z-hero-img, .z-side-img').forEach((logoEl) => {
+        logoEl.addEventListener("click", (event) => {
+          event.stopPropagation();
+          handleSecretLogoTap();
+        });
+      });
+
+      function handleSecretHash() {
+        if (window.location.hash === "#owner" || window.location.hash === "#secret-owner") {
+          if (ownerUnlocked) {
+            showOwnerPage();
+          } else {
+            openPinModal();
+          }
+        }
+      }
+
+      window.addEventListener("hashchange", handleSecretHash);
+
+      document.addEventListener("keydown", (event) => {
+        if (event.altKey && (event.key === "o" || event.key === "O" || event.key === "خ")) {
+          event.preventDefault();
+          if (ownerUnlocked) {
+            showOwnerPage();
+          } else {
+            openPinModal();
+          }
+        }
+      });
+
+      pinSubmit?.addEventListener("click", verifyPin);
+      pinCancel?.addEventListener("click", closePinModal);
+
+      pinInput?.addEventListener("keydown", (event) => {
+        if (event.key === "Enter") {
+          event.preventDefault();
+          verifyPin();
+        } else if (event.key === "Escape") {
+          event.preventDefault();
+          closePinModal();
+        }
+      });
+
+      modal?.addEventListener("click", (event) => {
+        if (event.target === modal) {
+          closePinModal();
+        }
+      });
+
+      clearOwnerLogsBtn?.addEventListener("click", () => {
+        try {
+          localStorage.removeItem(ACCESS_STORAGE_KEY);
+          localStorage.removeItem(VISITS_STORAGE_KEY);
+          localStorage.removeItem(REG_COUNT_STORAGE_KEY);
+          localStorage.removeItem(REG_SEEN_KEY);
+          sessionStorage.removeItem(VISIT_SENT_KEY);
+        } catch {
+          // تجاهل أخطاء الحذف
+        }
+        renderListsToDom([], [], 0);
+      });
+
+      lockOwnerBtn?.addEventListener("click", () => {
+        ownerUnlocked = false;
+        if (ownerPage) ownerPage.classList.remove("active");
+        const overviewPage = document.getElementById("page-overview");
+        const overviewNav = document.querySelector('.nav-item[data-page="overview"]');
+        if (overviewPage) overviewPage.classList.add("active");
+        if (overviewNav) overviewNav.classList.add("active");
+        const crumb = document.getElementById("crumb");
+        if (crumb) crumb.textContent = "نظرة عامة";
+      });
+
+      if (supabaseClient && supabaseClient.auth) {
+        supabaseClient.auth.onAuthStateChange((_event, session) => {
+          cachedUser = session && session.user ? session.user : null;
+          incrementRegistrationIfLoggedIn();
+          if (ownerPage && ownerPage.classList.contains("active")) {
+            renderAllOwnerData();
+          }
+        });
+      }
+
+      window.addEventListener("DOMContentLoaded", () => {
+        recordSiteVisit();
+        handleSecretHash();
+      });
+    })();
+  </script>
+
+</body>
+</html>
