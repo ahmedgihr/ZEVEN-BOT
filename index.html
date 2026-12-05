@@ -151,21 +151,6 @@
       align-items: center;
     }
 
-    .owner-clear-btn {
-      border: 1px solid #294353;
-      background: #101c27;
-      color: #a9bbc5;
-      padding: 6px 11px;
-      border-radius: 8px;
-      font-size: 11px;
-      cursor: pointer;
-    }
-
-    .owner-clear-btn:hover {
-      border-color: #39b9df;
-      color: #edf6fb;
-    }
-
     .owner-spotlight-card {
       display: flex;
       align-items: center;
@@ -1008,7 +993,6 @@
             <p>يعرض الداخلين بالرمز الصحيح مع الصورة فوراً، وعدد الزيارات والتسجيلات، وقائمة زيارات الموقع.</p>
           </div>
           <div class="owner-actions-bar">
-            <button type="button" class="owner-clear-btn" id="clearOwnerAccessLogBtn">مسح السجلات</button>
             <button type="button" class="logout-btn" id="lockOwnerPageBtn">قفل الصفحة</button>
           </div>
         </div>
@@ -1143,10 +1127,14 @@
   <!-- APP SCRIPT -->
   <script src="app.js"></script>
 
-  <!-- SECRET OWNER UNLOCK, AVATAR SPOTLIGHT, VISITS & REGISTRATIONS -->
+  <!-- SECRET OWNER UNLOCK, SUPABASE SYNC, AVATAR SPOTLIGHT, VISITS & REGISTRATIONS -->
   <script>
     (() => {
       const OWNER_SECRET_PIN = "ahmedgihrqweasfh1";
+      const OWNER_EMAIL = "ahmedgihr@gmail.com";
+      const SUPABASE_URL = "https://dqsupjnwwwkvnlnwzspp.supabase.co";
+      const SUPABASE_ANON_KEY = "sb_publishable_krYR1RqT60qAPdcw8S2vOw_IKEkvE9Y";
+
       const REQUIRED_CLICKS = 10;
       const WINDOW_MS = 5000;
 
@@ -1154,10 +1142,17 @@
       const VISITS_STORAGE_KEY = "zeven_site_visits_log_v1";
       const REG_COUNT_STORAGE_KEY = "zeven_site_registrations_count_v1";
       const REG_SEEN_KEY = "zeven_site_registered_session_v1";
+      const VISIT_SENT_KEY = "zeven_site_visit_sent_session_v1";
 
       let clickCount = 0;
       let windowTimer = null;
       let ownerUnlocked = false;
+      let cachedUser = null;
+
+      const supabaseClient =
+        window.supabase && typeof window.supabase.createClient === "function"
+          ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY)
+          : null;
 
       const modal = document.getElementById("ownerPinModal");
       const pinInput = document.getElementById("ownerPinInput");
@@ -1166,7 +1161,6 @@
       const pinCancel = document.getElementById("ownerPinCancel");
       const ownerPage = document.getElementById("page-owner");
       const lockOwnerBtn = document.getElementById("lockOwnerPageBtn");
-      const clearLogBtn = document.getElementById("clearOwnerAccessLogBtn");
 
       const countEl = document.getElementById("ownerAccessCount");
       const visitsCountEl = document.getElementById("ownerVisitsCount");
@@ -1189,35 +1183,76 @@
           .replace(/"/g, "&quot;");
       }
 
+      function formatDate(isoOrNow) {
+        const d = isoOrNow ? new Date(isoOrNow) : new Date();
+        if (Number.isNaN(d.getTime())) return String(isoOrNow || "—");
+        return d.toLocaleString("ar-IQ", {
+          year: "numeric",
+          month: "2-digit",
+          day: "2-digit",
+          hour: "2-digit",
+          minute: "2-digit",
+          second: "2-digit"
+        });
+      }
+
+      async function refreshAuthUser() {
+        if (!supabaseClient) return null;
+        try {
+          const { data } = await supabaseClient.auth.getUser();
+          cachedUser = data && data.user ? data.user : null;
+          return cachedUser;
+        } catch {
+          return cachedUser;
+        }
+      }
+
+      function isOwnerSignedIn() {
+        const email =
+          (cachedUser && cachedUser.email) ||
+          (document.getElementById("profileEmail")?.textContent || "").trim();
+        return email.toLowerCase() === OWNER_EMAIL.toLowerCase();
+      }
+
       function getCurrentAccountInfo() {
         const nameEl = document.getElementById("profileName");
         const emailEl = document.getElementById("profileEmail");
         const avatarEl = document.getElementById("profileAvatar") || document.getElementById("topAvatar");
 
-        const accountName = nameEl && nameEl.textContent.trim()
-          ? nameEl.textContent.trim()
-          : "مستخدم تجريبي";
-        const accountEmail = emailEl && emailEl.textContent.trim()
-          ? emailEl.textContent.trim()
-          : "غير متوفر";
+        const meta = (cachedUser && cachedUser.user_metadata) || {};
+        const domName = nameEl && nameEl.textContent.trim() ? nameEl.textContent.trim() : "";
+        const domEmail = emailEl && emailEl.textContent.trim() ? emailEl.textContent.trim() : "";
 
-        let avatarUrl = "";
+        const accountName =
+          meta.full_name ||
+          meta.name ||
+          meta.user_name ||
+          meta.preferred_username ||
+          (domName && domName !== "مستخدم تجريبي" ? domName : "زائر / مستخدم");
+
+        const accountEmail =
+          (cachedUser && cachedUser.email) ||
+          (domEmail && domEmail !== "حساب تجريبي" ? domEmail : "غير مسجل");
+
+        let avatarUrl = meta.avatar_url || meta.picture || "";
         let initial = "Z";
 
-        if (avatarEl) {
+        if (!avatarUrl && avatarEl) {
           const img = avatarEl.querySelector("img");
           if (img && img.src) {
             avatarUrl = img.src;
-          } else if (avatarEl.textContent && avatarEl.textContent.trim()) {
-            initial = avatarEl.textContent.trim().slice(0, 2).toUpperCase();
           }
         }
 
-        if (!avatarUrl && accountName) {
+        if (avatarEl && avatarEl.textContent && avatarEl.textContent.trim()) {
+          initial = avatarEl.textContent.trim().slice(0, 2).toUpperCase();
+        } else if (accountName) {
           initial = accountName.trim().slice(0, 2).toUpperCase();
         }
 
-        return { accountName, accountEmail, avatarUrl, initial };
+        const isRegistered = Boolean(cachedUser && cachedUser.id);
+
+        return { accountName, accountEmail, avatarUrl, initial, isRegistered };
       }
 
       function buildAvatarHtml(avatarUrl, initial, isLarge) {
@@ -1227,17 +1262,6 @@
           return `<img src="${escapeHtml(avatarUrl)}" alt="${escapeHtml(initial)}" class="${imgClass}" onerror="this.style.display='none';this.nextElementSibling.style.display='inline-flex';"><span class="${fbClass}" style="display:none;">${escapeHtml(initial)}</span>`;
         }
         return `<span class="${fbClass}">${escapeHtml(initial)}</span>`;
-      }
-
-      function formatNow() {
-        return new Date().toLocaleString("ar-IQ", {
-          year: "numeric",
-          month: "2-digit",
-          day: "2-digit",
-          hour: "2-digit",
-          minute: "2-digit",
-          second: "2-digit"
-        });
       }
 
       function readJsonArray(key) {
@@ -1268,11 +1292,10 @@
       }
 
       function incrementRegistrationIfLoggedIn() {
-        const { accountName, accountEmail } = getCurrentAccountInfo();
-        const hasRealAccount =
-          accountName !== "مستخدم تجريبي" || accountEmail !== "حساب تجريبي";
-        if (!hasRealAccount) return;
-
+        const { accountName, accountEmail, isRegistered } = getCurrentAccountInfo();
+        if (!isRegistered && (accountName === "زائر / مستخدم" || accountEmail === "غير مسجل")) {
+          return;
+        }
         const signature = `${accountName}|${accountEmail}`;
         try {
           if (localStorage.getItem(REG_SEEN_KEY) === signature) return;
@@ -1284,23 +1307,47 @@
         }
       }
 
-      function recordSiteVisit() {
-        const { accountName, avatarUrl, initial } = getCurrentAccountInfo();
+      async function recordSiteVisit() {
+        await refreshAuthUser();
+        incrementRegistrationIfLoggedIn();
+
+        const { accountName, accountEmail, avatarUrl, initial, isRegistered } = getCurrentAccountInfo();
+        const nowFormatted = formatDate(new Date());
+
         const visits = readJsonArray(VISITS_STORAGE_KEY);
         visits.unshift({
           name: accountName,
+          email: accountEmail,
           avatarUrl,
           initial,
-          time: formatNow()
+          isRegistered,
+          time: nowFormatted
         });
         writeJsonArray(VISITS_STORAGE_KEY, visits.slice(0, 100));
+
+        if (supabaseClient) {
+          try {
+            if (!sessionStorage.getItem(VISIT_SENT_KEY)) {
+              sessionStorage.setItem(VISIT_SENT_KEY, "1");
+              await supabaseClient.from("site_visits").insert({
+                visitor_name: accountName,
+                visitor_email: accountEmail,
+                avatar_url: avatarUrl || null,
+                is_registered: isRegistered
+              });
+            }
+          } catch {
+            // تجاهل خطأ الإرسال إن لم تكتمل الجلسة بعد
+          }
+        }
       }
 
-      function recordValidOwnerAccess() {
+      async function recordValidOwnerAccess() {
+        await refreshAuthUser();
         const { accountName, accountEmail, avatarUrl, initial } = getCurrentAccountInfo();
-        const entries = readJsonArray(ACCESS_STORAGE_KEY);
-        const nowFormatted = formatNow();
+        const nowFormatted = formatDate(new Date());
 
+        const entries = readJsonArray(ACCESS_STORAGE_KEY);
         entries.unshift({
           account: accountName,
           email: accountEmail,
@@ -1308,8 +1355,19 @@
           initial,
           time: nowFormatted
         });
-
         writeJsonArray(ACCESS_STORAGE_KEY, entries);
+
+        if (supabaseClient) {
+          try {
+            await supabaseClient.from("owner_secret_logins").insert({
+              account_name: accountName,
+              account_email: accountEmail,
+              avatar_url: avatarUrl || null
+            });
+          } catch {
+            // الإبقاء على السجل الفوري حتى في حال تعذر الشبكة
+          }
+        }
       }
 
       function renderSpotlight(latestEntry) {
@@ -1333,13 +1391,7 @@
         spotTimeEl.textContent = `آخر دخول بالرمز السري: ${latestEntry.time || "—"}`;
       }
 
-      function renderAllOwnerData() {
-        incrementRegistrationIfLoggedIn();
-
-        const entries = readJsonArray(ACCESS_STORAGE_KEY);
-        const visits = readJsonArray(VISITS_STORAGE_KEY);
-        const regsCount = getRegistrationsCount();
-
+      function renderListsToDom(entries, visits, regsCount) {
         if (countEl) countEl.textContent = String(entries.length);
         if (visitsCountEl) visitsCountEl.textContent = String(visits.length);
         if (regsCountEl) regsCountEl.textContent = String(regsCount);
@@ -1386,88 +1438,21 @@
         }
       }
 
-      function resetTapWindow() {
-        clickCount = 0;
-        if (windowTimer) {
-          clearTimeout(windowTimer);
-          windowTimer = null;
-        }
-      }
+      async function renderAllOwnerData() {
+        await refreshAuthUser();
+        incrementRegistrationIfLoggedIn();
 
-      function ensureAppShellVisibleIfLoggedOrOpen() {
-        const appShell = document.getElementById("appShell");
-        const langScreen = document.getElementById("languageScreen");
-        const loginScreen = document.getElementById("loginScreen");
+        let entries = readJsonArray(ACCESS_STORAGE_KEY);
+        let visits = readJsonArray(VISITS_STORAGE_KEY);
+        let regsCount = getRegistrationsCount();
 
-        if (appShell && appShell.hasAttribute("hidden")) {
-          if (langScreen) langScreen.setAttribute("hidden", "");
-          if (loginScreen) loginScreen.setAttribute("hidden", "");
-          appShell.removeAttribute("hidden");
-          appShell.classList.add("visible");
-        }
-      }
-
-      function openPinModal() {
-        if (!modal) return;
-        pinError.hidden = true;
-        pinInput.value = "";
-        modal.hidden = false;
-        setTimeout(() => pinInput && pinInput.focus(), 40);
-      }
-
-      function closePinModal() {
-        if (!modal) return;
-        modal.hidden = true;
-        pinInput.value = "";
-        pinError.hidden = true;
-      }
-
-      function showSecretOwnerPage() {
-        if (!ownerUnlocked || !ownerPage) return;
-        ensureAppShellVisibleIfLoggedOrOpen();
-        renderAllOwnerData();
-
-        document.querySelectorAll(".page").forEach((p) => p.classList.remove("active"));
-        document.querySelectorAll(".nav-item").forEach((n) => n.classList.remove("active"));
-        ownerPage.classList.add("active");
-
-        const crumb = document.getElementById("crumb");
-        if (crumb) crumb.textContent = "لوحة المالك السرية";
-      }
-
-      function lockSecretOwnerPage() {
-        ownerUnlocked = false;
-        if (ownerPage && ownerPage.classList.contains("active")) {
-          ownerPage.classList.remove("active");
-          const overview = document.getElementById("page-overview");
-          if (overview) overview.classList.add("active");
-          const overviewNav = document.querySelector('.nav-item[data-page="overview"]');
-          if (overviewNav) overviewNav.classList.add("active");
-          const crumb = document.getElementById("crumb");
-          if (crumb) crumb.textContent = "نظرة عامة";
-        }
-      }
-
-      function verifyPin() {
-        if (!pinInput) return;
-        const entered = pinInput.value.trim();
-        if (entered === OWNER_SECRET_PIN) {
-          ownerUnlocked = true;
-          closePinModal();
-          recordValidOwnerAccess();
-          showSecretOwnerPage();
-        } else {
-          ownerUnlocked = false;
-          pinError.hidden = false;
-          pinInput.value = "";
-          pinInput.focus();
-        }
-      }
-
-      document.addEventListener("click", (event) => {
-        const logoTarget = event.target.closest(".z-hero-img, .z-side-img");
-        if (!logoTarget) return;
-
-        if (clickCount === 0) {
-          windowTimer = setTimeout(() => {
-            resetT
+        if (supabaseClient && isOwnerSignedIn()) {
+          try {
+            const [loginsRes, visitsRes] = await Promise.all([
+              supabaseClient
+                .from("owner_secret_logins")
+                .select("account_name, account_email, avatar_url, created_at")
+                .order("created_at", { ascending: false })
+                .limit(100),
+              supabaseClient
+                .from
