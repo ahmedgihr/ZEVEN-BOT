@@ -1,4 +1,3 @@
-
 @import url('https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Noto+Sans+JP:wght@400;500;600;700;800&display=swap');
 
 :root {
@@ -55,17 +54,81 @@ button {
   -webkit-tap-highlight-color: transparent;
 }
 
+/* SOFT CYAN GLOW & GENTLE MOVING LINES */
+
+@keyframes softCyanGlow {
+  0%, 100% {
+    box-shadow:
+      0 22px 65px rgba(0, 0, 0, 0.52),
+      0 0 14px rgba(57, 185, 223, 0.08);
+    border-color: rgba(112, 216, 243, 0.16);
+  }
+  50% {
+    box-shadow:
+      0 24px 72px rgba(0, 0, 0, 0.56),
+      0 0 26px rgba(112, 216, 243, 0.20);
+    border-color: rgba(112, 216, 243, 0.30);
+  }
+}
+
+@keyframes softLogoPulse {
+  0%, 100% {
+    box-shadow: 0 0 10px rgba(57, 185, 223, 0.12);
+  }
+  50% {
+    box-shadow: 0 0 22px rgba(112, 216, 243, 0.26);
+  }
+}
+
+@keyframes gentleLinesGlide {
+  0% {
+    transform: translate3d(-1.25%, -0.75%, 0);
+  }
+  100% {
+    transform: translate3d(1.25%, 0.75%, 0);
+  }
+}
+
 /* LANGUAGE SCREEN */
 
 .language-screen {
+  position: relative;
   min-height: 100vh;
   display: flex;
   align-items: center;
   justify-content: center;
   padding: 25px;
+  overflow: hidden;
   background:
-    radial-gradient(circle at 50% 15%, #12364a66, transparent 38%),
+    radial-gradient(circle at 50% 15%, rgba(18, 54, 74, 0.42), transparent 42%),
     var(--bg);
+}
+
+.language-screen::before {
+  content: "";
+  position: fixed;
+  inset: -25%;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    repeating-linear-gradient(
+      115deg,
+      rgba(112, 216, 243, 0.04) 0px,
+      rgba(112, 216, 243, 0.04) 1px,
+      transparent 1px,
+      transparent 96px
+    ),
+    radial-gradient(
+      circle at 50% 35%,
+      rgba(57, 185, 223, 0.075),
+      transparent 62%
+    );
+  animation: gentleLinesGlide 14s ease-in-out infinite alternate;
+}
+
+.language-screen > * {
+  position: relative;
+  z-index: 1;
 }
 
 .language-screen.hidden {
@@ -81,21 +144,25 @@ button {
   background: linear-gradient(145deg, #111e29, #0b141d);
   box-shadow: 0 25px 80px #0007;
   text-align: center;
+  animation: softCyanGlow 6.5s ease-in-out infinite;
 }
 
-.language-logo {
-  width: 65px;
-  height: 65px;
+.language-logo,
+.z-hero-img {
+  width: 68px;
+  height: 68px;
   margin: 0 auto 17px;
   display: grid;
   place-items: center;
-  border-radius: 18px;
+  border-radius: 16px;
   background: linear-gradient(145deg, #43c7eb, #126d91);
   border: 1px solid #65d8f1;
   color: #06131b;
   font-size: 38px;
   font-weight: 800;
+  object-fit: cover;
   box-shadow: 0 5px 25px #159fc433;
+  animation: softLogoPulse 5.5s ease-in-out infinite;
 }
 
 .language-box h1 {
@@ -189,8 +256,8 @@ button {
   min-height: 100vh;
   padding: 22px;
   background:
-    radial-gradient(ellipse at 50% 25%, #123e5366, transparent 55%),
-    radial-gradient(circle at 50% 90%, #102b3b55, transparent 45%),
+    radial-gradient(ellipse at 50% 25%, rgba(18, 62, 83, 0.38), transparent 55%),
+    radial-gradient(circle at 50% 90%, rgba(16, 43, 59, 0.30), transparent 45%),
     var(--bg);
 }
 
@@ -200,7 +267,7 @@ button {
   border: 1px solid #294555;
   background: linear-gradient(145deg, #14232f, #0b141d);
   box-shadow: 0 25px 90px #0009, 0 0 35px #159fc411;
-  animation: loginAppear .45s ease both;
+  animation: loginAppear .45s ease both, softCyanGlow 6.5s ease-in-out .45s infinite;
 }
 
 @keyframes loginAppear {
@@ -359,11 +426,12 @@ html[dir="ltr"] .sidebar {
   padding: 0 5px 25px;
 }
 
-.brand-mark {
+.brand-mark,
+.z-side-img {
   width: 42px;
   height: 42px;
   flex-shrink: 0;
-  border-radius: 13px;
+  border-radius: 11px;
   background: linear-gradient(145deg, #43c7eb, #126d91);
   border: 1px solid #65d8f1;
   display: grid;
@@ -371,6 +439,7 @@ html[dir="ltr"] .sidebar {
   font-size: 25px;
   font-weight: 800;
   color: #06131b;
+  object-fit: cover;
   box-shadow: 0 4px 14px #159fc422;
 }
 
@@ -600,11 +669,39 @@ html[dir="ltr"] .sidebar {
 /* MAIN */
 
 .main {
+  position: relative;
   margin-right: 260px;
   margin-left: 0;
   min-height: 100vh;
   padding: 0 34px;
   max-width: 1600px;
+}
+
+.main::before {
+  content: "";
+  position: fixed;
+  inset: -20%;
+  pointer-events: none;
+  z-index: 0;
+  background-image:
+    repeating-linear-gradient(
+      115deg,
+      rgba(112, 216, 243, 0.025) 0px,
+      rgba(112, 216, 243, 0.025) 1px,
+      transparent 1px,
+      transparent 110px
+    ),
+    radial-gradient(
+      circle at 65% 15%,
+      rgba(57, 185, 223, 0.05),
+      transparent 55%
+    );
+  animation: gentleLinesGlide 16s ease-in-out infinite alternate;
+}
+
+.main > * {
+  position: relative;
+  z-index: 1;
 }
 
 html[dir="ltr"] .main {
