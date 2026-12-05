@@ -1856,3 +1856,114 @@ body::before {
     transition-duration: .01ms !important;
   }
 }
+/* SECRET OWNER PANEL & MODAL STYLES */
+
+.owner-modal-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 250;
+  background: rgba(4, 8, 13, 0.82);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 18px;
+  backdrop-filter: blur(4px);
+}
+
+.owner-modal-card {
+  width: 100%;
+  max-width: 370px;
+  background: linear-gradient(145deg, #111e29, #0b141d);
+  border: 1px solid rgba(112, 216, 243, 0.35);
+  border-radius: 18px;
+  padding: 24px;
+  text-align: center;
+  box-shadow: 0 24px 75px rgba(0, 0, 0, 0.7), 0 0 28px rgba(57, 185, 223, 0.16);
+}
+
+.owner-modal-card h2 {
+  margin: 0 0 6px;
+  font-size: 18px;
+  color: var(--text);
+}
+
+.owner-modal-card p {
+  margin: 0 0 16px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.owner-pin-input {
+  width: 100%;
+  padding: 11px 14px;
+  border-radius: 10px;
+  border: 1px solid #294353;
+  background: var(--bg);
+  color: var(--text);
+  text-align: center;
+  font-size: 14px;
+  letter-spacing: 2px;
+  outline: none;
+}
+
+.owner-pin-input:focus {
+  border-color: var(--cyan);
+  box-shadow: 0 0 0 2px rgba(57, 185, 223, 0.2);
+}
+
+.owner-pin-error {
+  display: block;
+  margin-top: 8px;
+  color: #ff7777;
+  font-size: 11px;
+}
+
+.owner-modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.owner-modal-actions .primary-btn {
+  flex: 1;
+}
+
+.owner-cancel-btn {
+  border: 1px solid #294353;
+  background: transparent;
+  color: var(--muted);
+  border-radius: 9px;
+  padding: 10px 14px;
+  cursor: pointer;
+}
+
+.owner-cancel-btn:hover {
+  color: var(--text);
+  border-color: var(--cyan);
+}
+
+.owner-actions-bar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+
+.owner-clear-btn {
+  border: 1px solid #294353;
+  background: #101c27;
+  color: #a9bbc5;
+  padding: 6px 11px;
+  border-radius: 8px;
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.owner-clear-btn:hover {
+  border-color: var(--cyan);
+  color: var(--text);
+}
+
+#page-owner.page.active {
+  display: block;
+}
