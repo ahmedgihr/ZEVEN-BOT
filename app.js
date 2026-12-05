@@ -964,12 +964,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
   function openSidebar() {
     sidebar?.classList.add('open');
-    overlay?.classList.add('active');
+    overlay?.classList.add('active', 'show');
   }
 
   function closeSidebar() {
     sidebar?.classList.remove('open');
-    overlay?.classList.remove('active');
+    overlay?.classList.remove('active', 'show');
   }
 
   menuBtn?.addEventListener('click', openSidebar);
