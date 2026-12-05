@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const SUPABASE_URL = 'https://dqsupjnwwwkvnlnwzspp.supabase.co';
   const SUPABASE_KEY = 'sb_publishable_krYR1RqT60qAPdcw8S2vOw_IKEkvE9Y';
 
-  if (!window.supabase) {
+  if (!window.supabase || typeof window.supabase.createClient !== 'function') {
     console.error('Supabase library was not loaded.');
     return;
   }
