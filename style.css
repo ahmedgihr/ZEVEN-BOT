@@ -60,32 +60,59 @@ button {
   0%, 100% {
     box-shadow:
       0 22px 65px rgba(0, 0, 0, 0.52),
-      0 0 14px rgba(57, 185, 223, 0.08);
-    border-color: rgba(112, 216, 243, 0.16);
+      0 0 18px rgba(57, 185, 223, 0.16);
+    border-color: rgba(112, 216, 243, 0.28);
   }
   50% {
     box-shadow:
-      0 24px 72px rgba(0, 0, 0, 0.56),
-      0 0 26px rgba(112, 216, 243, 0.20);
-    border-color: rgba(112, 216, 243, 0.30);
+      0 24px 75px rgba(0, 0, 0, 0.58),
+      0 0 38px rgba(112, 216, 243, 0.36);
+    border-color: rgba(112, 216, 243, 0.62);
+  }
+}
+
+@keyframes loginBoxBreath {
+  0% {
+    opacity: 0;
+    transform: translateY(14px);
+    box-shadow:
+      0 22px 65px rgba(0, 0, 0, 0.52),
+      0 0 16px rgba(57, 185, 223, 0.14);
+    border-color: rgba(112, 216, 243, 0.26);
+  }
+  20%, 100% {
+    opacity: 1;
+    transform: translateY(0);
+    box-shadow:
+      0 22px 65px rgba(0, 0, 0, 0.52),
+      0 0 18px rgba(57, 185, 223, 0.16);
+    border-color: rgba(112, 216, 243, 0.28);
+  }
+  55% {
+    opacity: 1;
+    transform: translateY(0);
+    box-shadow:
+      0 24px 75px rgba(0, 0, 0, 0.58),
+      0 0 38px rgba(112, 216, 243, 0.36);
+    border-color: rgba(112, 216, 243, 0.62);
   }
 }
 
 @keyframes softLogoPulse {
   0%, 100% {
-    box-shadow: 0 0 10px rgba(57, 185, 223, 0.12);
+    box-shadow: 0 0 14px rgba(57, 185, 223, 0.22);
   }
   50% {
-    box-shadow: 0 0 22px rgba(112, 216, 243, 0.26);
+    box-shadow: 0 0 30px rgba(112, 216, 243, 0.46);
   }
 }
 
 @keyframes gentleLinesGlide {
   0% {
-    transform: translate3d(-1.25%, -0.75%, 0);
+    transform: translate3d(-2%, -1.25%, 0);
   }
   100% {
-    transform: translate3d(1.25%, 0.75%, 0);
+    transform: translate3d(2%, 1.25%, 0);
   }
 }
 
@@ -100,30 +127,30 @@ button {
   padding: 25px;
   overflow: hidden;
   background:
-    radial-gradient(circle at 50% 15%, rgba(18, 54, 74, 0.42), transparent 42%),
+    radial-gradient(circle at 50% 18%, rgba(34, 211, 238, 0.16), transparent 46%),
     var(--bg);
 }
 
 .language-screen::before {
   content: "";
   position: fixed;
-  inset: -25%;
+  inset: -28%;
   pointer-events: none;
   z-index: 0;
   background-image:
     repeating-linear-gradient(
-      115deg,
-      rgba(112, 216, 243, 0.04) 0px,
-      rgba(112, 216, 243, 0.04) 1px,
-      transparent 1px,
-      transparent 96px
+      118deg,
+      rgba(112, 216, 243, 0.10) 0px,
+      rgba(112, 216, 243, 0.10) 1.5px,
+      transparent 1.5px,
+      transparent 82px
     ),
     radial-gradient(
       circle at 50% 35%,
-      rgba(57, 185, 223, 0.075),
+      rgba(57, 185, 223, 0.14),
       transparent 62%
     );
-  animation: gentleLinesGlide 14s ease-in-out infinite alternate;
+  animation: gentleLinesGlide 12s ease-in-out infinite alternate;
 }
 
 .language-screen > * {
@@ -139,12 +166,12 @@ button {
   width: 100%;
   max-width: 620px;
   padding: 35px;
-  border: 1px solid var(--line);
+  border: 1px solid rgba(112, 216, 243, 0.28);
   border-radius: 20px;
   background: linear-gradient(145deg, #111e29, #0b141d);
   box-shadow: 0 25px 80px #0007;
   text-align: center;
-  animation: softCyanGlow 6.5s ease-in-out infinite;
+  animation: softCyanGlow 5.5s ease-in-out infinite;
 }
 
 .language-logo,
@@ -156,13 +183,13 @@ button {
   place-items: center;
   border-radius: 16px;
   background: linear-gradient(145deg, #43c7eb, #126d91);
-  border: 1px solid #65d8f1;
+  border: 1px solid rgba(112, 216, 243, 0.45);
   color: #06131b;
   font-size: 38px;
   font-weight: 800;
   object-fit: cover;
   box-shadow: 0 5px 25px #159fc433;
-  animation: softLogoPulse 5.5s ease-in-out infinite;
+  animation: softLogoPulse 4.8s ease-in-out infinite;
 }
 
 .language-box h1 {
@@ -256,29 +283,18 @@ button {
   min-height: 100vh;
   padding: 22px;
   background:
-    radial-gradient(ellipse at 50% 25%, rgba(18, 62, 83, 0.38), transparent 55%),
-    radial-gradient(circle at 50% 90%, rgba(16, 43, 59, 0.30), transparent 45%),
+    radial-gradient(ellipse at 50% 25%, rgba(34, 211, 238, 0.16), transparent 55%),
+    radial-gradient(circle at 50% 90%, rgba(57, 185, 223, 0.10), transparent 45%),
     var(--bg);
 }
 
 .login-box {
   max-width: 440px;
   padding: 38px 32px;
-  border: 1px solid #294555;
+  border: 1px solid rgba(112, 216, 243, 0.28);
   background: linear-gradient(145deg, #14232f, #0b141d);
   box-shadow: 0 25px 90px #0009, 0 0 35px #159fc411;
-  animation: loginAppear .45s ease both, softCyanGlow 6.5s ease-in-out .45s infinite;
-}
-
-@keyframes loginAppear {
-  from {
-    opacity: 0;
-    transform: translateY(15px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  animation: loginBoxBreath 5.5s ease-in-out infinite;
 }
 
 .login-box h1 {
@@ -292,7 +308,7 @@ button {
   margin: 23px auto;
   border-radius: 5px;
   background: linear-gradient(90deg, #17617f, #70d8f3);
-  box-shadow: 0 0 12px #39b9df55;
+  box-shadow: 0 0 14px rgba(112, 216, 243, 0.45);
 }
 
 .login-box h2 {
@@ -433,14 +449,14 @@ html[dir="ltr"] .sidebar {
   flex-shrink: 0;
   border-radius: 11px;
   background: linear-gradient(145deg, #43c7eb, #126d91);
-  border: 1px solid #65d8f1;
+  border: 1px solid rgba(112, 216, 243, 0.4);
   display: grid;
   place-items: center;
   font-size: 25px;
   font-weight: 800;
   color: #06131b;
   object-fit: cover;
-  box-shadow: 0 4px 14px #159fc422;
+  box-shadow: 0 4px 16px rgba(57, 185, 223, 0.2);
 }
 
 .brand strong,
@@ -685,18 +701,18 @@ html[dir="ltr"] .sidebar {
   z-index: 0;
   background-image:
     repeating-linear-gradient(
-      115deg,
-      rgba(112, 216, 243, 0.025) 0px,
-      rgba(112, 216, 243, 0.025) 1px,
-      transparent 1px,
-      transparent 110px
+      118deg,
+      rgba(112, 216, 243, 0.055) 0px,
+      rgba(112, 216, 243, 0.055) 1.5px,
+      transparent 1.5px,
+      transparent 98px
     ),
     radial-gradient(
       circle at 65% 15%,
-      rgba(57, 185, 223, 0.05),
+      rgba(57, 185, 223, 0.09),
       transparent 55%
     );
-  animation: gentleLinesGlide 16s ease-in-out infinite alternate;
+  animation: gentleLinesGlide 14s ease-in-out infinite alternate;
 }
 
 .main > * {
