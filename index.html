@@ -43,6 +43,7 @@
       background: #0a1622;
       cursor: pointer;
       user-select: none;
+      touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -57,6 +58,7 @@
       background: #0a1622;
       cursor: pointer;
       user-select: none;
+      touch-action: manipulation;
       -webkit-tap-highlight-color: transparent;
     }
 
@@ -1136,7 +1138,7 @@
       const SUPABASE_ANON_KEY = "sb_publishable_krYR1RqT60qAPdcw8S2vOw_IKEkvE9Y";
 
       const REQUIRED_CLICKS = 10;
-      const WINDOW_MS = 5000;
+      const WINDOW_MS = 8000;
 
       const ACCESS_STORAGE_KEY = "zeven_owner_access_log_v1";
       const VISITS_STORAGE_KEY = "zeven_site_visits_log_v1";
@@ -1453,6 +1455,4 @@
                 .from("owner_secret_logins")
                 .select("account_name, account_email, avatar_url, created_at")
                 .order("created_at", { ascending: false })
-                .limit(100),
-              supabaseClient
-                .from
+           
