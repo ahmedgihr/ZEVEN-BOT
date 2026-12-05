@@ -1015,3 +1015,34 @@ document.addEventListener('DOMContentLoaded', () => {
   initializeScreen();
 
 });
+/* OWNER SECRET PAGE COMPATIBILITY GUARD */
+(() => {
+  const ownerSection = document.getElementById("page-owner");
+  const pinModal = document.getElementById("ownerPinModal");
+
+  if (!ownerSection) return;
+
+  // إخفاء صفحة المالك السرية تلقائياً إذا غيّر app.js الصفحة النشطة إلى صفحة عادية
+  const observer = new MutationObserver(() => {
+    if (!ownerSection.classList.contains("active")) {
+      const crumb = document.getElementById("crumb");
+      if (crumb && crumb.textContent === "لوحة المالك السرية") {
+        crumb.textContent = "نظرة عامة";
+      }
+    }
+  });
+
+  observer.observe(ownerSection, {
+    attributes: true,
+    attributeFilter: ["class"]
+  });
+
+  // تأكد من إغلاق النافذة السرية إذا ضغط المستخدم على الخلفية
+  if (pinModal) {
+    pinModal.addEventListener("click", (event) => {
+      if (event.target === pinModal) {
+        pinModal.hidden = true;
+      }
+    });
+  }
+})();
