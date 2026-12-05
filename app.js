@@ -1,6 +1,6 @@
 /* =========================================================
    ZEVEN DASHBOARD — APP.JS
-   Discord OAuth -> Manual Language Selection -> Dashboard
+   Discord OAuth -> Strict Manual Language Selection -> Dashboard
    ========================================================= */
 
 document.addEventListener('DOMContentLoaded', () => {
@@ -433,7 +433,6 @@ document.addEventListener('DOMContentLoaded', () => {
   const LANGUAGES = {
     en: EN,
     ar: AR,
-
     zh: {
       chooseLanguage: '请选择你喜欢的语言',
       languageNote: '选择语言以继续使用 ZEVEN',
@@ -455,7 +454,6 @@ document.addEventListener('DOMContentLoaded', () => {
       dashboardLanguage: '控制面板语言',
       saveSettings: '保存设置'
     },
-
     fr: {
       chooseLanguage: 'Choisissez votre langue préférée',
       languageNote: 'Choisissez votre langue pour continuer',
@@ -477,7 +475,6 @@ document.addEventListener('DOMContentLoaded', () => {
       dashboardLanguage: 'Langue du tableau de bord',
       saveSettings: 'Enregistrer les paramètres'
     },
-
     de: {
       chooseLanguage: 'Wähle deine bevorzugte Sprache',
       languageNote: 'Wähle deine Sprache, um fortzufahren',
@@ -499,7 +496,6 @@ document.addEventListener('DOMContentLoaded', () => {
       dashboardLanguage: 'Dashboard-Sprache',
       saveSettings: 'Einstellungen speichern'
     },
-
     ja: {
       chooseLanguage: 'お好みの言語を選択してください',
       languageNote: '言語を選択して ZEVEN に進んでください',
@@ -521,7 +517,6 @@ document.addEventListener('DOMContentLoaded', () => {
       dashboardLanguage: 'ダッシュボードの言語',
       saveSettings: '設定を保存'
     },
-
     ru: {
       chooseLanguage: 'Выберите предпочитаемый язык',
       languageNote: 'Выберите язык, чтобы продолжить',
@@ -553,6 +548,7 @@ document.addEventListener('DOMContentLoaded', () => {
   const MANUAL_PICK_FLAG = 'zeven_manual_lang_picked';
 
   let currentLanguage = 'en';
+  let userClickedLanguageThisSession = false;
 
   function clearSavedLanguageKeys() {
     LANGUAGE_KEYS.forEach(key => {
@@ -560,15 +556,17 @@ document.addEventListener('DOMContentLoaded', () => {
       sessionStorage.removeItem(key);
     });
     sessionStorage.removeItem(MANUAL_PICK_FLAG);
+    userClickedLanguageThisSession = false;
   }
 
   function hasPickedLanguageManually() {
-    return sessionStorage.getItem(MANUAL_PICK_FLAG) === '1';
+    return userClickedLanguageThisSession || sessionStorage.getItem(MANUAL_PICK_FLAG) === '1';
   }
 
   function setPickedLanguageManually(language) {
     if (!LANGUAGES[language]) return;
     currentLanguage = language;
+    userClickedLanguageThisSession = true;
     LANGUAGE_KEYS.forEach(key => {
       localStorage.setItem(key, language);
     });
@@ -633,11 +631,16 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   }
 
-  function handleLanguageChoice(language, goToAppAfter = true) {
+  function handleLanguageChoice(language, goToAppAfter = true, trusted = true) {
     if (!LANGUAGES[language]) return;
+    if (!trusted) return;
 
     setPickedLanguageManually(language);
     translatePage();
+
+    if (dashboardLanguage) {
+      dashboardLanguage.value = language;
+    }
 
     if (goToAppAfter && currentUser) {
       openDashboardDirect();
@@ -646,15 +649,17 @@ document.addEventListener('DOMContentLoaded', () => {
 
   languageButtons.forEach(button => {
     button.addEventListener('click', (event) => {
+      if (!event.isTrusted) return;
       event.preventDefault();
       event.stopPropagation();
       const language = button.dataset.lang;
-      handleLanguageChoice(language, true);
+      handleLanguageChoice(language, true, true);
     });
   });
 
   dashboardLanguage?.addEventListener('change', event => {
-    handleLanguageChoice(event.target.value, false);
+    if (!event.isTrusted) return;
+    handleLanguageChoice(event.target.value, false, true);
     showToast(t('savedSuccessfully'));
   });
 
@@ -693,6 +698,11 @@ document.addEventListener('DOMContentLoaded', () => {
   function openDashboardDirect() {
     if (!currentUser) {
       showLoginScreen();
+      return;
+    }
+
+    if (!hasPickedLanguageManually()) {
+      showLanguageScreen();
       return;
     }
 
@@ -871,6 +881,7 @@ document.addEventListener('DOMContentLoaded', () => {
     currentUser = session?.user || null;
 
     if (event === 'SIGNED_IN') {
+      userClickedLanguageThisSession = false;
       sessionStorage.removeItem(MANUAL_PICK_FLAG);
     }
 
