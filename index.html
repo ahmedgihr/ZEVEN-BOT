@@ -1,10 +1,11 @@
 <!doctype html>
-<html lang="en" dir="ltr">
+<html lang="ar" dir="rtl" translate="no">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#080d13">
   <meta name="description" content="ZEVEN - Discord Bot Dashboard">
+  <meta name="google" content="notranslate">
 
   <link rel="canonical" href="https://ahmedgihr.github.io/ZEVEN-BOT/">
   <meta property="og:type" content="website">
@@ -30,22 +31,23 @@
       display: none !important;
     }
 
-    .z-center-image {
+    .z-hero-img {
       display: block;
-      width: 100%;
-      max-width: 190px;
-      height: auto;
-      margin: 0 auto 14px;
-      border-radius: 12px;
-      object-fit: contain;
+      width: 68px;
+      height: 68px;
+      margin: 0 auto 12px;
+      border-radius: 16px;
+      object-fit: cover;
+      border: 1px solid rgba(125, 211, 252, 0.25);
     }
 
-    .sidebar-z-image {
-      width: 38px;
-      height: 38px;
+    .z-side-img {
+      width: 40px;
+      height: 40px;
       border-radius: 10px;
-      object-fit: contain;
+      object-fit: cover;
       flex-shrink: 0;
+      border: 1px solid rgba(125, 211, 252, 0.22);
     }
   </style>
 
@@ -57,7 +59,7 @@
     "alternateName": "ZEVEN",
     "description": "ZEVEN Discord Bot Dashboard",
     "url": "https://ahmedgihr.github.io/ZEVEN-BOT/",
-    "inLanguage": "en"
+    "inLanguage": "ar"
   }
   </script>
 </head>
@@ -68,13 +70,10 @@
   <section class="language-screen" id="languageScreen">
     <div class="language-box">
 
-      <img src="z-logo.png" alt="ZEVEN" class="z-center-image">
-
+      <img src="z-logo.png" alt="ZEVEN" class="z-hero-img">
       <h1>ZEVEN</h1>
 
-      <p class="language-subtitle" data-i18n="chooseLanguage">
-        Choose your preferred language
-      </p>
+      <p class="language-subtitle" data-i18n="chooseLanguage">اختر لغتك المفضلة</p>
 
       <div class="language-grid">
 
@@ -115,9 +114,7 @@
 
       </div>
 
-      <small data-i18n="languageNote">
-        Select your language to continue to ZEVEN
-      </small>
+      <small data-i18n="languageNote">اختر لغتك للمتابعة إلى ZEVEN</small>
 
     </div>
   </section>
@@ -127,21 +124,16 @@
   <section class="language-screen login-screen" id="loginScreen" hidden>
     <div class="language-box login-box">
 
-      <img src="z-logo.png" alt="ZEVEN" class="z-center-image">
-
+      <img src="z-logo.png" alt="ZEVEN" class="z-hero-img">
       <h1>ZEVEN</h1>
 
-      <p class="language-subtitle" data-i18n="loginSubtitle">
-        Sign in to access your dashboard
-      </p>
+      <p class="language-subtitle" data-i18n="loginSubtitle">سجّل الدخول للوصول إلى لوحة التحكم</p>
 
       <div class="login-divider"></div>
 
-      <h2 data-i18n="loginTitle">Welcome to ZEVEN</h2>
+      <h2 data-i18n="loginTitle">مرحباً بك في ZEVEN</h2>
 
-      <p class="login-description" data-i18n="loginDescription">
-        Connect your Discord account to continue.
-      </p>
+      <p class="login-description" data-i18n="loginDescription">اربط حساب Discord الخاص بك للمتابعة.</p>
 
       <button
         type="button"
@@ -151,13 +143,13 @@
         <svg viewBox="0 0 24 24" aria-hidden="true">
           <path fill="currentColor" d="M19.7 5.1a19.5 19.5 0 0 0-4.8-1.5l-.6 1.2a18 18 0 0 0-4.6 0l-.6-1.2a19.5 19.5 0 0 0-4.8 1.5C1.3 9.5.5 13.8.9 18.1a19.8 19.8 0 0 0 5.9 3l1.3-2.1-2-1a12.7 12.7 0 0 0 .9-.7 13.8 13.8 0 0 0 10 0l.9.7-2 1 1.3 2.1a19.8 19.8 0 0 0 5.9-3c.5-5-.8-9.3-3.4-13zM8.5 15.2c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2zm7 0c-1 0-1.8-.9-1.8-2s.8-2 1.8-2 1.8.9 1.8 2-.8 2-1.8 2z"/>
         </svg>
-        <span data-i18n="loginWithDiscord">Continue with Discord</span>
+        <span data-i18n="loginWithDiscord">المتابعة عبر Discord</span>
       </button>
 
       <p class="login-status" id="loginStatus" role="status" aria-live="polite" hidden></p>
 
       <div class="login-footer">
-        <span data-i18n="loginSecure">Secure authentication powered by Discord</span>
+        <span data-i18n="loginSecure">مصادقة آمنة عبر Discord</span>
       </div>
 
     </div>
@@ -170,11 +162,11 @@
     <aside class="sidebar" id="sidebar">
 
       <div class="brand">
-        <img src="z-logo.png" alt="ZEVEN" class="sidebar-z-image">
+        <img src="z-logo.png" alt="ZEVEN" class="z-side-img">
 
         <div>
           <strong>ZEVEN</strong>
-          <small data-i18n="dashboardSubtitle">Discord Bot Dashboard</small>
+          <small data-i18n="dashboardSubtitle">لوحة إدارة البوت</small>
         </div>
 
         <button class="icon-btn close-menu" id="closeMenu" type="button" aria-label="Close menu">×</button>
@@ -184,55 +176,55 @@
         <div class="server-avatar">Z</div>
 
         <div class="server-info">
-          <strong data-i18n="demoServer">Demo Server</strong>
-          <small data-i18n="demoServer">Demo Server</small>
+          <strong data-i18n="demoServer">سيرفر تجريبي</strong>
+          <small data-i18n="demoServer">سيرفر تجريبي</small>
         </div>
 
         <span class="chevron">⌄</span>
       </div>
 
-      <div class="nav-label" data-i18n="mainMenu">MAIN MENU</div>
+      <div class="nav-label" data-i18n="mainMenu">القائمة الرئيسية</div>
 
       <nav class="nav">
 
         <button class="nav-item active" type="button" data-page="overview">
           <span>▦</span>
-          <span data-i18n="overview">Overview</span>
+          <span data-i18n="overview">نظرة عامة</span>
         </button>
 
         <button class="nav-item" type="button" data-page="tickets">
           <span>▤</span>
-          <span data-i18n="tickets">Tickets & Support</span>
+          <span data-i18n="tickets">التذاكر والدعم</span>
         </button>
 
         <button class="nav-item" type="button" data-page="logs">
           <span>◷</span>
-          <span data-i18n="logs">Activity Logs</span>
+          <span data-i18n="logs">سجلات النشاط</span>
         </button>
 
         <button class="nav-item" type="button" data-page="games">
           <span>♟</span>
-          <span data-i18n="games">Games</span>
+          <span data-i18n="games">الألعاب</span>
         </button>
 
         <button class="nav-item" type="button" data-page="security">
           <span>⬡</span>
-          <span data-i18n="security">Security</span>
+          <span data-i18n="security">الحماية</span>
         </button>
 
         <button class="nav-item" type="button" data-page="welcome">
           <span>✦</span>
-          <span data-i18n="welcome">Welcome</span>
+          <span data-i18n="welcome">الترحيب</span>
         </button>
 
       </nav>
 
-      <div class="nav-label" data-i18n="system">SYSTEM</div>
+      <div class="nav-label" data-i18n="system">النظام</div>
 
       <nav class="nav">
         <button class="nav-item" type="button" data-page="settings">
           <span>⚙</span>
-          <span data-i18n="settings">Settings</span>
+          <span data-i18n="settings">الإعدادات</span>
         </button>
       </nav>
 
@@ -241,18 +233,18 @@
         <div class="bot-status">
           <i></i>
           <div>
-            <strong data-i18n="demoMode">Demo Mode</strong>
-            <small data-i18n="localData">Local data, not connected to Discord</small>
+            <strong data-i18n="demoMode">الوضع التجريبي</strong>
+            <small data-i18n="localData">بيانات محلية، غير متصل بـ Discord</small>
           </div>
         </div>
 
         <div class="profile">
           <div class="profile-avatar" id="profileAvatar">Z</div>
           <div class="profile-info">
-            <strong id="profileName" data-i18n="demoUser">Demo User</strong>
-            <small id="profileEmail" data-i18n="demoAccount">Demo account</small>
+            <strong id="profileName" data-i18n="demoUser">مستخدم تجريبي</strong>
+            <small id="profileEmail" data-i18n="demoAccount">حساب تجريبي</small>
           </div>
-          <button class="logout-btn" id="logoutBtn" type="button" data-i18n="logout" title="Sign out">Logout</button>
+          <button class="logout-btn" id="logoutBtn" type="button" data-i18n="logout" title="Sign out">تسجيل الخروج</button>
         </div>
 
       </div>
@@ -267,13 +259,13 @@
 
         <div class="breadcrumb">
           ZEVEN <span>/</span>
-          <b id="crumb" data-i18n="overview">Overview</b>
+          <b id="crumb" data-i18n="overview">نظرة عامة</b>
         </div>
 
         <div class="top-actions">
           <span class="demo-pill">
             <i></i>
-            <span data-i18n="demoMode">DEMO MODE</span>
+            <span data-i18n="demoMode">الوضع التجريبي</span>
           </span>
           <button class="icon-btn" type="button" title="Notifications" aria-label="Notifications">♧</button>
           <div class="top-avatar" id="topAvatar">Z</div>
@@ -287,21 +279,17 @@
 
         <div class="welcome-row">
           <div>
-            <div class="eyebrow" data-i18n="dashboardSubtitle">Discord Bot Dashboard</div>
+            <div class="eyebrow" data-i18n="dashboardSubtitle">لوحة إدارة البوت</div>
 
             <h1>
-              <span data-i18n="hello">Welcome to</span>
+              <span data-i18n="hello">أهلاً بك في</span>
               <em>ZEVEN</em> 👋
             </h1>
 
-            <p data-i18n="overviewDescription">
-              Control your bot, monitor its systems and manage your community.
-            </p>
+            <p data-i18n="overviewDescription">تحكم ببوتك، تابع أنظمته، وأدر مجتمعك من مكان واحد.</p>
           </div>
 
-          <button class="primary-btn" type="button" data-goto="settings" data-i18n="customizeBot">
-            ⚙ Customize Bot
-          </button>
+          <button class="primary-btn" type="button" data-goto="settings" data-i18n="customizeBot">تخصيص البوت</button>
         </div>
 
 
@@ -309,43 +297,43 @@
 
           <article class="stat-card">
             <div class="stat-top">
-              <span data-i18n="openTickets">Open Tickets</span>
+              <span data-i18n="openTickets">التذاكر المفتوحة</span>
               <b class="stat-icon violet">▤</b>
             </div>
             <strong>12</strong>
-            <small><i class="up">↗ 8.2%</i> <span data-i18n="lastWeek">from last week</span></small>
+            <small><i class="up">↗ 8.2%</i> <span data-i18n="lastWeek">عن الأسبوع الماضي</span></small>
             <div class="mini-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           </article>
 
           <article class="stat-card">
             <div class="stat-top">
-              <span data-i18n="serverMembers">Server Members</span>
+              <span data-i18n="serverMembers">أعضاء السيرفر</span>
               <b class="stat-icon blue">♙</b>
             </div>
             <strong>2,458</strong>
-            <small><i class="up">↗ 12.5%</i> <span data-i18n="lastWeek">from last week</span></small>
+            <small><i class="up">↗ 12.5%</i> <span data-i18n="lastWeek">عن الأسبوع الماضي</span></small>
             <div class="mini-bars blue-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           </article>
 
           <article class="stat-card">
             <div class="stat-top">
-              <span data-i18n="recordedEvents">Recorded Events</span>
+              <span data-i18n="recordedEvents">الأحداث المسجلة</span>
               <b class="stat-icon pink">◷</b>
             </div>
             <strong>846</strong>
-            <small><i class="up">↗ 4.3%</i> <span data-i18n="lastWeek">from last week</span></small>
+            <small><i class="up">↗ 4.3%</i> <span data-i18n="lastWeek">عن الأسبوع الماضي</span></small>
             <div class="mini-bars pink-bars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
           </article>
 
           <article class="stat-card">
             <div class="stat-top">
-              <span data-i18n="botStatus">Bot Status</span>
+              <span data-i18n="botStatus">حالة البوت</span>
               <b class="stat-icon green">⌁</b>
             </div>
-            <strong class="online-text" data-i18n="demo">Demo</strong>
+            <strong class="online-text" data-i18n="demo">تجريبي</strong>
             <small>
-              <i class="up">● <span data-i18n="interfaceReady">Interface Ready</span></i>
-              — <span data-i18n="notConnected">Not connected</span>
+              <i class="up">● <span data-i18n="interfaceReady">واجهة جاهزة</span></i>
+              — <span data-i18n="notConnected">غير متصل حالياً</span>
             </small>
             <div class="uptime-line"><span></span></div>
           </article>
@@ -359,10 +347,10 @@
 
             <div class="panel-head">
               <div>
-                <h2 data-i18n="recentActivity">Recent Activity</h2>
-                <p data-i18n="activitySummary">Demo server activity summary</p>
+                <h2 data-i18n="recentActivity">آخر النشاطات</h2>
+                <p data-i18n="activitySummary">ملخص الأحداث التجريبية في السيرفر</p>
               </div>
-              <button class="text-btn" type="button" data-goto="logs" data-i18n="viewAll">View All →</button>
+              <button class="text-btn" type="button" data-goto="logs" data-i18n="viewAll">عرض الكل</button>
             </div>
 
             <div class="activity-list">
@@ -370,37 +358,37 @@
               <div class="activity">
                 <b class="activity-icon green">✓</b>
                 <div>
-                  <strong data-i18n="activityTicket">Support ticket #1024 was closed</strong>
-                  <small data-i18n="activityFiveMinutes">By Admin · 5 minutes ago</small>
+                  <strong data-i18n="activityTicket">تم إغلاق تذكرة الدعم #1024</strong>
+                  <small data-i18n="activityFiveMinutes">بواسطة Admin · قبل 5 دقائق</small>
                 </div>
-                <span class="tag success" data-i18n="tickets">Tickets</span>
+                <span class="tag success" data-i18n="tickets">التذاكر والدعم</span>
               </div>
 
               <div class="activity">
                 <b class="activity-icon violet">✦</b>
                 <div>
-                  <strong data-i18n="activityMember">New member joined: ZevenUser</strong>
-                  <small data-i18n="activityEighteenMinutes">18 minutes ago</small>
+                  <strong data-i18n="activityMember">انضم عضو جديد: ZevenUser</strong>
+                  <small data-i18n="activityEighteenMinutes">قبل 18 دقيقة</small>
                 </div>
-                <span class="tag purple" data-i18n="welcome">Welcome</span>
+                <span class="tag purple" data-i18n="welcome">الترحيب</span>
               </div>
 
               <div class="activity">
                 <b class="activity-icon orange">⚑</b>
                 <div>
-                  <strong data-i18n="activityLink">Suspicious demo link detected</strong>
-                  <small data-i18n="activitySecurityTime">Security System · 1 hour ago</small>
+                  <strong data-i18n="activityLink">تم رصد رابط تجريبي مشبوه</strong>
+                  <small data-i18n="activitySecurityTime">نظام الحماية · قبل ساعة</small>
                 </div>
-                <span class="tag warning" data-i18n="security">Security</span>
+                <span class="tag warning" data-i18n="security">الحماية</span>
               </div>
 
               <div class="activity">
                 <b class="activity-icon blue">♟</b>
                 <div>
-                  <strong data-i18n="activityGame">Guessing game started</strong>
-                  <small data-i18n="activityGameTime">In #games · 2 hours ago</small>
+                  <strong data-i18n="activityGame">بدأت لعبة تخمين</strong>
+                  <small data-i18n="activityGameTime">في #games · قبل ساعتين</small>
                 </div>
-                <span class="tag info" data-i18n="games">Games</span>
+                <span class="tag info" data-i18n="games">الألعاب</span>
               </div>
 
             </div>
@@ -411,40 +399,40 @@
 
             <div class="panel-head">
               <div>
-                <h2 data-i18n="systems">Systems</h2>
-                <p data-i18n="availableModules">Available bot modules</p>
+                <h2 data-i18n="systems">الأنظمة</h2>
+                <p data-i18n="availableModules">وحدات البوت المتاحة</p>
               </div>
-              <span class="live-dot" data-i18n="demoView">● Demo View</span>
+              <span class="live-dot" data-i18n="demoView">عرض تجريبي</span>
             </div>
 
             <div class="system-row">
               <span class="system-symbol violet">▤</span>
-              <div><strong data-i18n="tickets">Tickets</strong><small data-i18n="technicalSupport">Technical Support</small></div>
-              <span class="status-on" data-i18n="ready">Ready</span>
+              <div><strong data-i18n="tickets">التذاكر والدعم</strong><small data-i18n="technicalSupport">الدعم الفني</small></div>
+              <span class="status-on" data-i18n="ready">جاهز</span>
             </div>
 
             <div class="system-row">
               <span class="system-symbol blue">◷</span>
-              <div><strong data-i18n="logs">Logs</strong><small data-i18n="eventHistory">Event History</small></div>
-              <span class="status-on" data-i18n="ready">Ready</span>
+              <div><strong data-i18n="logs">سجلات النشاط</strong><small data-i18n="eventHistory">سجل الأحداث</small></div>
+              <span class="status-on" data-i18n="ready">جاهز</span>
             </div>
 
             <div class="system-row">
               <span class="system-symbol pink">♟</span>
-              <div><strong data-i18n="games">Games</strong><small data-i18n="funChallenges">Fun & Challenges</small></div>
-              <span class="status-on" data-i18n="ready">Ready</span>
+              <div><strong data-i18n="games">الألعاب</strong><small data-i18n="funChallenges">المرح والتحديات</small></div>
+              <span class="status-on" data-i18n="ready">جاهز</span>
             </div>
 
             <div class="system-row">
               <span class="system-symbol green">⬡</span>
-              <div><strong data-i18n="security">Security</strong><small data-i18n="communitySafety">Community Safety</small></div>
-              <span class="status-on" data-i18n="ready">Ready</span>
+              <div><strong data-i18n="security">الحماية</strong><small data-i18n="communitySafety">أمان المجتمع</small></div>
+              <span class="status-on" data-i18n="ready">جاهز</span>
             </div>
 
             <div class="system-row">
               <span class="system-symbol orange">✦</span>
-              <div><strong data-i18n="welcome">Welcome</strong><small data-i18n="newMembers">New Members</small></div>
-              <span class="status-on" data-i18n="ready">Ready</span>
+              <div><strong data-i18n="welcome">الترحيب</strong><small data-i18n="newMembers">الأعضاء الجدد</small></div>
+              <span class="status-on" data-i18n="ready">جاهز</span>
             </div>
 
           </article>
@@ -458,25 +446,25 @@
 
         <div class="page-heading">
           <div>
-            <div class="eyebrow" data-i18n="technicalSupport">Technical Support</div>
-            <h1 data-i18n="ticketsTitle">Tickets & Support</h1>
-            <p data-i18n="ticketsDescription">Configure the member support system.</p>
+            <div class="eyebrow" data-i18n="technicalSupport">الدعم الفني</div>
+            <h1 data-i18n="ticketsTitle">التذاكر والدعم</h1>
+            <p data-i18n="ticketsDescription">إعداد نظام دعم الأعضاء.</p>
           </div>
-          <span class="section-badge" data-i18n="tickets">▤ Tickets</span>
+          <span class="section-badge" data-i18n="tickets">التذاكر والدعم</span>
         </div>
 
         <div class="stats-grid compact">
           <article class="stat-card">
-            <small data-i18n="currentlyOpen">Currently Open</small>
+            <small data-i18n="currentlyOpen">المفتوحة حالياً</small>
             <strong>12</strong>
           </article>
           <article class="stat-card">
-            <small data-i18n="resolvedToday">Resolved Today</small>
+            <small data-i18n="resolvedToday">تم حلها اليوم</small>
             <strong>28</strong>
           </article>
           <article class="stat-card">
-            <small data-i18n="averageResponse">Average Response</small>
-            <strong>4.6 <small data-i18n="minutes">minutes</small></strong>
+            <small data-i18n="averageResponse">متوسط الرد</small>
+            <strong>4.6 <small data-i18n="minutes">دقائق</small></strong>
           </article>
         </div>
 
@@ -484,14 +472,14 @@
 
           <div class="panel-head">
             <div>
-              <h2 data-i18n="ticketSettings">Ticket Settings</h2>
-              <p data-i18n="ticketSettingsDescription">Configure the ticket message and channel.</p>
+              <h2 data-i18n="ticketSettings">إعدادات التذاكر</h2>
+              <p data-i18n="ticketSettingsDescription">إعداد رسالة التذكرة والقناة.</p>
             </div>
-            <span class="status-on" data-i18n="demoSetting">Demo Setting</span>
+            <span class="status-on" data-i18n="demoSetting">إعداد تجريبي</span>
           </div>
 
           <label>
-            <span data-i18n="ticketChannel">Ticket Channel</span>
+            <span data-i18n="ticketChannel">قناة التذاكر</span>
             <select>
               <option>#・support</option>
               <option>#・help-desk</option>
@@ -500,24 +488,24 @@
           </label>
 
           <label>
-            <span data-i18n="ticketTitleLabel">Ticket Message Title</span>
-            <input value="Do you need help?" data-i18n-placeholder="ticketTitlePlaceholder">
+            <span data-i18n="ticketTitleLabel">عنوان رسالة التذكرة</span>
+            <input value="هل تحتاج إلى مساعدة؟" data-i18n-placeholder="ticketTitlePlaceholder">
           </label>
 
           <label>
-            <span data-i18n="ticketMessage">Ticket Message</span>
-            <textarea rows="3" data-i18n-placeholder="ticketMessagePlaceholder">Click the button below to open a new ticket. Our support team will help you.</textarea>
+            <span data-i18n="ticketMessage">رسالة التذكرة</span>
+            <textarea rows="3" data-i18n-placeholder="ticketMessagePlaceholder">اضغط على الزر بالأسفل لفتح تذكرة جديدة وسيساعدك فريق الدعم.</textarea>
           </label>
 
           <div class="toggle-row">
             <div>
-              <strong data-i18n="oneTicket">One ticket per member</strong>
-              <small data-i18n="oneTicketDescription">Prevent multiple open tickets</small>
+              <strong data-i18n="oneTicket">تذكرة واحدة لكل عضو</strong>
+              <small data-i18n="oneTicketDescription">منع فتح أكثر من تذكرة مفتوحة</small>
             </div>
             <label class="switch"><input type="checkbox" checked><span></span></label>
           </div>
 
-          <button class="primary-btn save-btn" type="button" data-i18n="saveChanges">Save Changes</button>
+          <button class="primary-btn save-btn" type="button" data-i18n="saveChanges">حفظ التغييرات</button>
 
         </div>
       </section>
@@ -528,25 +516,25 @@
 
         <div class="page-heading">
           <div>
-            <div class="eyebrow" data-i18n="serverMonitoring">Server Monitoring</div>
-            <h1 data-i18n="logsTitle">Activity Logs</h1>
-            <p data-i18n="logsDescription">Review recorded events and actions.</p>
+            <div class="eyebrow" data-i18n="serverMonitoring">مراقبة السيرفر</div>
+            <h1 data-i18n="logsTitle">سجلات النشاط</h1>
+            <p data-i18n="logsDescription">مراجعة الأحداث والإجراءات المسجلة.</p>
           </div>
-          <span class="section-badge" data-i18n="logs">◷ Logs</span>
+          <span class="section-badge" data-i18n="logs">سجلات النشاط</span>
         </div>
 
         <div class="panel">
 
           <div class="panel-head">
             <div>
-              <h2 data-i18n="recentEvents">Recent Events</h2>
-              <p data-i18n="sampleData">Sample interface data</p>
+              <h2 data-i18n="recentEvents">الأحداث الأخيرة</h2>
+              <p data-i18n="sampleData">بيانات واجهة تجريبية</p>
             </div>
 
             <select class="small-select">
-              <option value="all" data-i18n="allEvents">All Events</option>
-              <option value="joins" data-i18n="joinsLeaves">Joins & Leaves</option>
-              <option value="moderation" data-i18n="moderation">Moderation</option>
+              <option value="all" data-i18n="allEvents">كل الأحداث</option>
+              <option value="joins" data-i18n="joinsLeaves">الدخول والمغادرة</option>
+              <option value="moderation" data-i18n="moderation">الإشراف</option>
             </select>
           </div>
 
@@ -554,42 +542,42 @@
             <table>
               <thead>
                 <tr>
-                  <th data-i18n="event">Event</th>
-                  <th data-i18n="user">User</th>
-                  <th data-i18n="channel">Channel</th>
-                  <th data-i18n="time">Time</th>
-                  <th data-i18n="status">Status</th>
+                  <th data-i18n="event">الحدث</th>
+                  <th data-i18n="user">المستخدم</th>
+                  <th data-i18n="channel">القناة</th>
+                  <th data-i18n="time">الوقت</th>
+                  <th data-i18n="status">الحالة</th>
                 </tr>
               </thead>
 
               <tbody>
                 <tr>
-                  <td data-i18n="memberJoined">Member Joined</td>
+                  <td data-i18n="memberJoined">انضمام عضو</td>
                   <td>ZevenUser</td>
                   <td>#general</td>
-                  <td data-i18n="fiveMinutesAgo">5 min ago</td>
-                  <td><span class="tag success" data-i18n="normal">Normal</span></td>
+                  <td data-i18n="fiveMinutesAgo">قبل 5 دقائق</td>
+                  <td><span class="tag success" data-i18n="normal">طبيعي</span></td>
                 </tr>
                 <tr>
-                  <td data-i18n="messageDeleted">Message Deleted</td>
+                  <td data-i18n="messageDeleted">حذف رسالة</td>
                   <td>Member_22</td>
                   <td>#chat</td>
-                  <td data-i18n="eighteenMinutesAgo">18 min ago</td>
-                  <td><span class="tag info" data-i18n="logged">Logged</span></td>
+                  <td data-i18n="eighteenMinutesAgo">قبل 18 دقيقة</td>
+                  <td><span class="tag info" data-i18n="logged">مسجل</span></td>
                 </tr>
                 <tr>
-                  <td data-i18n="roleUpdated">Role Updated</td>
+                  <td data-i18n="roleUpdated">تحديث رتبة</td>
                   <td>Moderator</td>
                   <td>#staff</td>
-                  <td data-i18n="oneHourAgo">1 hour ago</td>
-                  <td><span class="tag purple" data-i18n="moderation">Moderation</span></td>
+                  <td data-i18n="oneHourAgo">قبل ساعة</td>
+                  <td><span class="tag purple" data-i18n="moderation">الإشراف</span></td>
                 </tr>
                 <tr>
-                  <td data-i18n="blockedLink">Blocked Link</td>
+                  <td data-i18n="blockedLink">رابط محظور</td>
                   <td>Guest_09</td>
                   <td>#general</td>
-                  <td data-i18n="twoHoursAgo">2 hours ago</td>
-                  <td><span class="tag warning" data-i18n="alert">Alert</span></td>
+                  <td data-i18n="twoHoursAgo">قبل ساعتين</td>
+                  <td><span class="tag warning" data-i18n="alert">تنبيه</span></td>
                 </tr>
               </tbody>
             </table>
@@ -604,41 +592,41 @@
 
         <div class="page-heading">
           <div>
-            <div class="eyebrow" data-i18n="funInteraction">Fun & Interaction</div>
-            <h1 data-i18n="gamesTitle">Games</h1>
-            <p data-i18n="gamesDescription">Configure games available to server members.</p>
+            <div class="eyebrow" data-i18n="funInteraction">المرح والتفاعل</div>
+            <h1 data-i18n="gamesTitle">الألعاب</h1>
+            <p data-i18n="gamesDescription">إعداد الألعاب المتاحة لأعضاء السيرفر.</p>
           </div>
-          <span class="section-badge" data-i18n="games">♟ Games</span>
+          <span class="section-badge" data-i18n="games">الألعاب</span>
         </div>
 
         <div class="feature-grid">
 
           <article class="feature-card">
             <div class="feature-art purple-art">✧</div>
-            <h3 data-i18n="guessNumber">Guess the Number</h3>
-            <p data-i18n="guessDescription">Challenge members to guess the correct number.</p>
+            <h3 data-i18n="guessNumber">تخمين الرقم</h3>
+            <p data-i18n="guessDescription">تحدَّ الأعضاء لتخمين الرقم الصحيح.</p>
             <div class="toggle-row">
-              <strong data-i18n="enableGame">Enable Game</strong>
+              <strong data-i18n="enableGame">تفعيل اللعبة</strong>
               <label class="switch"><input type="checkbox" checked><span></span></label>
             </div>
           </article>
 
           <article class="feature-card">
             <div class="feature-art blue-art">⌁</div>
-            <h3 data-i18n="rockPaperScissors">Rock Paper Scissors</h3>
-            <p data-i18n="rpsDescription">A quick game between two members or against the bot.</p>
+            <h3 data-i18n="rockPaperScissors">حجر ورقة مقص</h3>
+            <p data-i18n="rpsDescription">لعبة سريعة بين عضوين أو ضد البوت.</p>
             <div class="toggle-row">
-              <strong data-i18n="enableGame">Enable Game</strong>
+              <strong data-i18n="enableGame">تفعيل اللعبة</strong>
               <label class="switch"><input type="checkbox" checked><span></span></label>
             </div>
           </article>
 
           <article class="feature-card">
             <div class="feature-art pink-art">✦</div>
-            <h3 data-i18n="generalQuestions">Trivia Questions</h3>
-            <p data-i18n="questionsDescription">Various questions and a points system for members.</p>
+            <h3 data-i18n="generalQuestions">أسئلة عامة</h3>
+            <p data-i18n="questionsDescription">أسئلة متنوعة ونظام نقاط للأعضاء.</p>
             <div class="toggle-row">
-              <strong data-i18n="enableGame">Enable Game</strong>
+              <strong data-i18n="enableGame">تفعيل اللعبة</strong>
               <label class="switch"><input type="checkbox"><span></span></label>
             </div>
           </article>
@@ -652,48 +640,48 @@
 
         <div class="page-heading">
           <div>
-            <div class="eyebrow" data-i18n="serverSafety">Server Safety</div>
-            <h1 data-i18n="securityTitle">Security</h1>
-            <p data-i18n="securityDescription">Configure community protection tools.</p>
+            <div class="eyebrow" data-i18n="serverSafety">أمان السيرفر</div>
+            <h1 data-i18n="securityTitle">الحماية</h1>
+            <p data-i18n="securityDescription">إعداد أدوات حماية المجتمع.</p>
           </div>
-          <span class="section-badge" data-i18n="security">⬡ Security</span>
+          <span class="section-badge" data-i18n="security">الحماية</span>
         </div>
 
         <div class="panel form-panel">
 
           <div class="toggle-row">
             <div>
-              <strong data-i18n="suspiciousLinks">Suspicious Link Protection</strong>
-              <small data-i18n="suspiciousLinksDescription">Detect unauthorized links</small>
+              <strong data-i18n="suspiciousLinks">حماية الروابط المشبوهة</strong>
+              <small data-i18n="suspiciousLinksDescription">اكتشاف الروابط غير المصرح بها</small>
             </div>
             <label class="switch"><input type="checkbox" checked><span></span></label>
           </div>
 
           <div class="toggle-row">
             <div>
-              <strong data-i18n="antiSpam">Anti-Spam</strong>
-              <small data-i18n="antiSpamDescription">Detect repeated messages sent quickly</small>
+              <strong data-i18n="antiSpam">مكافحة السبام</strong>
+              <small data-i18n="antiSpamDescription">اكتشاف الرسائل المتكررة بسرعة</small>
             </div>
             <label class="switch"><input type="checkbox" checked><span></span></label>
           </div>
 
           <div class="toggle-row">
             <div>
-              <strong data-i18n="massMentions">Mass Mention Protection</strong>
-              <small data-i18n="massMentionsDescription">Detect excessive member mentions</small>
+              <strong data-i18n="massMentions">حماية المنشن الجماعي</strong>
+              <small data-i18n="massMentionsDescription">اكتشاف المنشن المفرط للأعضاء</small>
             </div>
             <label class="switch"><input type="checkbox" checked><span></span></label>
           </div>
 
           <div class="toggle-row">
             <div>
-              <strong data-i18n="adminAlerts">Admin Alerts</strong>
-              <small data-i18n="adminAlertsDescription">Notify staff about unusual activity</small>
+              <strong data-i18n="adminAlerts">تنبيهات الإدارة</strong>
+              <small data-i18n="adminAlertsDescription">إشعار المشرفين بالنشاط غير المعتاد</small>
             </div>
             <label class="switch"><input type="checkbox"><span></span></label>
           </div>
 
-          <button class="primary-btn save-btn" type="button" data-i18n="saveSecurity">Save Security Settings</button>
+          <button class="primary-btn save-btn" type="button" data-i18n="saveSecurity">حفظ إعدادات الحماية</button>
 
         </div>
       </section>
@@ -704,11 +692,11 @@
 
         <div class="page-heading">
           <div>
-            <div class="eyebrow" data-i18n="newMembers">New Members</div>
-            <h1 data-i18n="welcomeTitle">Welcome System</h1>
-            <p data-i18n="welcomeDescription">Create a welcome message for new members.</p>
+            <div class="eyebrow" data-i18n="newMembers">الأعضاء الجدد</div>
+            <h1 data-i18n="welcomeTitle">نظام الترحيب</h1>
+            <p data-i18n="welcomeDescription">إنشاء رسالة ترحيب للأعضاء الجدد.</p>
           </div>
-          <span class="section-badge" data-i18n="welcome">✦ Welcome</span>
+          <span class="section-badge" data-i18n="welcome">الترحيب</span>
         </div>
 
         <div class="content-grid">
@@ -717,13 +705,13 @@
 
             <div class="panel-head">
               <div>
-                <h2 data-i18n="messageSettings">Message Settings</h2>
-                <p data-i18n="messageSettingsDescription">Customize the channel and message.</p>
+                <h2 data-i18n="messageSettings">إعدادات الرسالة</h2>
+                <p data-i18n="messageSettingsDescription">تخصيص القناة والرسالة.</p>
               </div>
             </div>
 
             <label>
-              <span data-i18n="welcomeChannel">Welcome Channel</span>
+              <span data-i18n="welcomeChannel">قناة الترحيب</span>
               <select>
                 <option>#・welcome</option>
                 <option>#・general</option>
@@ -731,33 +719,33 @@
             </label>
 
             <label>
-              <span data-i18n="welcomeMessage">Welcome Message</span>
-              <textarea rows="4" data-i18n-placeholder="welcomeMessagePlaceholder">Welcome {user}! We are happy to have you in our server! 🩵</textarea>
+              <span data-i18n="welcomeMessage">رسالة الترحيب</span>
+              <textarea rows="4" data-i18n-placeholder="welcomeMessagePlaceholder">أهلاً بك {user}! يسعدنا انضمامك إلى سيرفرنا!</textarea>
             </label>
 
             <div class="toggle-row">
               <div>
-                <strong data-i18n="enableWelcome">Enable Welcome</strong>
-                <small data-i18n="enableWelcomeDescription">Send a message when a member joins</small>
+                <strong data-i18n="enableWelcome">تفعيل الترحيب</strong>
+                <small data-i18n="enableWelcomeDescription">إرسال رسالة عند انضمام عضو</small>
               </div>
               <label class="switch"><input type="checkbox" checked><span></span></label>
             </div>
 
-            <button class="primary-btn save-btn" type="button" data-i18n="saveChanges">Save Changes</button>
+            <button class="primary-btn save-btn" type="button" data-i18n="saveChanges">حفظ التغييرات</button>
 
           </div>
 
 
           <div class="panel preview-panel">
-            <h2 data-i18n="messagePreview">Message Preview</h2>
-            <p data-i18n="previewDescription">This is how the message may appear in Discord.</p>
+            <h2 data-i18n="messagePreview">معاينة الرسالة</h2>
+            <p data-i18n="previewDescription">هكذا قد تظهر الرسالة في Discord.</p>
 
             <div class="discord-preview">
               <div class="preview-avatar">Z</div>
               <div>
                 <strong>ZEVEN <small>BOT</small></strong>
-                <p data-i18n="previewWelcome">Welcome @NewMember! We are happy to have you here! 🩵</p>
-                <small data-i18n="previewTime">Today at 02:26</small>
+                <p data-i18n="previewWelcome">أهلاً @NewMember! سعداء بوجودك معنا!</p>
+                <small data-i18n="previewTime">اليوم الساعة 02:26</small>
               </div>
             </div>
           </div>
@@ -771,27 +759,27 @@
 
         <div class="page-heading">
           <div>
-            <div class="eyebrow" data-i18n="customization">Customization</div>
-            <h1 data-i18n="settingsTitle">Bot Settings</h1>
-            <p data-i18n="settingsDescription">General settings and interface preferences.</p>
+            <div class="eyebrow" data-i18n="customization">التخصيص</div>
+            <h1 data-i18n="settingsTitle">إعدادات البوت</h1>
+            <p data-i18n="settingsDescription">الإعدادات العامة وتفضيلات الواجهة.</p>
           </div>
-          <span class="section-badge" data-i18n="settings">⚙ Settings</span>
+          <span class="section-badge" data-i18n="settings">الإعدادات</span>
         </div>
 
         <div class="panel form-panel">
 
           <label>
-            <span data-i18n="botName">Bot Name</span>
+            <span data-i18n="botName">اسم البوت</span>
             <input id="botName" value="ZEVEN">
           </label>
 
           <label>
-            <span data-i18n="commandPrefix">Command Prefix</span>
+            <span data-i18n="commandPrefix">بادئة الأوامر</span>
             <input value="!">
           </label>
 
           <label>
-            <span data-i18n="dashboardLanguage">Dashboard Language</span>
+            <span data-i18n="dashboardLanguage">لغة لوحة التحكم</span>
             <select id="dashboardLanguage">
               <option value="ar">العربية</option>
               <option value="en">English</option>
@@ -805,19 +793,15 @@
 
           <div class="toggle-row">
             <div>
-              <strong data-i18n="darkMode">Dark Mode</strong>
-              <small data-i18n="darkModeDescription">A comfortable dark interface</small>
+              <strong data-i18n="darkMode">الوضع الليلي</strong>
+              <small data-i18n="darkModeDescription">واجهة داكنة مريحة</small>
             </div>
             <label class="switch"><input type="checkbox" checked><span></span></label>
           </div>
 
-          <button class="primary-btn save-btn" id="saveName" type="button" data-i18n="saveSettings">
-            Save Settings
-          </button>
+          <button class="primary-btn save-btn" id="saveName" type="button" data-i18n="saveSettings">حفظ الإعدادات</button>
 
-          <div class="notice" data-i18n="demoNotice">
-            Note: This is a demo interface. Discord integration, real login and persistent settings will be added later.
-          </div>
+          <div class="notice" data-i18n="demoNotice">ملاحظة: هذه واجهة تجريبية. سيتم إضافة ربط Discord وتسجيل الدخول الحقيقي وحفظ الإعدادات الدائمة لاحقاً.</div>
 
         </div>
       </section>
@@ -825,14 +809,14 @@
 
       <footer>
         © 2026 ZEVEN Dashboard
-        <span data-i18n="footerText">Made for your community 🩵</span>
+        <span data-i18n="footerText">صُنعت لمجتمعك</span>
       </footer>
 
     </main>
   </div>
 
 
-  <div class="toast" id="toast" data-i18n="savedSuccessfully">Saved successfully</div>
+  <div class="toast" id="toast" data-i18n="savedSuccessfully">تم الحفظ بنجاح</div>
   <div class="overlay" id="overlay"></div>
 
   <!-- SUPABASE AUTH LIBRARY -->
